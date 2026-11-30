@@ -1,0 +1,40 @@
+{
+  "scriptId": "last-train",
+  "version": "v1.0.0",
+  "locked": true,
+  "mergeNodes": ["n_platform_a"],
+  "nodes": [
+    {
+      "nodeId": "n_ep1_open",
+      "sceneGoal": "末班列车终点前，主角发现一张陌生车票，必须立刻决定如何处理",
+      "playableCharacters": ["investigator", "conductor"],
+      "entryConditions": [],
+      "choices": [
+        { "choiceId": "c_track_sender", "text": "追踪递票人", "to": "n_platform_a", "stateDelta": { "clue_owner": "user", "has_ticket": true } },
+        { "choiceId": "c_check_ticket", "text": "先调查票据", "to": "n_platform_a", "stateDelta": { "knows_ticket_origin": true, "has_ticket": true } }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "n_platform_a",
+      "sceneGoal": "站台汇合：两条路径在此合并，但台词与可用选项承接各自历史",
+      "playableCharacters": ["investigator", "conductor"],
+      "entryConditions": [{ "fact": "has_ticket", "op": "eq", "value": true }],
+      "choices": [
+        { "choiceId": "c_board", "text": "登上反向列车", "to": "n_ep2_tease", "stateDelta": { "boarded": true } },
+        { "choiceId": "c_stay", "text": "留在站台等待", "to": "n_ep2_tease", "stateDelta": { "stayed": true } }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "n_ep2_tease",
+      "sceneGoal": "续集钩子，引导订阅续拍下一集",
+      "playableCharacters": ["investigator", "conductor"],
+      "entryConditions": [],
+      "choices": [
+        { "choiceId": "c_continue", "text": "续拍下一集", "to": "n_platform_a", "stateDelta": {} }
+      ],
+      "shotBudgetSec": 120
+    }
+  ]
+}

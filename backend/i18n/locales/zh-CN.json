@@ -1,0 +1,16 @@
+{
+  "app.name": "末班列车 — 互动 AI 短剧",
+  "onboarding.title": "选择你的角色，决定剧情走向。",
+  "onboarding.verify_email": "验证邮箱以接收你的成片",
+  "consent.publicity": "我授予肖像权，允许将本人形象用于该 AI 生成角色。",
+  "consent.ai_disclosure": "我知晓视频为 AI 生成并将标注 AI 标识。",
+  "trial.claim": "领取免费首集",
+  "player.choose_branch": "下一步你怎么做？",
+  "billing.renew.title": "续拍会员",
+  "billing.renew.price": "$19.99/月 · 1 集",
+  "billing.burst.title": "连拍会员",
+  "billing.burst.price": "$59.99/月 · 3 集",
+  "billing.view_window": "成片自交付起 90 天内可观看。",
+  "email.ready.subject": "你的成片已可观看",
+  "email.expiry.subject": "你的成片即将到期"
+}

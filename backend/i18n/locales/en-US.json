@@ -1,0 +1,16 @@
+{
+  "app.name": "Last Train — Interactive AI Drama",
+  "onboarding.title": "Choose your role. Shape the story.",
+  "onboarding.verify_email": "Verify your email to receive your episode",
+  "consent.publicity": "I grant the right of publicity to use my likeness for this AI-generated role.",
+  "consent.ai_disclosure": "I understand the video is AI-generated and will carry an AI label.",
+  "trial.claim": "Claim your free first episode",
+  "player.choose_branch": "What do you do next?",
+  "billing.renew.title": "Continue Membership",
+  "billing.renew.price": "$19.99/month · 1 episode",
+  "billing.burst.title": "Binge Membership",
+  "billing.burst.price": "$59.99/month · 3 episodes",
+  "billing.view_window": "Episodes remain watchable for 90 days after delivery.",
+  "email.ready.subject": "Your episode is ready to watch",
+  "email.expiry.subject": "Your episode expires soon"
+}
