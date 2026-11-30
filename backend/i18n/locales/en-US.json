@@ -12,5 +12,12 @@
   "billing.burst.price": "$59.99/month · 3 episodes",
   "billing.view_window": "Episodes remain watchable for 90 days after delivery.",
   "email.ready.subject": "Your episode is ready to watch",
-  "email.expiry.subject": "Your episode expires soon"
+  "email.expiry.subject": "Your episode expires soon",
+  "email.verify.subject": "Verify your email address",
+  "email.expiry.t14.subject": "Your episode expires in 14 days",
+  "email.expiry.t7.subject": "Your episode expires in 7 days",
+  "email.expiry.t1.subject": "Last day: your episode expires tomorrow",
+  "email.marketing.subject": "A new chapter is waiting for you",
+  "compliance.ai_disclosure.generated": "AI-Generated Content",
+  "compliance.ai_disclosure.statement": "This video was generated or materially edited with artificial intelligence."
 }

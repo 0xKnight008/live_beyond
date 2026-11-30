@@ -24,4 +24,5 @@ test('I18n: 三语文案 key 完全对齐', async () => {
   const keys = (o: object) => Object.keys(o).sort();
   assert.deepEqual(keys(zh), keys(en));
   assert.deepEqual(keys(es), keys(en));
+  assert.equal(keys(en).length, 21); // 19 基础/邮件 + 2 AI 披露合规文案
 });

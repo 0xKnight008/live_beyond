@@ -5,7 +5,7 @@ import { loadConfig } from './config/app-config';
 
 async function bootstrap() {
   const config = loadConfig();
-  const app = await NestFactory.create(await AppModule.register(), { bufferLogs: true });
+  const app = await NestFactory.create(await AppModule.register(), { bufferLogs: true, rawBody: true });
   app.enableShutdownHooks();
   await app.listen(config.port);
   // eslint-disable-next-line no-console

@@ -1,16 +1,23 @@
 {
-  "app.name": "El Último Tren — Drama Interactivo con IA",
+  "app.name": "Último Tren — Drama Interactivo de IA",
   "onboarding.title": "Elige tu papel. Define la historia.",
   "onboarding.verify_email": "Verifica tu correo para recibir tu episodio",
-  "consent.publicity": "Cedo el derecho de imagen para usar mi retrato en este papel generado por IA.",
+  "consent.publicity": "Otorgo el derecho de imagen para usar mi retrato en este rol generado por IA.",
   "consent.ai_disclosure": "Entiendo que el video es generado por IA y llevará una etiqueta de IA.",
   "trial.claim": "Reclama tu primer episodio gratis",
   "player.choose_branch": "¿Qué haces ahora?",
-  "billing.renew.title": "Membresía Continuar",
+  "billing.renew.title": "Membresía Continuidad",
   "billing.renew.price": "$19.99/mes · 1 episodio",
   "billing.burst.title": "Membresía Maratón",
   "billing.burst.price": "$59.99/mes · 3 episodios",
   "billing.view_window": "Los episodios se pueden ver durante 90 días tras la entrega.",
   "email.ready.subject": "Tu episodio está listo para ver",
-  "email.expiry.subject": "Tu episodio caduca pronto"
+  "email.expiry.subject": "Tu episodio expirará pronto",
+  "email.verify.subject": "Verifica tu dirección de correo",
+  "email.expiry.t14.subject": "Tu episodio expira en 14 días",
+  "email.expiry.t7.subject": "Tu episodio expira en 7 días",
+  "email.expiry.t1.subject": "Último día: tu episodio expira mañana",
+  "email.marketing.subject": "Un nuevo capítulo te espera",
+  "compliance.ai_disclosure.generated": "Contenido generado por IA",
+  "compliance.ai_disclosure.statement": "Este video fue generado o editado sustancialmente con inteligencia artificial."
 }
