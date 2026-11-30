@@ -4,6 +4,7 @@ import { StoryGraph, StorySnapshotData, StoryState } from './story-graph.types';
 export interface ScriptRepository {
   save(graph: StoryGraph): Promise<void>;
   get(scriptId: string, version: string): Promise<StoryGraph | null>;
+  listAll(): Promise<StoryGraph[]>;
 }
 
 export interface SnapshotRepository {
@@ -34,6 +35,9 @@ export class InMemoryScriptRepository implements ScriptRepository {
   }
   async get(scriptId: string, version: string): Promise<StoryGraph | null> {
     return this.store.get(`${scriptId}@${version}`) ?? null;
+  }
+  async listAll(): Promise<StoryGraph[]> {
+    return [...this.store.values()];
   }
 }
 

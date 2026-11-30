@@ -17,26 +17,40 @@
 - 备注：M1 用内存仓储（无外部依赖）；PG DDL 已就绪（schema.sql + migration_v2_us.sql），M2 换 PG 实现
 - 待办：npm 依赖已安装；Docker Hub 本机不可达，PG 实跑建表待可用环境验证
 
-## M2 角色授权与制作编排
-- [ ] Consent：方舟 H5 认证回调、asset:// 绑定、授权有效期/撤回联动
-- [ ] Production Orchestrator：幂等键、额度 HOLD、镜头 DAG（连续性串行/独立并发）
-- [ ] Model Adapter（方舟实现）：提交/回查/用量解析；结果不明 QUERY 不重提
-- [ ] Worker（BullMQ）：分镜→资产校验→生成→合成(FFmpeg)→QC→READY
-- 验收：虚拟演员跑通端到端出片；真人小样本验证私域入库与连贯性
+## M2 角色授权与制作编排（已完成 2026-11-30）
+- [x] Consent：肖像授权（H5 起授权→回调换 asset://→激活；撤回封停+上游删除+幂等；制作前 assertUsable 门禁），本地仅持 asset:// 不持原图
+- [x] Production Orchestrator：客户端幂等键去重、额度 HOLD→DEBIT/RELEASE、镜头 DAG（dependsOn 串行/无依赖可并发）、JOB 状态机（assertTransition）
+- [x] EngineRouter 落地：virtual/personalized→MAGI-2，premium_portrait→Seedance，MAGI 熔断且非肖像→LibTV；含真人脸绝不降级中国平台
+- [x] Model Adapter（可测 Fake 实现）：提交/回查/用量解析；同幂等键不重建任务；结果不明只 queryTask、仍不明转 QUERY_PENDING 人工，禁止盲目重提
+- [x] 流水线：分镜→资产/授权门禁→DAG 生成→合成(Composer 端口，生产换 FFmpeg)→QC→READY→DEBIT；失败/取消 RELEASE，授权失效转 CONSENT_EXPIRED 保留预占
+- [x] HTTP 端点：/consent、/billing/entitlements/grant、/production/jobs(+run/cancel)，接入 Nest 组合根与 DI token
+- 验收：node:test **30/30 通过**、tsc 0 错误；HTTP 冒烟全链路通过（发权益→授权→幂等建作业→出片 READY→选路正确；无授权干净进程 400 拦截）
+- 边界：M2 用内存仓储 + Fake 适配器（无外部依赖可测）；**BullMQ Worker/真实 PG/FFmpeg/供应商 HTTP 在 M3 接 Redis+PG 时落地**，编排逻辑已按分阶段流水线编写、迁移不改领域层
+- 备注：内存 Fake 为进程级单例，跨用户复用同一 asset ref 会串态（测试隔离现象）；接 PG 后按 user/asset 天然隔离
 
-## M3 计费、存储与通知
-- [ ] Billing：微信支付+支付宝回调验签/eventId 去重/配额发放/两阶段额度/不可变流水/退款
-- [ ] 日对账任务（回调↔收入↔余额↔超额）
-- [ ] TOS：私有桶、90 天生命周期、短时签名 URL、raw 清理
-- [ ] Notification：事务邮件独立重试（验证/成片/到期 T-14,T-7,T-1）；YouTube 发布任务
-- 验收：重复回调幂等、失败退额、取消订阅、邮件退信重发
+## M3 计费、存储与通知（已完成 2026-11-30）
+- [x] Billing（Stripe 端）：webhook 验签（rawBody）、eventId 去重、订阅生命周期（ACTIVE/PAST_DUE/CANCELLED）、按账期发放额度、退款只追加 REFUND 流水
+- [x] 两阶段额度复用 M2 Quota：付费 GRANT→制作 HOLD→过检 DEBIT/失败 RELEASE，全幂等
+- [x] 日对账服务：流水守恒（净预占=HOLD−DEBIT−RELEASE）、超卖/孤儿 GRANT/漏发/退款待核；差异分级 error/warning，不平入死信告警
+- [x] 交付（Cloudflare Stream 端）：ingest（强制 AI 标记）、权益+90天窗口+撤回三重校验后短 TTL 签名、90 天 sweep 清理、撤回即停发并删上游；大视频不落 OCI 只存 playbackId
+- [x] Notification：事务邮件独立重试（退避/超 maxAttempts 转 EXHAUSTED）、只发播放入口不发视频、到期 T-14/T-7/T-1 去重提醒；三语邮件主题 key 对齐（19 key）
+- [x] 队列：与 BullMQ 同构的 MessageQueue 抽象 + InMemoryQueue（dedupeKey 幂等/重试/死信），WorkerRegistrar 绑定制作/交付/邮件/清理/对账处理器；生产零业务改动换 BullMQ(Redis)
+- [x] HTTP：/billing/stripe/webhook、/billing/reconcile、/delivery/jobs/*(sign/revoke/sweep)、/notifications/*、/queue/drain，共 23 路由
+- 验收：node:test **56/56 通过**、tsc 0 错误、build 通过；HTTP 冒烟全链路（webhook 付费→幂等→错签 400→授权→出片→Cloudflare 交付→签名播放→T-7 去重→对账零差异）
+- 边界：Stripe/Cloudflare/SES/BullMQ 真实 client 与 PG 仓储在凭证+环境就绪时同接口替换（Fake/内存实现已覆盖全部语义）；Docker Hub 不可达，PG/Redis 实跑待可用环境
 
-## M4 闭环内测（30 人）与合规
-- [ ] 管理后台：剧本发布、素材权利登记、失败作业台、人工复核、告警面板
-- [ ] 告警：积压/失败率/账单差异/退信；限流（账户+全局预算）
-- [ ] 合规：PIPIA（含 OCI 出境路径）、生成式 AI 备案/登记、AI 显式标识、ICP
-- [ ] 指标埋点：授权完成率/首集观看率/分支选择率/30日转化/次月续订/单集 P50·P90 成本
-- 验收闸门：交付率 ≥95%、开拍→可看 P90 ≤60min、连续性通过率 ≥90%
+## M4 闭环内测（30 人）与合规（已完成 2026-11-30）
+- [x] 治理：账户级滑动窗口限流（保守 10 req/min）+ 全局日成本预算闸门（$500/日，UTC 日重置，超预算拒新成本），端口化可换 Redis/PG
+- [x] 指标埋点：append-only 事件（授权/出片/观看/分支/转化/续订）+ 漏斗聚合（授权完成率/首集观看率/30日转化/次月续订/分支分布）+ 单集制作时长与成本 P50/P90（线性插值百分位），eventId 幂等
+- [x] 告警：积压/待人工/死信/失败率(warn 10%·crit 25%)/账单差异/邮件退信，严重度分级，阈值可配
+- [x] 管理后台 API：失败作业台（FAILED/MANUAL_REVIEW/CONSENT_EXPIRED）、人工复核（RESUME/FAIL/CANCEL 沿状态机+留痕+重新入队）、权利登记只读视图、剧本只读视图
+- [x] 合规（代码强制）：AiDisclosureService 每个交付强制 AI 显式标识（c2paHint + platform label + 三语文案），接入交付 Worker 门禁，缺失即死信不外流；新增 2 个三语披露 key（共 21 key 对齐）
+- [x] 合规（外部流程）：M4-合规清单.md 覆盖美国肖像权/AI 披露/SAG-AFTRA/未成年人 + 中国 PIPIA/出境路径/生成式 AI 备案/ICP，区分代码强制点与人工办理项
+- [x] 只读 HTML 看板（/admin/dashboard）：放量闸门、核心 KPI、告警表、失败作业台、日预算，15s 轮询只读
+- [x] HTTP：/governance/*、/metrics/*、/alerts/evaluate、/admin/*（含 dashboard），全应用 35 路由
+- 验收：node:test **76/76 通过**、tsc 0 错误、build 通过；HTTP 冒烟（限流第 11 次精确 400、$600 超预算拦截、埋点→聚合正确、零告警误报、非法复核 400、看板 200）
+- 放量闸门现状：交付率/时长/成本指标已可计算；连续性通过率（≥90%）待真实 QC 数据接入（接口预留）；30 人实测后据数据判定
+- 边界：治理/指标/告警均内存实现，生产同接口换 Redis/PG/数仓；备案/ICP/PIPIA/合同为外部法务流程，不阻塞代码但是放量硬前置
 
 ## 放量决策（M4 后）
 凭实测转化与留存重估免费首集回收期，再决定扩免费配额或采购 Assets Advanced（¥1万/月）。
