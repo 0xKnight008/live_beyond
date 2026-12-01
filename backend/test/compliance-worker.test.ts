@@ -67,7 +67,7 @@ test('Compliance×Worker: 交付时自动附 AI 标识并通过门禁', async ()
   await queue.drain(QUEUE.DELIVERY);
   const record = await disclosure.assertDisclosed('jDisc');
   assert.equal(record.machineMarkers.platformContentLabel, 'ai-generated');
-  assert.equal(queue.getDeadLetters().length, 0);
+  assert.equal((await queue.getDeadLetters()).length, 0);
 });
 
 test('Compliance×Worker: 标识门禁失败时交付作业进死信，未标识内容不外流', async () => {
@@ -79,7 +79,7 @@ test('Compliance×Worker: 标识门禁失败时交付作业进死信，未标识
   const { queue, delivery } = stack(blocking);
   await queue.add(QUEUE.DELIVERY, deliveryData, { maxAttempts: 1 });
   await queue.drain(QUEUE.DELIVERY);
-  assert.equal(queue.getDeadLetters().length, 1);
+  assert.equal((await queue.getDeadLetters()).length, 1);
   // 门禁在 deliver 之前拦截：无交付记录，签名播放必然失败
   await assert.rejects(() => delivery.signPlayback('jDisc'));
 });

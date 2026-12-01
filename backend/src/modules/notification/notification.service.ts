@@ -32,7 +32,7 @@ export interface EmailMessageRepository {
   findById(messageId: string): Promise<EmailMessage | null>;
   listRetriable(): Promise<EmailMessage[]>;
   listByUser(userId: string): Promise<EmailMessage[]>;
-  listAll(): EmailMessage[];
+  listAll(): Promise<EmailMessage[]>;
 }
 
 export class InMemoryEmailMessageRepository implements EmailMessageRepository {
@@ -50,7 +50,7 @@ export class InMemoryEmailMessageRepository implements EmailMessageRepository {
     return [...this.store.values()].filter((m) => m.userId === userId);
   }
   /** 后台/告警只读：全部邮件。 */
-  listAll(): EmailMessage[] {
+  async listAll(): Promise<EmailMessage[]> {
     return [...this.store.values()];
   }
 }

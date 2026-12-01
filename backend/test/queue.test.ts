@@ -89,7 +89,7 @@ test('Queue: dedupeKey 幂等入队，不重复', async () => {
   const q = new InMemoryQueue();
   await q.add('x', { a: 1 }, { dedupeKey: 'k' });
   await q.add('x', { a: 2 }, { dedupeKey: 'k' });
-  assert.equal(q.getJobs('x').length, 1);
+  assert.equal((await q.getJobs('x')).length, 1);
 });
 
 test('Queue: 失败重试，超过 maxAttempts 进死信', async () => {
@@ -104,7 +104,7 @@ test('Queue: 失败重试，超过 maxAttempts 进死信', async () => {
   await q.drain('flaky'); // attempt2 -> failed
   await q.drain('flaky'); // attempt3 -> dead
   assert.equal(calls, 3);
-  assert.equal(q.getDeadLetters().length, 1);
+  assert.equal((await q.getDeadLetters()).length, 1);
 });
 
 test('Worker: 对账不平抛错，作业最终进死信（告警通道）', async () => {
@@ -116,7 +116,7 @@ test('Worker: 对账不平抛错，作业最终进死信（告警通道）', asy
   });
   await s.queue.add(QUEUE.RECONCILE, { cycle: '2026-12', userIds: ['uOrphan'] }, { maxAttempts: 1 });
   await s.queue.drain(QUEUE.RECONCILE);
-  assert.equal(s.queue.getDeadLetters().length, 1);
+  assert.equal((await s.queue.getDeadLetters()).length, 1);
   void stripeEvent;
   void sigFor;
 });

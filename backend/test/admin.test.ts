@@ -48,7 +48,7 @@ test('Admin: 复核 RESUME 沿状态机推进并重新入队', async () => {
   const r = await admin.review({ jobId: 'm1', reviewerId: 'admin1', decision: ReviewDecision.RESUME, note: '补拍' });
   assert.equal(r.job.status, JobStatus.GENERATING);
   assert.equal(r.requeued, true);
-  assert.equal(queue.getJobs(QUEUE.PRODUCTION).length, 1);
+  assert.equal((await queue.getJobs(QUEUE.PRODUCTION)).length, 1);
   assert.equal((await admin.reviewHistory('m1')).length, 1);
   assert.equal((await jobs.findById('m1'))!.status, JobStatus.GENERATING);
 });
@@ -59,7 +59,7 @@ test('Admin: 复核 FAIL 落终态 FAILED 且不入队', async () => {
   const r = await admin.review({ jobId: 'm2', reviewerId: 'a', decision: ReviewDecision.FAIL, note: '不可用' });
   assert.equal(r.job.status, JobStatus.FAILED);
   assert.equal(r.requeued, false);
-  assert.equal(queue.getJobs(QUEUE.PRODUCTION).length, 0);
+  assert.equal((await queue.getJobs(QUEUE.PRODUCTION)).length, 0);
 });
 
 test('Admin: 非 MANUAL_REVIEW 作业拒绝复核', async () => {

@@ -104,7 +104,7 @@ export class AlertService {
     }
 
     // 3) 死信队列
-    const dead = this.queue.getDeadLetters().length;
+    const dead = (await this.queue.getDeadLetters()).length;
     if (dead > 0) {
       alerts.push(
         this.make({
@@ -162,7 +162,7 @@ export class AlertService {
     }
 
     // 6) 邮件退信/耗尽
-    const allMail = this.emails.listAll();
+    const allMail = await this.emails.listAll();
     if (allMail.length > 0) {
       const bounced = allMail.filter((m) => m.status === 'BOUNCED' || m.status === 'EXHAUSTED');
       const bounceRate = bounced.length / allMail.length;

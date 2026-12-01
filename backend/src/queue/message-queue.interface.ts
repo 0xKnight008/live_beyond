@@ -29,8 +29,8 @@ export type JobHandler<T = unknown> = (job: QueueJob<T>) => Promise<void>;
 export interface MessageQueue {
   add<T>(name: string, data: T, opts?: QueueAddOptions): Promise<QueueJob<T>>;
   process<T>(name: string, handler: JobHandler<T>): void;
-  /** 触发队列处理（内存实现用于测试/同步驱动；BullMQ 实现为空操作，由其 Worker 自动消费）。 */
+  /** 触发队列处理（内存实现用于测试/同步驱动；BullMQ/PG 实现由 Worker/调度自动消费）。 */
   drain(name?: string): Promise<void>;
-  getJobs(name?: string): QueueJob[];
-  getDeadLetters(): QueueJob[];
+  getJobs(name?: string): Promise<QueueJob[]>;
+  getDeadLetters(): Promise<QueueJob[]>;
 }

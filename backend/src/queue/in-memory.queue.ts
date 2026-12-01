@@ -63,11 +63,11 @@ export class InMemoryQueue implements MessageQueue {
     }
   }
 
-  getJobs(name?: string): QueueJob[] {
+  async getJobs(name?: string): Promise<QueueJob[]> {
     return [...this.jobs.values()].filter((j) => (name ? j.name === name : true));
   }
 
-  getDeadLetters(): QueueJob[] {
+  async getDeadLetters(): Promise<QueueJob[]> {
     return [...this.jobs.values()].filter((j) => j.status === 'dead');
   }
 }

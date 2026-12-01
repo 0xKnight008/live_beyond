@@ -52,6 +52,17 @@
 - 放量闸门现状：交付率/时长/成本指标已可计算；连续性通过率（≥90%）待真实 QC 数据接入（接口预留）；30 人实测后据数据判定
 - 边界：治理/指标/告警均内存实现，生产同接口换 Redis/PG/数仓；备案/ICP/PIPIA/合同为外部法务流程，不阻塞代码但是放量硬前置
 
+## M5 持久化与并发底座、真实适配器（已完成 2026-12-01）
+- [x] 决策（已确认）：全套底座；无环境下代码完整 + DDL + 内存全测；node-pg 手写 SQL（仅新增 pg 依赖，领域层零驱动依赖）
+- [x] PG 数据访问基座：PgDatabase 连接池 + withTx 事务模板 + ping + 幂等 close；jsonb/numeric/timestamptz 行映射
+- [x] PG 仓储（实现既有接口，业务零改动）：job/shot、权益/不可变流水/订阅/Stripe 事件幂等、交付/邮件/授权/成本/指标/复核/披露
+- [x] 持久队列 PgQueue：单事务 `FOR UPDATE SKIP LOCKED` 多节点原子领取 + lease 租约超时回收 + 指数退避 + 死信 + dedupe 幂等（与 BullMQ 同构，Worker 处理器零改动）
+- [x] 真实适配器（实现既有端口，业务层无供应商专有类型）：Stripe v1 验签（内置 crypto，防重放/恒定时间比较）、Cloudflare Stream（copy 入片/JWT 签名/删除）、SES v2（手写 SigV4 无 SDK）、通用 HTTP 视频引擎（UNKNOWN 不重提、审核拒绝不计费）、肖像私域 H5（仅存 asset://）
+- [x] profile 装配：PERSISTENCE=memory|pg，组合工厂复用同一套服务/控制器；pg 缺 DATABASE_URL fail-fast；SIGTERM/SIGINT 优雅关停只关一次连接池
+- [x] 接口正规化：队列 getJobs/getDeadLetters、邮件 listAll 升级为异步；迁移 migration_m5_persistence.sql（幂等）
+- 验收：node:test **98/98 通过**（M5 新增 22）、tsc 0 错误、build 通过、8732 行 TS/22 测试文件；HTTP 冒烟 memory profile 全路由正常、pg fail-fast 验证
+- 待真实环境（staging）复核：SKIP LOCKED 并发互斥、租约回收、迁移顺序执行、真实 Stripe/CF/SES 联调；IAM/Story 仓储仍内存（下一批同模式补齐）
+
 ## 放量决策（M4 后）
 凭实测转化与留存重估免费首集回收期，再决定扩免费配额或采购 Assets Advanced（¥1万/月）。
 

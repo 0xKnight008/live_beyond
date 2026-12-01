@@ -17,9 +17,13 @@ export class QueueController {
     try {
       const name = body.name && Object.values(QUEUE).includes(body.name as never) ? body.name : undefined;
       await this.queue.drain(name);
+      const [jobs, deadLetters] = await Promise.all([
+        this.queue.getJobs(name),
+        this.queue.getDeadLetters(),
+      ]);
       return {
-        jobs: this.queue.getJobs(name).map((j) => ({ id: j.id, name: j.name, status: j.status, attempts: j.attemptsMade })),
-        deadLetters: this.queue.getDeadLetters().length,
+        jobs: jobs.map((j) => ({ id: j.id, name: j.name, status: j.status, attempts: j.attemptsMade })),
+        deadLetters: deadLetters.length,
       };
     } catch (e) {
       throw new BadRequestException((e as Error).message);
