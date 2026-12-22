@@ -134,6 +134,11 @@ export class ConsentService {
     if (!c) throw new ConsentError(`素材 ${assetRef} 无肖像授权记录`);
     if (c.status !== ConsentStatus.ACTIVE) throw new ConsentError(`授权状态 ${c.status}，不可用于制作`);
     if (!c.assetRef) throw new ConsentError('授权缺少 asset:// 引用');
+    const localExpiry = c.expiresAt ? new Date(c.expiresAt).getTime() : Number.POSITIVE_INFINITY;
+    if (c.expiresAt && (!Number.isFinite(localExpiry) || localExpiry <= Date.now())) {
+      await this.repo.save({ ...c, status: ConsentStatus.EXPIRED });
+      throw new ConsentError('授权已过期');
+    }
     const check = await this.portrait.assertUsable(c.assetRef);
     if (!check.usable) throw new ConsentError('上游素材校验失败（不可用）');
     if (check.expiresAt.getTime() <= Date.now()) {

@@ -4,6 +4,7 @@
  * 覆盖：美国 AI 披露立法（如加州 AB 系列）/ SAG-AFTRA 告知；中国《生成式 AI 服务管理办法》标识要求。
  * 记录 append-only，作为合规审计证据；生产可对接 C2PA manifest 与平台内容标签 API。
  */
+import { randomUUID } from 'node:crypto';
 import { Locale } from '../../domain/enums';
 
 export const AiDisclosureLabel = {
@@ -65,7 +66,7 @@ export class AiDisclosureService {
 
     const label = input.label ?? AiDisclosureLabel.AI_GENERATED;
     const record: DisclosureRecord = {
-      disclosureId: `disc_${Math.random().toString(36).slice(2, 10)}`,
+      disclosureId: randomUUID(),
       jobId: input.jobId,
       label,
       disclosureKey: 'compliance.ai_disclosure.generated',

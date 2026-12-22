@@ -1,5 +1,6 @@
 import { AccessPolicy } from './delivery.service';
 import { SubscriptionRepository } from '../billing/stripe.types';
+import { US_PRICING } from '../../domain/enums';
 
 /**
  * 播放权益策略：订阅 ACTIVE / PAST_DUE（宽限期内）允许播放。
@@ -8,10 +9,17 @@ import { SubscriptionRepository } from '../billing/stripe.types';
 export class SubscriptionAccessPolicy implements AccessPolicy {
   constructor(private readonly subscriptions: SubscriptionRepository) {}
 
-  async canPlay(userId: string): Promise<boolean> {
+  async canPlay(userId: string, at = new Date()): Promise<boolean> {
     const sub = await this.subscriptions.findByUser(userId);
     if (!sub) return false;
-    return sub.status === 'ACTIVE' || sub.status === 'PAST_DUE' || sub.status === 'TRIAL';
+    const cycleEnd = new Date(sub.cycleEnd).getTime();
+    if (!Number.isFinite(cycleEnd)) return false;
+    const now = at.getTime();
+    if (sub.status === 'ACTIVE' || sub.status === 'TRIAL') return cycleEnd > now;
+    if (sub.status === 'PAST_DUE') {
+      return now < cycleEnd + US_PRICING.RENEW_GRACE_DAYS * 86400e3;
+    }
+    return false;
   }
 }
 

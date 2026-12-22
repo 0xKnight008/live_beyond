@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+
 /**
  * 治理端口与实现：账户级限流 + 全局日成本预算。
  * M4 内存实现（可注入时钟，确定性可测）；生产换 Redis 滑动窗口 + PG 成本汇总，接口不变。
@@ -113,7 +115,7 @@ export class DailyBudgetGuard {
   /** 实际成本落账（作业 READY 后）。 */
   async record(event: Omit<CostEvent, 'costId' | 'occurredAt'> & { occurredAt?: string }): Promise<CostEvent> {
     const full: CostEvent = {
-      costId: `cost_${Math.random().toString(36).slice(2, 10)}`,
+      costId: randomUUID(),
       occurredAt: event.occurredAt ?? this.clock().toISOString(),
       ...event,
     } as CostEvent;

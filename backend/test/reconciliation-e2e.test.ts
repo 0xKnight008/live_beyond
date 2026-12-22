@@ -42,3 +42,14 @@ test('Reconciliation: 出片结算(HOLD→DEBIT)后守恒口径零 HOLD_MISMATCH
   assert.equal(ent!.held, 0);
 });
 
+test('Reconciliation: ACTIVE 订阅完全无流水时也报告 MISSING_GRANT', async () => {
+  const reconciliation = new ReconciliationService(
+    { findByUser: async () => ({ status: 'ACTIVE' }) } as never,
+    { getForCycle: async () => null } as never,
+    { listByUser: async () => [] } as never,
+  );
+  const report = await reconciliation.reconcile('2026-12', ['missing-user']);
+  assert.equal(report.balanced, false);
+  assert.deepEqual(report.issues.map((i) => i.code), ['MISSING_GRANT']);
+});
+

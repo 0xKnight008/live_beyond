@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildHarness } from './harness';
-import { JobStatus, ShotStatus, ConsentJurisdiction, ConsentStatus } from '../src/domain/enums';
+import { JobStatus, ShotStatus, ConsentJurisdiction, ConsentStatus, EngineProvider } from '../src/domain/enums';
+import { buildDefaultAdapters } from '../src/media/fake-video.adapter';
 
 const CYCLE = '2026-12';
 const FUTURE = new Date(Date.now() + 30 * 86400e3).toISOString();
@@ -146,4 +147,67 @@ test('Orchestrator: DAG 顺序——连续性镜头按 dependsOn 串行，seq �
       assert.equal(bySeq.get(dep)!.status, ShotStatus.SUCCEEDED);
     }
   }
+});
+
+test('Orchestrator: 异步 RUNNING 提交经回查成功，不误判 FAILED', async () => {
+  const adapters = buildDefaultAdapters();
+  let submits = 0;
+  let queries = 0;
+  adapters[EngineProvider.MAGI2_HIGGSFIELD].submitShot = async ({ idempotencyKey }) => {
+    submits += 1;
+    return { upstreamTaskId: `task-${idempotencyKey}`, status: 'RUNNING' };
+  };
+  adapters[EngineProvider.MAGI2_HIGGSFIELD].queryTask = async (upstreamTaskId) => {
+    queries += 1;
+    return { upstreamTaskId, status: 'SUCCEEDED', outputUri: `tos://${upstreamTaskId}.mp4`, billedSec: 5, tokens: 10 };
+  };
+  const h = buildHarness(adapters);
+  await seedEntitlement(h);
+  const consent = await h.consent.startConsent({
+    userId: 'u1', characterId: 'lead', jurisdiction: ConsentJurisdiction.US, scopes: ['compose'], redirectUrl: 'x',
+  });
+  await h.consent.completeConsent(consent.consentId, { assetId: 'lead' });
+  const job = await h.orchestrator.createJob({
+    userId: 'u1', instanceId: 'i', nodeId: 'n', sceneGoal: 'g',
+    availableCharacters: [], idempotencyKey: 'async-running', cycle: CYCLE,
+  });
+
+  const result = await h.orchestrator.run(job.jobId);
+  assert.equal(result.status, JobStatus.READY);
+  assert.equal(submits, 2);
+  assert.equal(queries, 2);
+  assert.ok(result.shots.every((s) => s.status === ShotStatus.SUCCEEDED));
+});
+
+test('Orchestrator: 回查持续 UNKNOWN 保持 QUERY_PENDING 并转人工，不重提、不释放预占', async () => {
+  const adapters = buildDefaultAdapters();
+  let submits = 0;
+  let queries = 0;
+  adapters[EngineProvider.MAGI2_HIGGSFIELD].submitShot = async ({ idempotencyKey }) => {
+    submits += 1;
+    return { upstreamTaskId: `unknown-${idempotencyKey}`, status: 'UNKNOWN' };
+  };
+  adapters[EngineProvider.MAGI2_HIGGSFIELD].queryTask = async (upstreamTaskId) => {
+    queries += 1;
+    return { upstreamTaskId, status: 'UNKNOWN' };
+  };
+  const h = buildHarness(adapters);
+  await seedEntitlement(h);
+  const consent = await h.consent.startConsent({
+    userId: 'u1', characterId: 'lead', jurisdiction: ConsentJurisdiction.US, scopes: ['compose'], redirectUrl: 'x',
+  });
+  await h.consent.completeConsent(consent.consentId, { assetId: 'lead' });
+  const job = await h.orchestrator.createJob({
+    userId: 'u1', instanceId: 'i', nodeId: 'n', sceneGoal: 'g',
+    availableCharacters: [], idempotencyKey: 'unknown-pending', cycle: CYCLE,
+  });
+
+  const result = await h.orchestrator.run(job.jobId);
+  assert.equal(result.status, JobStatus.MANUAL_REVIEW);
+  assert.equal(result.shots[0].status, ShotStatus.QUERY_PENDING);
+  assert.ok(result.shots[0].upstreamTaskId);
+  assert.equal(submits, 1);
+  assert.equal(queries, 3);
+  assert.equal((await h.jobs.findById(job.jobId))!.status, JobStatus.MANUAL_REVIEW);
+  assert.equal((await h.entitlements.getForCycle('u1', CYCLE))!.held, 1);
 });

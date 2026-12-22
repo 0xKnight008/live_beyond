@@ -12,12 +12,10 @@ CREATE EXTENSION IF NOT EXISTS "citext";
 -- ---------------------------------------------------------------------
 -- 0. 枚举补齐（V2 新增状态；与 domain/enums.ts const 对象保持字面值一致）
 -- ---------------------------------------------------------------------
+-- queue_jobs 使用独立状态枚举；shot_tasks.route_tag 保持 text，
+-- 与 domain/enums.ts 的 virtual | personalized | premium_portrait 对齐。
 DO $$ BEGIN
   CREATE TYPE queue_job_status AS ENUM ('waiting','active','completed','failed','dead');
-EXCEPTION WHEN duplicate_object THEN NULL; END $$;
-
-DO $$ BEGIN
-  CREATE TYPE shot_route_tag AS ENUM ('magi2','seedance','libtv');
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- ---------------------------------------------------------------------
@@ -27,18 +25,24 @@ ALTER TABLE production_jobs
   ADD COLUMN IF NOT EXISTS hold_key        text,
   ADD COLUMN IF NOT EXISTS master_uri      text,
   ADD COLUMN IF NOT EXISTS cycle           text,
-  ADD COLUMN IF NOT EXISTS node_id         text,
-  ADD COLUMN IF NOT EXISTS shot_budget_sec_existing int;
+  ADD COLUMN IF NOT EXISTS node_id         text;
 
 -- 既有 shot_budget_sec 已存在；成本上限 cost_cap 已存在（V1 CNY，V2 复用作 USD 数值列，语义在应用层）
 ALTER TABLE shot_tasks
-  ADD COLUMN IF NOT EXISTS route_tag         shot_route_tag,
+  ADD COLUMN IF NOT EXISTS route_tag         text,
   ADD COLUMN IF NOT EXISTS contains_real_face boolean NOT NULL DEFAULT false,
   ADD COLUMN IF NOT EXISTS provider          text,
   ADD COLUMN IF NOT EXISTS output_uri        text,
   ADD COLUMN IF NOT EXISTS spec_json         jsonb NOT NULL DEFAULT '{}',
   ADD COLUMN IF NOT EXISTS depends_on_seq    int[] NOT NULL DEFAULT '{}',
   ADD COLUMN IF NOT EXISTS route_seq         int;
+
+-- 修复早期 M5 的错误枚举/约束：route_tag 是领域路由标签，provider 在首次落镜头时尚未选路。
+ALTER TABLE production_jobs DROP COLUMN IF EXISTS shot_budget_sec_existing;
+ALTER TABLE shot_tasks ALTER COLUMN route_tag TYPE text;
+DROP TYPE IF EXISTS shot_route_tag;
+ALTER TABLE shot_tasks ALTER COLUMN provider DROP NOT NULL;
+ALTER TABLE shot_tasks ALTER COLUMN provider DROP DEFAULT;
 
 -- 镜头幂等：同作业同 seq 唯一（已有 UNIQUE(job_id, seq)），上游句柄回查索引
 CREATE INDEX IF NOT EXISTS idx_shot_upstream ON shot_tasks(upstream_task_id) WHERE upstream_task_id IS NOT NULL;

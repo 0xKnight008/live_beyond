@@ -2,6 +2,7 @@
  * 管理后台领域服务（M4）：失败作业台、人工复核、权利登记只读视图、剧本只读视图。
  * 复核动作走既有状态机与队列，不绕过任何门禁；复核记录 append-only 留痕。
  */
+import { randomUUID } from 'node:crypto';
 import { JobStatus, assertTransition } from '../../domain/enums';
 import { JobRepository, ProductionJob } from '../production/production.repositories';
 import { ConsentRepository } from '../consent/consent.service';
@@ -93,7 +94,7 @@ export class AdminService {
     await this.jobs.save(job);
 
     await this.reviews.add({
-      reviewId: `rev_${Math.random().toString(36).slice(2, 10)}`,
+      reviewId: randomUUID(),
       jobId: input.jobId,
       reviewerId: input.reviewerId,
       decision: input.decision,

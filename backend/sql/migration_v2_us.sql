@@ -2,13 +2,21 @@
 -- 在 schema.sql 基础上执行；幂等（IF NOT EXISTS / IF EXISTS）。
 
 -- 三语 locale
-CREATE TYPE locale_t AS ENUM ('zh-CN','en-US','es-US');
+DO $$ BEGIN
+  CREATE TYPE locale_t AS ENUM ('zh-CN','en-US','es-US');
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 -- 引擎供应商
-CREATE TYPE engine_provider_t AS ENUM ('magi2_higgsfield','libtv','seedance');
+DO $$ BEGIN
+  CREATE TYPE engine_provider_t AS ENUM ('magi2_higgsfield','libtv','seedance');
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 -- 交付通道
-CREATE TYPE delivery_provider_t AS ENUM ('cloudflare_stream','mux','youtube_marketing');
+DO $$ BEGIN
+  CREATE TYPE delivery_provider_t AS ENUM ('cloudflare_stream','mux','youtube_marketing');
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 -- 合规法域
-CREATE TYPE jurisdiction_t AS ENUM ('US','CN','EU');
+DO $$ BEGIN
+  CREATE TYPE jurisdiction_t AS ENUM ('US','CN','EU');
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 ALTER TABLE users ADD COLUMN IF NOT EXISTS locale locale_t NOT NULL DEFAULT 'en-US';
 
