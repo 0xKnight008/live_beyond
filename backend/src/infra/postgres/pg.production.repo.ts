@@ -83,7 +83,7 @@ function mapShot(r: ShotRow): ShotTask {
       characterAssetRefs: [],
       sceneRefs: [],
     }),
-    routeTag: (r.route_tag ?? 'magi2') as ShotTask['routeTag'],
+    routeTag: (r.route_tag ?? 'virtual') as ShotTask['routeTag'],
     containsRealFace: r.contains_real_face,
     provider: r.provider ?? undefined,
     upstreamTaskId: r.upstream_task_id ?? undefined,

@@ -58,3 +58,16 @@ test('Consent: 无授权记录的 asset 被门禁拒绝', async () => {
   const { c } = svc();
   await assert.rejects(() => c.assertUsableForAsset('asset://portrait/none'), ConsentError);
 });
+
+test('Consent: 本地授权已过期时，即使上游仍有效也必须拒绝并落 EXPIRED', async () => {
+  const { c, repo } = svc();
+  const start = await c.startConsent({
+    userId: 'u', characterId: 'char', jurisdiction: ConsentJurisdiction.US,
+    scopes: ['compose'], redirectUrl: 'x',
+  });
+  const done = await c.completeConsent(start.consentId, { assetId: 'local-expiry' });
+  await repo.save({ ...done, expiresAt: new Date(Date.now() - 1000).toISOString() });
+
+  await assert.rejects(() => c.assertUsableForAsset(done.assetRef!), /授权已过期/);
+  assert.equal((await repo.findById(start.consentId))!.status, ConsentStatus.EXPIRED);
+});

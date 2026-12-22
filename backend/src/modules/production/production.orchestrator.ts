@@ -143,6 +143,12 @@ export class ProductionOrchestrator {
       }
     } catch (e) {
       if (job.status === JobStatus.CONSENT_EXPIRED) throw e;
+      if (shotEntities.some((s) => s.status === ShotStatus.QUERY_PENDING)) {
+        // 上游结果仍不明不是制作失败：保留预占与镜头句柄，交人工回查，禁止重提。
+        this.transition(job, JobStatus.MANUAL_REVIEW);
+        await this.jobs.save(job);
+        return this.summarize(job, shotEntities);
+      }
       return await this.fail(job, (e as Error).message);
     }
 
@@ -216,11 +222,12 @@ export class ProductionOrchestrator {
       return;
     }
 
-    // 结果不明：只回查，绝不重提
-    if (handle.status === 'UNKNOWN' || !handle.status) {
+    shot.upstreamTaskId = handle.upstreamTaskId;
+    // 正常异步提交（SUBMITTED/RUNNING）与结果不明（UNKNOWN）都只能回查，不能直接判失败。
+    if (!['SUCCEEDED', 'FAILED'].includes(handle.status)) {
       shot.status = ShotStatus.QUERY_PENDING;
       await this.shots.save(shot);
-      handle = await this.queryUntilKnown(shot, handle.upstreamTaskId);
+      handle = await this.queryUntilSettled(shot, handle.upstreamTaskId);
     }
 
     shot.upstreamTaskId = handle.upstreamTaskId;
@@ -229,26 +236,25 @@ export class ProductionOrchestrator {
       shot.outputUri = handle.outputUri;
       shot.billedSec = handle.billedSec ?? 0;
       shot.tokens = handle.tokens ?? 0;
-    } else {
+      shot.errorNote = undefined;
+    } else if (handle.status === 'FAILED') {
       shot.status = ShotStatus.FAILED;
-      shot.errorNote = handle.failureReason ?? `上游状态 ${handle.status}`;
+      shot.errorNote = handle.failureReason ?? '上游生成失败';
+    } else {
+      shot.status = ShotStatus.QUERY_PENDING;
+      shot.errorNote = `回查后上游仍为 ${handle.status}，转人工对账`;
     }
     await this.shots.save(shot);
   }
 
-  /** 回查：有限次，仍不明则保持 QUERY_PENDING 交人工对账（不重提）。 */
-  private async queryUntilKnown(shot: ShotTask, taskId: string, maxRounds = 3): Promise<GenerationHandle> {
+  /** 回查：有限次，仍未终结则保持 QUERY_PENDING 交人工对账（不重提）。 */
+  private async queryUntilSettled(shot: ShotTask, taskId: string, maxRounds = 3): Promise<GenerationHandle> {
     const provider = shot.provider as EngineProvider;
     const adapter = this.router.adapter(provider);
-    let handle = await adapter.queryTask(taskId);
-    let round = 0;
-    while (handle.status === 'UNKNOWN' && round < maxRounds) {
-      round += 1;
+    let handle: GenerationHandle = { upstreamTaskId: taskId, status: 'UNKNOWN' };
+    for (let round = 0; round < maxRounds; round += 1) {
       handle = await adapter.queryTask(taskId);
-    }
-    if (handle.status === 'UNKNOWN') {
-      // 保持 QUERY_PENDING，交由人工对账，绝不重新 submit
-      shot.errorNote = '回查仍不明，转人工对账';
+      if (handle.status === 'SUCCEEDED' || handle.status === 'FAILED') break;
     }
     return handle;
   }

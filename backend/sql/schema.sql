@@ -3,6 +3,7 @@
 -- 不可变流水表只追加，应用层禁止 UPDATE/DELETE（另用规则/权限加固）。
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+CREATE EXTENSION IF NOT EXISTS "citext";
 
 -- ---------- 枚举 ----------
 CREATE TYPE job_status AS ENUM (

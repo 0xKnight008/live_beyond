@@ -250,9 +250,17 @@ export class PgCostLedger implements CostLedger {
   constructor(private readonly db: PgExecutor) {}
   async append(event: CostEvent): Promise<void> {
     await this.db.query(
-      `INSERT INTO cost_events (cost_id, user_id, job_id, amount_usd, source, occurred_at)
-       VALUES ($1,$2,$3,$4,$5,$6)`,
-      [event.costId, event.userId, event.jobId, event.amountUsd, event.source, event.occurredAt],
+      `INSERT INTO cost_events (cost_id, user_id, job_id, amount_usd, source, occurred_at, day_utc)
+       VALUES ($1,$2,$3,$4,$5,$6,($7::timestamptz AT TIME ZONE 'UTC')::date)`,
+      [
+        event.costId,
+        event.userId,
+        event.jobId,
+        event.amountUsd,
+        event.source,
+        event.occurredAt,
+        event.occurredAt,
+      ],
     );
   }
   async listByDay(dayUtc: string): Promise<CostEvent[]> {

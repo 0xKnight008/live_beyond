@@ -82,6 +82,7 @@ class MiniPg {
         .slice(0, limit);
       for (const r of picked) {
         r.status = 'active';
+        r.attempts_made += 1;
         r.claimed_by = this.workerId;
         r.lease_expires_at = new Date(now + leaseMs);
         r.updated_at = new Date(now);
@@ -172,6 +173,7 @@ test('PgQueue：成功路径 waiting→active→completed', async () => {
   assert.equal(ran, 1);
   const jobs = await q.getJobs('demo');
   assert.equal(jobs[0].status, 'completed');
+  assert.equal(jobs[0].attemptsMade, 1);
   assert.equal((await q.getDeadLetters()).length, 0);
 });
 

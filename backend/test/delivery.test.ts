@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { DeliveryService, InMemoryDeliveryRepository, AccessPolicy } from '../src/modules/delivery/delivery.service';
 import { FakeCloudflareStreamAdapter } from '../src/media/fake-cloudflare.adapter';
 import { Locale } from '../src/domain/enums';
+import { SubscriptionAccessPolicy } from '../src/modules/delivery/access.policy';
+import { InMemorySubscriptionRepository, SubscriptionRecord } from '../src/modules/billing/stripe.types';
 
 class FakeAccess implements AccessPolicy {
   allowed = true;
@@ -93,4 +95,22 @@ test('Delivery: AI 标记缺失时拒绝入片（合规强制）', async () => {
       }),
     /AI 内容标记/,
   );
+});
+
+test('Delivery: 订阅播放权益受账期与 PAST_DUE 宽限期约束', async () => {
+  const subscriptions = new InMemorySubscriptionRepository();
+  const policy = new SubscriptionAccessPolicy(subscriptions);
+  const sub: SubscriptionRecord = {
+    subId: 'sub-1', userId: 'u1', externalSubId: 'stripe-1', customerId: 'cus-1',
+    planCode: 'renew19.99', status: 'ACTIVE', autoRenew: true,
+    cycleStart: '2026-12-01T00:00:00.000Z', cycleEnd: '2026-12-31T00:00:00.000Z',
+    updatedAt: '2026-12-01T00:00:00.000Z',
+  };
+  await subscriptions.save(sub);
+  assert.equal(await policy.canPlay('u1', new Date('2026-12-30T23:59:59.000Z')), true);
+  assert.equal(await policy.canPlay('u1', new Date('2027-01-01T00:00:00.000Z')), false);
+
+  await subscriptions.save({ ...sub, status: 'PAST_DUE' });
+  assert.equal(await policy.canPlay('u1', new Date('2027-01-06T00:00:00.000Z')), true);
+  assert.equal(await policy.canPlay('u1', new Date('2027-01-08T00:00:00.000Z')), false);
 });

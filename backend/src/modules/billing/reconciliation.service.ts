@@ -37,7 +37,14 @@ export class ReconciliationService {
 
     for (const userId of userIds) {
       const entries = (await this.ledger.listByUser(userId)).filter((e) => e.cycle === cycle);
-      if (!entries.length) continue;
+      const sub = await this.subscriptions.findByUser(userId);
+      if (!entries.length) {
+        // 无流水正是漏发额度的典型场景，不能提前跳过订阅检查。
+        if (sub?.status === 'ACTIVE') {
+          issues.push({ severity: 'error', code: 'MISSING_GRANT', userId, detail: 'ACTIVE 订阅但账期未发放额度' });
+        }
+        continue;
+      }
 
       const grants = entries.filter((e) => e.type === LedgerType.GRANT);
       const holds = entries.filter((e) => e.type === LedgerType.HOLD);
@@ -77,7 +84,6 @@ export class ReconciliationService {
       }
 
       // 2. ACTIVE 订阅但本账期无发放
-      const sub = await this.subscriptions.findByUser(userId);
       if (sub?.status === 'ACTIVE' && granted === 0) {
         issues.push({ severity: 'error', code: 'MISSING_GRANT', userId, detail: 'ACTIVE 订阅但账期未发放额度' });
       }

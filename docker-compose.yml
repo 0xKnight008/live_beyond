@@ -11,6 +11,8 @@ services:
     volumes:
       - ifilm_pg:/var/lib/postgresql/data
       - ./backend/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./backend/sql/migration_v2_us.sql:/docker-entrypoint-initdb.d/02-migration-v2-us.sql:ro
+      - ./backend/sql/migration_m5_persistence.sql:/docker-entrypoint-initdb.d/03-migration-m5-persistence.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ifilm -d ifilm"]
       interval: 5s

@@ -51,9 +51,16 @@ interactive-film-v1/
 ## 本地启动（基础设施）
 
 ```bash
-docker compose up -d        # Postgres 5432 / Redis 6379
+docker compose up -d        # 新数据卷自动依次执行 schema、V2、M5 迁移
+cd backend && npm ci && npm start
+```
+
+已有数据库升级时按顺序执行全部迁移（M5 包含持久队列等必需表）：
+
+```bash
 psql $DATABASE_URL -f backend/sql/schema.sql
-psql $DATABASE_URL -f backend/sql/migration_v2_us.sql   # V2 增量迁移
+psql $DATABASE_URL -f backend/sql/migration_v2_us.sql
+psql $DATABASE_URL -f backend/sql/migration_m5_persistence.sql
 ```
 
 ## 铁律（实现时不得违反）

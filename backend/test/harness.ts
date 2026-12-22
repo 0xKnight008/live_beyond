@@ -1,4 +1,6 @@
 import { EngineRouter } from '../src/media/engine-router';
+import { EngineProvider } from '../src/domain/enums';
+import { VideoModelAdapter } from '../src/media/model-adapter.interface';
 import { buildDefaultAdapters } from '../src/media/fake-video.adapter';
 import { FakePortraitAssetAdapter } from '../src/media/fake-portrait.adapter';
 import { ConsentService, InMemoryConsentRepository } from '../src/modules/consent/consent.service';
@@ -29,7 +31,9 @@ export interface Harness {
   portrait: FakePortraitAssetAdapter;
 }
 
-export function buildHarness(): Harness {
+export function buildHarness(
+  adapters: Record<EngineProvider, VideoModelAdapter> = buildDefaultAdapters(),
+): Harness {
   const jobs = new InMemoryJobRepository();
   const shots = new InMemoryShotRepository();
   const entitlements = new InMemoryEntitlementRepository();
@@ -38,7 +42,7 @@ export function buildHarness(): Harness {
   const portrait = new FakePortraitAssetAdapter();
   const consent = new ConsentService(consentRepo, portrait);
   const quota = new QuotaService(entitlements, ledger);
-  const router = new EngineRouter({ adapters: buildDefaultAdapters() });
+  const router = new EngineRouter({ adapters });
   const orchestrator = new ProductionOrchestrator(
     jobs,
     shots,
