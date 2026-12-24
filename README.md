@@ -42,8 +42,9 @@ interactive-film-v1/
 │       ├── media/engine-router.ts             # V2 多供应商按镜头选路
 │       ├── media/delivery-adapter.interface.ts # Cloudflare 交付/签名 URL/90天
 │       └── modules/              # iam/story/consent/production/media/billing/notification/admin
-├── i18n/locales/                 # V2 三语资源 en-US / zh-CN / es-US
-├── frontend/                     # Next.js 14 C端 + Admin（后续填充）
+├── web/                          # React 19 + Vite 三语官网、落地页与法律页面
+│   ├── src/                      # Pop Art 首页、Break The Frame Logo、三语条款与隐私政策
+│   └── scripts/prerender.mjs     # 九个路由的静态预渲染、SEO 与 sitemap
 └── contracts/
     └── story-graph.last-train.json   # 剧本图 Schema 样例（版本锁定）
 ```
@@ -62,6 +63,20 @@ psql $DATABASE_URL -f backend/sql/schema.sql
 psql $DATABASE_URL -f backend/sql/migration_v2_us.sql
 psql $DATABASE_URL -f backend/sql/migration_m5_persistence.sql
 ```
+
+## 官网（web/）
+
+官网默认使用 en-US，并提供 zh-CN / es-US 三语首页、使用条款和隐私政策，共九个静态预渲染路由。所选 Classic Pop「Break The Frame」无箭头 Logo 已应用于页头、页尾和网站图标。
+
+```bash
+cd web
+npm ci
+npm run dev                 # 本地开发
+npm run lint && npm run build  # 校验并生成 dist/
+npm run preview             # 预览生产构建
+```
+
+详细路由、静态部署及上线前法律内容检查见 `web/README.md`。
 
 ## 铁律（实现时不得违反）
 

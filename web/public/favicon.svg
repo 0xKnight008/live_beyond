@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#FFF500"/>
+  <g font-family="Archivo Black, sans-serif" font-weight="900">
+    <path d="M10 10H66M10 10V110M10 110H110M110 110V66" fill="none" stroke="#000" stroke-width="7"/>
+    <text x="21" y="79" fill="#000" font-size="52">L</text>
+    <text x="59" y="83" fill="#FE3B1F" font-size="52">B</text>
+    <text x="55" y="79" fill="#0099FF" font-size="52">B</text>
+  </g>
+</svg>
