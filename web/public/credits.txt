@@ -1,0 +1,23 @@
+LIVE BEYOND — imagery and font credits
+
+Night railway platform (hero and social cards)
+Source: Pixabay, “Night railway platform with an approaching train, black-and-white photo”
+https://pixabay.com/photos/train-station-night-white-black-4649268/
+License: Pixabay Content License. Cropped, converted to WebP, and graded for the site.
+
+Passenger portrait
+Source: Pexels, “A Grayscale of a Woman Travelling in a Train”
+https://www.pexels.com/photo/a-grayscale-of-a-woman-travelling-in-a-train-13755878/
+License: Pexels License. Cropped, converted to WebP, and graded for the site.
+
+Passenger silhouettes
+Source: Pexels, “Silhouette of People behind Train Windows at Sunset”
+https://www.pexels.com/photo/silhouette-of-people-behind-train-windows-at-sunset-18597865/
+License: Pexels License. Converted to monochrome WebP and graded for the site.
+
+Antonio and Azeret Mono typefaces
+Distributed by @fontsource/antonio and @fontsource/azeret-mono under the SIL Open Font License.
+https://fonts.google.com/specimen/Antonio
+https://fonts.google.com/specimen/Azeret+Mono
+
+All film names, product copy, interface graphics, and branch-scene text are created for Live Beyond. Stock people shown are editorial imagery, not users of the product.
