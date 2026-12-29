@@ -36,13 +36,18 @@
 .legal-email { display: inline-flex; align-items: baseline; gap: 3px; border-bottom: 2px solid currentColor; color: var(--red); font-weight: 600; overflow-wrap: anywhere; }
 .legal-email svg { width: 12px; height: 12px; align-self: center; }
 
-.legal-footer { display: grid; gap: 28px; padding: 48px 20px 28px; border-top: 2px solid var(--paper); background: var(--ink); color: var(--paper); }
+.legal-footer { display: grid; gap: 28px; padding: 48px 20px 28px; border-top: 2px solid var(--ink); background: var(--green); color: var(--ink); }
 .legal-footer-brand { width: 190px; }
+.legal-footer .logo-svg path { stroke: var(--ink); }
+.legal-footer .logo-svg text { fill: var(--ink); }
+.legal-footer .logo-svg text:nth-of-type(2), .legal-footer .logo-svg text:nth-of-type(4) { fill: var(--blue); filter: drop-shadow(2px 2px 0 var(--orange)); }
 .legal-footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
-.legal-footer nav a { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; border-bottom: 1px solid #777; font-family: var(--font-mono); font-size: .62rem; }
-.legal-footer nav a:hover, .legal-footer nav a[aria-current='page'] { color: var(--yellow); border-color: var(--yellow); }
+.legal-footer nav a { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; border-bottom: 1px solid rgb(0 0 0 / 48%); color: var(--ink); font-family: var(--font-mono); font-size: .62rem; transition: background .18s ease-out, color .18s ease-out, border-color .18s ease-out; }
+.legal-footer nav a:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.legal-footer nav a[aria-current='page'] { border-color: var(--ink); color: var(--ink); }
 .legal-footer nav svg { width: 13px; }
-.legal-footer > p { margin: 0; color: #999; font-family: var(--font-mono); font-size: .52rem; letter-spacing: .05em; }
+.legal-footer > p { margin: 0; color: var(--ink); font-family: var(--font-mono); font-size: .52rem; letter-spacing: .05em; }
+.legal-footer a:focus-visible { outline-color: var(--ink); }
 
 @media (min-width: 768px) {
   .legal-header { padding-right: 32px; padding-left: 32px; }

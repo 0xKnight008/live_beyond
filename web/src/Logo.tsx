@@ -8,7 +8,7 @@ type LogoProps = {
 export default function Logo({ className = '', iconOnly = false, monochrome = false, label = 'LIVE BEYOND' }: LogoProps) {
   const frame = monochrome ? 'currentColor' : '#000000'
   const primary = monochrome ? 'currentColor' : '#0099FF'
-  const offset = monochrome ? 'currentColor' : '#FE3B1F'
+  const offset = monochrome ? 'currentColor' : '#FF8E4D'
   const icon = (
     <>
       <path d="M3.5 3.5H70M3.5 3.5V116.5M3.5 116.5H116.5M116.5 116.5V65" fill="none" stroke={frame} strokeWidth="7" />

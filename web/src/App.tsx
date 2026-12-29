@@ -12,7 +12,7 @@ const languageLinks: { locale: Locale; label: string; short: string }[] = [
   { locale: 'es-US', label: 'Español (US)', short: 'ES' },
 ]
 
-function PopImage({ name, alt, eager = false }: { name: 'platform' | 'passenger' | 'silhouette'; alt: string; eager?: boolean }) {
+function PopImage({ name, alt, eager = false }: { name: 'platform' | 'commuter-halftone' | 'silhouette'; alt: string; eager?: boolean }) {
   return (
     <picture>
       <source media="(max-width: 767px)" srcSet={`/media/${name}-768.webp`} />
@@ -87,7 +87,7 @@ function HeroArt({ imageAlt, reality }: { imageAlt: string; reality: string }) {
       <div className="art-color-field" aria-hidden="true" />
       <div className="art-dots" aria-hidden="true" />
       <div className="pop-frame hero-frame">
-        <PopImage name="passenger" alt={imageAlt} eager />
+        <PopImage name="commuter-halftone" alt={imageAlt} eager />
         <div className="image-screen" aria-hidden="true" />
         <span className="frame-index">SUBJECT / 001</span>
       </div>
@@ -250,7 +250,7 @@ export default function App({ locale = 'en-US' }: { locale?: Locale }) {
         </section>
       </main>
 
-      <footer className="site-footer"><a className="wordmark footer-wordmark brand-link" href={c.path} aria-label="LIVE BEYOND home"><Logo /></a><p>{c.footer.tagline}</p><a className="footer-domain" href={c.path}>{BRAND.domain}<ArrowUpRight aria-hidden="true" /></a><div className="footer-links"><a href={legalPath(locale, 'terms')}>{c.footer.terms}</a><a href={legalPath(locale, 'privacy')}>{c.footer.privacy}</a><a href="https://github.com/0xKnight008/live_beyond" target="_blank" rel="noreferrer">{c.footer.github}<ArrowUpRight aria-hidden="true" /></a><a href="/credits.txt" target="_blank" rel="noreferrer">{c.footer.credits}</a></div><p className="footer-legal">{c.footer.legal} · {new Date().getFullYear()}</p></footer>
+      <footer className="site-footer"><a className="wordmark footer-wordmark brand-link" href={c.path} aria-label="LIVE BEYOND home"><Logo /></a><p>{c.footer.tagline}</p><a className="footer-domain" href={c.path}>{BRAND.domain}<ArrowUpRight aria-hidden="true" /></a><div className="footer-links"><a href={legalPath(locale, 'terms')}>{c.footer.terms}</a><a href={legalPath(locale, 'privacy')}>{c.footer.privacy}</a></div><p className="footer-legal">{c.footer.legal} · {new Date().getFullYear()}</p></footer>
     </>
   )
 }
