@@ -1,0 +1,12 @@
+{
+  "name": "livebeyond-site",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "livebeyond.io", "custom_domain": true },
+    { "pattern": "www.livebeyond.io", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist"
+  }
+}

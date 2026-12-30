@@ -1,0 +1,311 @@
+name: livebeyond-cicd
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deploy target
+        required: true
+        default: all
+        type: choice
+        options: [all, web, api]
+      skip_smoke:
+        description: Skip production smoke tests
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: livebeyond-${{ github.ref }}
+  # Keep production deploys queued; only cancel stale PR runs.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+  CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+  HYPERDRIVE_ID: ${{ vars.LIVEBEYOND_HYPERDRIVE_ID }}
+  LIVEBEYOND_API_BASE: https://api.livebeyond.io
+  SITE_BASE: https://livebeyond.io
+
+jobs:
+  changes:
+    name: Detect changed paths
+    runs-on: ubuntu-latest
+    outputs:
+      web: ${{ steps.filter.outputs.web }}
+      backend: ${{ steps.filter.outputs.backend }}
+      workflows: ${{ steps.filter.outputs.workflows }}
+      deploy_web: ${{ steps.deploy-targets.outputs.web }}
+      deploy_api: ${{ steps.deploy-targets.outputs.api }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            web:
+              - 'web/**'
+            backend:
+              - 'backend/**'
+              - 'contracts/**'
+            workflows:
+              - '.github/workflows/**'
+      - id: deploy-targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            target="${{ github.event.inputs.target }}"
+            echo "web=$([[ "$target" == "all" || "$target" == "web" ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+            echo "api=$([[ "$target" == "all" || "$target" == "api" ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ github.event_name }}" == "push" && "${{ github.ref }}" == "refs/heads/main" ]]; then
+            echo "web=${{ steps.filter.outputs.web }}" >> "$GITHUB_OUTPUT"
+            echo "api=${{ steps.filter.outputs.backend }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "web=false" >> "$GITHUB_OUTPUT"
+            echo "api=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  web-checks:
+    name: Web build and lint
+    needs: changes
+    if: ${{ needs.changes.outputs.web == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify prerendered routes exist
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in dist/index.html dist/terms/index.html dist/privacy/index.html dist/zh-cn/index.html dist/es-us/index.html; do
+            test -f "$f"
+          done
+
+  backend-checks:
+    name: Backend tests and Worker dry-run
+    needs: changes
+    if: ${{ needs.changes.outputs.backend == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run worker:typecheck
+      - name: Render production Wrangler config from CI variables
+        if: ${{ vars.LIVEBEYOND_HYPERDRIVE_ID != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const hyperdriveId = process.env.HYPERDRIVE_ID;
+          if (!/^[a-f0-9]{32}$/.test(hyperdriveId)) throw new Error('LIVEBEYOND_HYPERDRIVE_ID must be a 32-char hex id');
+          const p = 'wrangler.jsonc';
+          let s = fs.readFileSync(p, 'utf8');
+          s = s.replace(/("id"\s*:\s*")[a-f0-9]{32}(")/g, `$1${hyperdriveId}$2`);
+          fs.writeFileSync('.wrangler-ci.jsonc', s);
+          NODE
+      - name: Worker dry-run
+        run: |
+          if [[ -f .wrangler-ci.jsonc ]]; then
+            npx wrangler deploy --dry-run --config .wrangler-ci.jsonc --outdir /tmp/livebeyond-api-dryrun
+          else
+            npm run worker:dry-run
+          fi
+
+  preview-web:
+    name: Web PR preview version
+    needs: [changes, web-checks]
+    if: ${{ github.event_name == 'pull_request' && needs.changes.outputs.web == 'true' && needs.web-checks.result == 'success' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Upload PR preview version
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > wrangler.preview.jsonc <<'JSONC'
+          {
+            "name": "livebeyond-site",
+            "compatibility_date": "2026-12-29",
+            "assets": { "directory": "./dist" }
+          }
+          JSONC
+          npx wrangler versions upload \
+            --config wrangler.preview.jsonc \
+            --preview-alias "pr-${{ github.event.pull_request.number }}" \
+            --message "PR #${{ github.event.pull_request.number }} preview"
+      - name: Preview skipped for fork or missing Cloudflare token
+        if: ${{ env.CLOUDFLARE_API_TOKEN == '' }}
+        run: echo "CLOUDFLARE_API_TOKEN is unavailable; PR build passed but preview upload was skipped."
+
+  deploy-web:
+    name: Deploy static site to Cloudflare Workers
+    needs: [changes, web-checks]
+    if: ${{ always() && needs.changes.outputs.deploy_web == 'true' && needs.web-checks.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Validate Wrangler config
+        run: npx wrangler deploy --dry-run --config wrangler.jsonc --outdir /tmp/livebeyond-site-dryrun
+      - name: Deploy livebeyond-site
+        run: npx wrangler deploy --config wrangler.jsonc
+      - name: Verify site
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import time, urllib.request
+          urls = [
+            "https://livebeyond.io/",
+            "https://www.livebeyond.io/",
+            "https://livebeyond.io/terms/",
+            "https://livebeyond.io/privacy/",
+            "https://livebeyond.io/zh-cn/",
+            "https://livebeyond.io/es-us/",
+          ]
+          for url in urls:
+              last = None
+              for attempt in range(1, 7):
+                  try:
+                      with urllib.request.urlopen(url, timeout=30) as r:
+                          if r.status == 200:
+                              print("OK", url)
+                              break
+                          last = f"HTTP {r.status}"
+                  except Exception as exc:
+                      last = repr(exc)
+                  print(f"retry {attempt}/6 {url}: {last}")
+                  time.sleep(attempt * 5)
+              else:
+                  raise SystemExit(f"FAILED {url}: {last}")
+          PY
+
+  deploy-api:
+    name: Deploy API Worker to Cloudflare Workers
+    needs: [changes, backend-checks]
+    if: ${{ always() && needs.changes.outputs.deploy_api == 'true' && needs.backend-checks.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run worker:typecheck
+      - name: Render production config
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$HYPERDRIVE_ID"
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const hyperdriveId = process.env.HYPERDRIVE_ID;
+          if (!/^[a-f0-9]{32}$/.test(hyperdriveId)) throw new Error('invalid hyperdrive id');
+          const s = fs.readFileSync('wrangler.jsonc', 'utf8')
+            .replace(/("id"\s*:\s*")[a-f0-9]{32}(")/g, `$1${hyperdriveId}$2`);
+          fs.writeFileSync('wrangler.ci.jsonc', s);
+          NODE
+      - name: Deploy livebeyond-api
+        run: npx wrangler deploy --config wrangler.ci.jsonc
+      - name: Verify health
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, time, urllib.request
+          url = "https://api.livebeyond.io/health"
+          last = None
+          for attempt in range(1, 9):
+              try:
+                  with urllib.request.urlopen(url, timeout=30) as r:
+                      data = json.loads(r.read())
+                      assert r.status == 200, r.status
+                      assert data["status"] == "ok", data
+                      assert data["runtime"] == "cloudflare-workers", data
+                      assert data["persistence"] == "pg", data
+                      print(json.dumps(data, indent=2))
+                      break
+              except Exception as exc:
+                  last = exc
+                  print(f"retry {attempt}/8: {exc!r}")
+                  time.sleep(attempt * 5)
+          else:
+              raise SystemExit(f"health check failed: {last!r}")
+          PY
+      - name: Production smoke test
+        if: ${{ vars.LIVEBEYOND_RUN_PROD_SMOKE == 'true' && !(github.event_name == 'workflow_dispatch' && github.event.inputs.skip_smoke == 'true') }}
+        env:
+          INTERNAL_API_TOKEN: ${{ secrets.LIVEBEYOND_INTERNAL_TOKEN }}
+          DATABASE_URL: ${{ secrets.LIVEBEYOND_DATABASE_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$INTERNAL_API_TOKEN"
+          test -n "$DATABASE_URL"
+          node scripts/ci-prod-smoke.mjs
+      - name: Skip smoke notice
+        if: ${{ vars.LIVEBEYOND_RUN_PROD_SMOKE != 'true' || (github.event_name == 'workflow_dispatch' && github.event.inputs.skip_smoke == 'true') }}
+        run: |
+          echo "Production smoke skipped. Set Variable LIVEBEYOND_RUN_PROD_SMOKE=true and configure LIVEBEYOND_INTERNAL_TOKEN plus LIVEBEYOND_DATABASE_URL secrets to enable."
