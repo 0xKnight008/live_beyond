@@ -40,7 +40,7 @@ export interface SiteContent {
   }
   faq: { chapter: string; title: string; items: { q: string; a: string }[] }
   final: { kicker: string; title: string; body: string; cta: string; note: string; planLabel: string }
-  footer: { tagline: string; terms: string; privacy: string; github: string; credits: string; legal: string }
+  footer: { tagline: string; terms: string; privacy: string; legal: string }
 }
 
 export const SITE_URL = 'https://livebeyond.io'
@@ -65,7 +65,7 @@ export const content: Record<Locale, SiteContent> = {
       titleLines: ['YOUR FACE.', 'YOUR CHOICES.', 'YOUR FILM.'],
       synopsis: 'Step aboard The Last Train. Become the lead, make irreversible choices, and watch a cinematic mystery unfold around you.',
       cta: 'Start your free episode', secondary: 'Enter the story',
-      meta: ['FIRST EPISODE FREE', 'EN · 中文 · ES', 'AI-GENERATED FILM'], imageAlt: 'A night train approaching an empty platform',
+      meta: ['FIRST EPISODE FREE', 'EN · 中文 · ES', 'AI-GENERATED FILM'], imageAlt: 'A man standing before a moving train',
     },
     story: {
       chapter: 'THE FILM / 01', title: 'The last train is already moving.',
@@ -118,7 +118,7 @@ export const content: Record<Locale, SiteContent> = {
       ],
     },
     final: { kicker: 'YOUR SEAT IS WAITING', title: 'The next scene begins with you.', body: 'Play the free concept scene and make the choice that changes your story snapshot.', cta: 'Play the free scene', note: 'No upload. No payment. Just one decision.', planLabel: 'SELECTED PLAN' },
-    footer: { tagline: 'PERSONALIZED STORIES. IRREVERSIBLE CHOICES.', terms: 'Terms of Use', privacy: 'Privacy Policy', github: 'View project', credits: 'Imagery credits', legal: 'AI-GENERATED CONCEPT EXPERIENCE' },
+    footer: { tagline: 'PERSONALIZED STORIES. IRREVERSIBLE CHOICES.', terms: 'Terms of Use', privacy: 'Privacy Policy', legal: 'AI-GENERATED CONCEPT EXPERIENCE' },
   },
   'zh-CN': {
     htmlLang: 'zh-CN', path: '/zh-cn/', ogLocale: 'zh_CN', ogImage: '/media/og-zh.jpg',
@@ -133,7 +133,7 @@ export const content: Record<Locale, SiteContent> = {
       titleLines: ['你的面孔。', '你的选择。', '你的电影。'],
       synopsis: '登上《末班列车》，成为故事主角。做出无法撤回的选择，让一部悬疑电影围绕你展开。',
       cta: '免费开始首集', secondary: '进入故事',
-      meta: ['首集免费', 'EN · 中文 · ES', 'AI 生成电影'], imageAlt: '夜色中，一列火车驶近空旷站台',
+      meta: ['首集免费', 'EN · 中文 · ES', 'AI 生成电影'], imageAlt: '一名男子站在行驶中的列车前',
     },
     story: {
       chapter: '电影 / 01', title: '末班列车，已经启动。',
@@ -186,7 +186,7 @@ export const content: Record<Locale, SiteContent> = {
       ],
     },
     final: { kicker: '你的座位正在等待', title: '下一场戏，由你开场。', body: '体验免费概念场景，做出那个会改变剧情快照的选择。', cta: '体验免费场景', note: '无需上传，无需付款，只需一个决定。', planLabel: '已选方案' },
-    footer: { tagline: '个性化故事，无法撤回的选择。', terms: '使用条款', privacy: '隐私政策', github: '查看项目', credits: '图片来源', legal: 'AI 生成概念体验' },
+    footer: { tagline: '个性化故事，无法撤回的选择。', terms: '使用条款', privacy: '隐私政策', legal: 'AI 生成概念体验' },
   },
   'es-US': {
     htmlLang: 'es-US', path: '/es-us/', ogLocale: 'es_US', ogImage: '/media/og-es.jpg',
@@ -201,7 +201,7 @@ export const content: Record<Locale, SiteContent> = {
       titleLines: ['TU ROSTRO.', 'TUS DECISIONES.', 'TU PELÍCULA.'],
       synopsis: 'Sube a The Last Train. Conviértete en protagonista, toma decisiones irreversibles y observa cómo un misterio cinematográfico se transforma a tu alrededor.',
       cta: 'Empieza tu episodio gratis', secondary: 'Entrar en la historia',
-      meta: ['PRIMER EPISODIO GRATIS', 'EN · 中文 · ES', 'PELÍCULA GENERADA CON IA'], imageAlt: 'Un tren nocturno acercándose a un andén vacío',
+      meta: ['PRIMER EPISODIO GRATIS', 'EN · 中文 · ES', 'PELÍCULA GENERADA CON IA'], imageAlt: 'Un hombre de pie frente a un tren en movimiento',
     },
     story: {
       chapter: 'LA PELÍCULA / 01', title: 'El último tren ya está en marcha.',
@@ -254,7 +254,7 @@ export const content: Record<Locale, SiteContent> = {
       ],
     },
     final: { kicker: 'TU ASIENTO TE ESPERA', title: 'La próxima escena comienza contigo.', body: 'Prueba la escena conceptual gratuita y toma la decisión que cambia la instantánea de tu historia.', cta: 'Probar la escena gratis', note: 'Sin cargas. Sin pagos. Solo una decisión.', planLabel: 'PLAN SELECCIONADO' },
-    footer: { tagline: 'HISTORIAS PERSONALIZADAS. DECISIONES IRREVERSIBLES.', terms: 'Términos de uso', privacy: 'Política de privacidad', github: 'Ver proyecto', credits: 'Créditos de imágenes', legal: 'EXPERIENCIA CONCEPTUAL GENERADA CON IA' },
+    footer: { tagline: 'HISTORIAS PERSONALIZADAS. DECISIONES IRREVERSIBLES.', terms: 'Términos de uso', privacy: 'Política de privacidad', legal: 'EXPERIENCIA CONCEPTUAL GENERADA CON IA' },
   },
 }
 

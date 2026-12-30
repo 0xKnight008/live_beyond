@@ -1,14 +1,14 @@
 LIVE BEYOND — imagery and font credits
 
-Night railway platform (hero and social cards)
+Night railway platform (story and social cards)
 Source: Pixabay, “Night railway platform with an approaching train, black-and-white photo”
 https://pixabay.com/photos/train-station-night-white-black-4649268/
 License: Pixabay Content License. Cropped, converted to WebP, and graded for the site.
 
-Passenger portrait
-Source: Pexels, “A Grayscale of a Woman Travelling in a Train”
-https://www.pexels.com/photo/a-grayscale-of-a-woman-travelling-in-a-train-13755878/
-License: Pexels License. Cropped, converted to WebP, and graded for the site.
+Train passenger (hero banner)
+Source: Pixabay, “Man, Train, Public Transportation”
+https://pixabay.com/photos/man-train-public-transportation-1283748/
+License: Pixabay Content License. Preserved as monochrome imagery with a CSS halftone-dot overlay; no color separation or misregistered outline treatment.
 
 Passenger silhouettes
 Source: Pexels, “Silhouette of People behind Train Windows at Sunset”
