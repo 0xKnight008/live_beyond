@@ -68,6 +68,7 @@ The DevOp skill `livebeyond-api-deploy` owns the host-side runbook, rollback pro
 
 ## Safety rules
 
+- Both production Workers (`livebeyond-site`, `livebeyond-api`) serve only through custom domains (`livebeyond.io`, `www.livebeyond.io`, `api.livebeyond.io`). Their `workers.dev` production endpoints and version preview URLs are disabled in Wrangler config (`workers_dev: false`, `preview_urls: false`) and in the Cloudflare dashboard; do not re-enable them without an explicit decision.
 - Never commit Cloudflare tokens, internal API tokens, database URLs, `.dev.vars`, `.env`, or Wrangler local state.
 - Do not enable production smoke until the smoke secrets are configured.
 - Do not mix the static site Worker (`livebeyond-site`) with the API Worker (`livebeyond-api`).

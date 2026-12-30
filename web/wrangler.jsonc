@@ -1,7 +1,10 @@
 {
   "name": "livebeyond-site",
   "compatibility_date": "2026-12-29",
-  "workers_dev": true,
+  // 生产仅通过自定义域名 livebeyond.io / www.livebeyond.io 暴露；
+  // 停用 workers.dev 子域与版本预览入口（2026-12-30 在 Dashboard 同步关闭）。
+  "workers_dev": false,
+  "preview_urls": false,
   "routes": [
     { "pattern": "livebeyond.io", "custom_domain": true },
     { "pattern": "www.livebeyond.io", "custom_domain": true }
