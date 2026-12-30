@@ -34,6 +34,8 @@ async function request(label, pathname, options = {}, expectedStatus = 200) {
       const res = await fetch(`${base}${pathname}`, {
         ...options,
         headers: {
+          // Cloudflare error 1010 blocks default non-browser user agents.
+          'user-agent': 'LiveBeyond-GitHub-Actions/1.0 (+https://github.com/0xKnight008/live_beyond)',
           ...(options.body ? { 'content-type': 'application/json' } : {}),
           ...(options.headers || {}),
         },
