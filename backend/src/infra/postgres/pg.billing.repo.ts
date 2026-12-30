@@ -167,6 +167,13 @@ export class PgSubscriptionRepository implements SubscriptionRepository {
     );
     return r.rowCount ? this.map(r.rows[0]) : null;
   }
+
+  async listUserIds(): Promise<string[]> {
+    const r = await this.db.query<{ user_id: string }>(
+      'SELECT DISTINCT user_id FROM subscriptions ORDER BY user_id',
+    );
+    return r.rows.map((x) => x.user_id);
+  }
 }
 
 // ---------- Stripe 事件全局幂等 ----------

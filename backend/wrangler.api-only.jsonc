@@ -1,0 +1,25 @@
+{
+  // 仅用于首次创建 livebeyond-api Worker；不含 Zone Route，避免域名权限阻塞脚本创建。
+  "name": "livebeyond-api",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    "crons": ["*/3 * * * *"]
+  },
+  "vars": {
+    "NODE_ENV": "production",
+    "PERSISTENCE": "pg",
+    "DEFAULT_LOCALE": "en-US",
+    "ALLOWED_ORIGINS": "https://livebeyond.io,https://www.livebeyond.io,http://localhost:5173,http://127.0.0.1:5173"
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000"
+    }
+  ]
+}

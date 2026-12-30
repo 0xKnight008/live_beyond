@@ -1,0 +1,22 @@
+{
+  // 本地真实 PostgreSQL/Supabase 验收配置；不部署。
+  // DATABASE_URL 与 INTERNAL_API_TOKEN 从 .dev.vars 读取（已 gitignore）。
+  "name": "livebeyond-api-local-pg",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "NODE_ENV": "development",
+    "PERSISTENCE": "pg",
+    "DEFAULT_LOCALE": "en-US",
+    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173,https://livebeyond.io"
+  },
+  // 仅用于 wrangler dev 的 Hyperdrive 本地模拟；真实 config ID 在云端创建后填入 wrangler.jsonc。
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000"
+    }
+  ]
+}

@@ -126,7 +126,7 @@ export class PgQueue implements MessageQueue {
            status = 'active',
            attempts_made = j.attempts_made + 1,
            claimed_by = $3,
-           lease_expires_at = now() + make_interval(secs => $4.0 / 1000.0),
+           lease_expires_at = now() + make_interval(secs => ($4::numeric / 1000.0)),
            updated_at = now()
          FROM picked WHERE j.id = picked.id
          RETURNING j.*`,
@@ -165,7 +165,7 @@ export class PgQueue implements MessageQueue {
          attempts_made=$2,
          status=$3,
          last_error=$4,
-         available_at = now() + make_interval(secs => $5.0 / 1000.0),
+         available_at = now() + make_interval(secs => ($5::numeric / 1000.0)),
          claimed_by=NULL, lease_expires_at=NULL, updated_at=now()
        WHERE id=$1`,
       [job.id, attempts, dead ? 'dead' : 'failed', err.message, backoffMs],
