@@ -34,8 +34,12 @@ export class ReconciliationService {
 
   async reconcile(cycle: string, userIds: string[]): Promise<ReconciliationReport> {
     const issues: ReconciliationIssue[] = [];
+    // Cron/内部接口传空数组表示全量对账；显式传入列表时只核对指定用户。
+    const targets = userIds.length
+      ? userIds
+      : (await this.subscriptions.listUserIds?.()) ?? [];
 
-    for (const userId of userIds) {
+    for (const userId of targets) {
       const entries = (await this.ledger.listByUser(userId)).filter((e) => e.cycle === cycle);
       const sub = await this.subscriptions.findByUser(userId);
       if (!entries.length) {
@@ -96,7 +100,7 @@ export class ReconciliationService {
 
     return {
       cycle,
-      checkedUsers: userIds.length,
+      checkedUsers: targets.length,
       issues,
       balanced: !issues.some((i) => i.severity === 'error'),
     };

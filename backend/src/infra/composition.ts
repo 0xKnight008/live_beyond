@@ -19,6 +19,7 @@ import {
   InMemoryScriptRepository,
   InMemorySnapshotRepository,
   InMemoryStoryInstanceRepository,
+  type ScriptRepository,
 } from '../modules/story/story.repositories';
 import {
   ConsentService,
@@ -51,6 +52,7 @@ import { ReconciliationService } from '../modules/billing/reconciliation.service
 import {
   DeliveryService,
   InMemoryDeliveryRepository,
+  type DeliveryRepository,
 } from '../modules/delivery/delivery.service';
 import { FakeCloudflareStreamAdapter } from '../media/fake-cloudflare.adapter';
 import { SubscriptionAccessPolicy } from '../modules/delivery/access.policy';
@@ -97,6 +99,13 @@ import {
   PgReviewRepository,
 } from './postgres/pg.platform.repo';
 import { PgQueue } from './postgres/pg.queue';
+import {
+  PgEmailTokenRepository,
+  PgScriptRepository,
+  PgSnapshotRepository,
+  PgStoryInstanceRepository,
+  PgUserRepository,
+} from './postgres/pg.iam-story.repo';
 import { StripeWebhookVerifier } from './adapters/stripe-webhook.verifier';
 import { CloudflareApiDeliveryAdapter } from './adapters/cloudflare-stream.adapter';
 import { SesTransactionalEmailer } from './adapters/ses-emailer.adapter';
@@ -123,7 +132,8 @@ export interface AppContainer {
     adminService: AdminService;
     aiDisclosure: AiDisclosureService;
   };
-  scriptRepo: InMemoryScriptRepository;
+  scriptRepo: ScriptRepository;
+  deliveryRepo: DeliveryRepository;
   capabilities: Record<string, boolean>;
   /** PG profile 下持有连接池，关停时 close()；memory profile 为 undefined。 */
   pg?: PgDatabase;
@@ -180,8 +190,9 @@ async function buildMemory(config: AppConfig, i18n: I18nService): Promise<AppCon
   );
   const reconciliation = new ReconciliationService(subscriptions, entitlements, ledger);
 
+  const deliveryRepo = new InMemoryDeliveryRepository();
   const delivery = new DeliveryService(
-    new InMemoryDeliveryRepository(),
+    deliveryRepo,
     new FakeCloudflareStreamAdapter(),
     new SubscriptionAccessPolicy(subscriptions),
   );
@@ -236,6 +247,7 @@ async function buildMemory(config: AppConfig, i18n: I18nService): Promise<AppCon
       aiDisclosure,
     },
     scriptRepo,
+    deliveryRepo,
     capabilities: capabilityFlags(config),
   };
 }
@@ -245,19 +257,21 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
   if (!config.databaseUrl) {
     throw new Error('PERSISTENCE=pg 必须提供 DATABASE_URL（fail-fast，拒绝裸连）');
   }
-  const pg = new PgDatabase({ connectionString: config.databaseUrl });
+  const pg = new PgDatabase({
+    connectionString: config.databaseUrl,
+    max: config.databasePoolMax,
+    connectionMode: config.databaseConnectionMode,
+  });
   const db = pg; // 仓储接收 PgExecutor（Pool 满足）
 
-  const iam = new IamService(
-    new InMemoryUserRepository(), // IAM/Story 持久化属后续迭代，核心制作/计费/交付链路已落 PG
-    new InMemoryEmailTokenRepository(),
-    async () => undefined,
-  );
-  const scriptRepo = new InMemoryScriptRepository();
+  const userRepo = new PgUserRepository(db);
+  const emailTokenRepo = new PgEmailTokenRepository(db);
+  const iam = new IamService(userRepo, emailTokenRepo, async () => undefined);
+  const scriptRepo = new PgScriptRepository(db);
   const storyEngine = new StoryEngine(
     scriptRepo,
-    new InMemoryStoryInstanceRepository(),
-    new InMemorySnapshotRepository(),
+    new PgStoryInstanceRepository(db),
+    new PgSnapshotRepository(db),
   );
 
   const consentRepo = new PgConsentRepository(db);
@@ -304,8 +318,9 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
           signingKeyId: config.cloudflareSigning.keyId,
         })
       : new FakeCloudflareStreamAdapter();
+  const deliveryRepo = new PgDeliveryRepository(db);
   const delivery = new DeliveryService(
-    new PgDeliveryRepository(db),
+    deliveryRepo,
     deliveryAdapter,
     new SubscriptionAccessPolicy(subscriptions),
   );
@@ -373,6 +388,7 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
       aiDisclosure,
     },
     scriptRepo,
+    deliveryRepo,
     capabilities: capabilityFlags(config),
     pg,
   };

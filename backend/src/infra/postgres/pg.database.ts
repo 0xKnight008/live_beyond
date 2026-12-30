@@ -7,7 +7,7 @@
  *  - 连接池由组合根创建一次，应用关停时在生命周期钩子内只 close 一次；
  *  - 不打印连接串/密码；DATABASE_URL 仅从环境变量读取。
  */
-import { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
+import { Client, Pool, PoolClient, QueryResult, QueryResultRow, type PoolConfig } from 'pg';
 
 /** 可执行 SQL 的最小接口：Pool 与 PoolClient 都满足。 */
 export interface PgExecutor {
@@ -23,31 +23,70 @@ export interface PgPoolOptions {
   max?: number;
   /** 慢查询与连接日志开关，默认关，避免噪声与信息泄露。 */
   applicationName?: string;
+  /**
+   * pool：Node 长驻进程默认；client：Workers/Hyperdrive isolate 内每次操作短连接。
+   * Hyperdrive 已在边缘侧做连接池，Worker 内保留 idle socket 反而容易被代理关闭后挂起。
+   */
+  connectionMode?: 'pool' | 'client';
 }
 
 /** 包装 Pool，统一事务边界与优雅关停。 */
 export class PgDatabase {
-  readonly pool: Pool;
+  readonly pool: Pool | undefined;
+  private readonly connectionString?: string;
+  private readonly ssl: PoolConfig['ssl'];
+  private readonly connectionMode: 'pool' | 'client';
+  private readonly applicationName: string;
+  private readonly max?: number;
   private closed = false;
 
   constructor(options: PgPoolOptions = {}) {
-    this.pool = new Pool({
-      connectionString: options.connectionString ?? process.env.DATABASE_URL,
-      max: options.max,
-      application_name: options.applicationName ?? 'interactive-film-backend',
-      // 数值列不自动转 string：金额我们在映射层显式 Number()，这里保持 pg 默认即可
-    });
-    // 连接级错误不能让进程崩溃；记录但不泄露凭据
-    this.pool.on('error', (err) => {
-      // 生产接 logger；此处落到 stderr，不含连接串
-      // eslint-disable-next-line no-console
-      console.error('[pg] idle client error:', err.name, err.message);
-    });
+    const rawConnectionString = options.connectionString ?? process.env.DATABASE_URL;
+    this.ssl = resolvePgSsl(rawConnectionString);
+    this.connectionString = normalizePgConnectionString(rawConnectionString, this.ssl);
+    this.connectionMode = options.connectionMode ?? 'pool';
+    this.applicationName = options.applicationName ?? 'interactive-film-backend';
+    this.max = options.max;
+
+    if (this.connectionMode === 'pool') {
+      this.pool = new Pool({
+        connectionString: this.connectionString,
+        max: this.max,
+        application_name: this.applicationName,
+        ssl: this.ssl,
+        // 数值列不自动转 string：金额我们在映射层显式 Number()，这里保持 pg 默认即可
+      });
+      // 连接级错误不能让进程崩溃；记录但不泄露凭据
+      this.pool.on('error', (err) => {
+        // 生产接 logger；此处落到 stderr，不含连接串
+        // eslint-disable-next-line no-console
+        console.error('[pg] idle client error:', err.name, err.message);
+      });
+    }
   }
 
-  /** 直接查询（自动取还连接）。 */
-  query<R extends QueryResultRow = QueryResultRow>(text: string, params?: unknown[]) {
-    return this.pool.query<R>(text, params);
+  private async connectClient(): Promise<Client> {
+    const client = new Client({
+      connectionString: this.connectionString,
+      application_name: this.applicationName,
+      ssl: this.ssl,
+    });
+    await client.connect();
+    return client;
+  }
+
+  /** 直接查询（pool 模式自动取还；client 模式用完即关，适配 Workers/Hyperdrive）。 */
+  async query<R extends QueryResultRow = QueryResultRow>(
+    text: string,
+    params?: unknown[],
+  ): Promise<QueryResult<R>> {
+    if (this.pool) return this.pool.query<R>(text, params);
+    const client = await this.connectClient();
+    try {
+      return await client.query<R>(text, params);
+    } finally {
+      await client.end().catch(() => undefined);
+    }
   }
 
   /**
@@ -55,7 +94,22 @@ export class PgDatabase {
    * 仓储把 client 作为 PgExecutor 传入即可保证多写操作原子性（如额度两阶段）。
    */
   async withTx<T>(fn: (tx: PgExecutor) => Promise<T>): Promise<T> {
-    const client: PoolClient = await this.pool.connect();
+    if (this.pool) {
+      const client: PoolClient = await this.pool.connect();
+      try {
+        await client.query('BEGIN');
+        const result = await fn(client);
+        await client.query('COMMIT');
+        return result;
+      } catch (e) {
+        await client.query('ROLLBACK').catch(() => undefined);
+        throw e;
+      } finally {
+        client.release();
+      }
+    }
+
+    const client = await this.connectClient();
     try {
       await client.query('BEGIN');
       const result = await fn(client);
@@ -65,26 +119,78 @@ export class PgDatabase {
       await client.query('ROLLBACK').catch(() => undefined);
       throw e;
     } finally {
-      client.release();
+      await client.end().catch(() => undefined);
     }
   }
 
   /** 健康检查：连接可用性 + 版本。 */
   async ping(): Promise<{ ok: boolean; now: string }> {
-    const r = await this.pool.query<{ now: string }>('SELECT now()::text AS now');
+    const r = await this.query<{ now: string }>('SELECT now()::text AS now');
     return { ok: true, now: r.rows[0].now };
   }
 
-  /** 优雅关停：只执行一次，等待在途查询结束后关闭连接池。 */
+  /** 优雅关停：pool 模式关闭连接池；client 模式无跨请求连接。 */
   async close(): Promise<void> {
     if (this.closed) return;
     this.closed = true;
-    await this.pool.end();
+    if (this.pool) await this.pool.end();
   }
 
   get isClosed(): boolean {
     return this.closed;
   }
+}
+
+/**
+ * Supabase 直连/Pooler 与 Hyperdrive 连接均显式要求 TLS。
+ * 连接串已声明 sslmode=disable 时尊重显式关闭；verify-full 保持证书校验。
+ */
+function isSupabaseHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  return (
+    host.endsWith('.supabase.co') ||
+    host.endsWith('.supabase.com') ||
+    host.includes('.pooler.supabase.com')
+  );
+}
+
+function resolvePgSsl(connectionString?: string): PoolConfig['ssl'] {
+  if (!connectionString) return undefined;
+  try {
+    const url = new URL(connectionString);
+    const sslMode = (url.searchParams.get('sslmode') ?? '').toLowerCase();
+    if (sslMode === 'disable') return undefined;
+    if (sslMode === 'verify-full' || sslMode === 'verify-ca') {
+      return { rejectUnauthorized: true };
+    }
+    if (sslMode === 'require') return { rejectUnauthorized: false };
+    if (isSupabaseHost(url.hostname)) return { rejectUnauthorized: false };
+    if (process.env.PGSSL === '1') return { rejectUnauthorized: false };
+  } catch {
+    // 非标准 URI 交给 pg 按默认规则解析。
+  }
+  return undefined;
+}
+
+/**
+ * pg 8.23 会把连接串中的 sslmode=require 按更严格证书语义解析，可能覆盖显式 ssl 配置。
+ * 当我们已经显式提供 ssl 对象时，移除连接串里的 sslmode，统一以 PoolConfig.ssl 为准。
+ */
+function normalizePgConnectionString(
+  connectionString: string | undefined,
+  ssl: PoolConfig['ssl'],
+): string | undefined {
+  if (!connectionString || !ssl) return connectionString;
+  try {
+    const url = new URL(connectionString);
+    if (url.searchParams.has('sslmode')) {
+      url.searchParams.delete('sslmode');
+      return url.toString();
+    }
+  } catch {
+    // 保持原始连接串。
+  }
+  return connectionString;
 }
 
 /** 统一把 pg 返回的 numeric/bigint 列安全转 number。 */

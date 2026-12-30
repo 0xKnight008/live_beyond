@@ -1,0 +1,24 @@
+# Wrangler local secrets/vars for `npm run worker:dev:pg`.
+# Copy to `.dev.vars` (gitignored) and fill real values. Do not commit `.dev.vars`.
+
+# Supabase: prefer Session pooler (port 5432) when the local host has no IPv6 route
+# to db.<project-ref>.supabase.co. Use the exact URI from Dashboard → Connect.
+DATABASE_URL=postgresql://postgres.<project-ref>:<PASSWORD>@aws-0-<region>.pooler.supabase.com:5432/postgres
+
+# Required to enable protected /admin, /queue, /cron, /governance routes locally.
+INTERNAL_API_TOKEN=replace-with-a-long-random-local-token
+
+# Optional production third-party adapters. Leave blank to use fake/local adapters.
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_STREAM_TOKEN=
+CF_STREAM_SIGNING_KEY_ID=
+CF_STREAM_SIGNING_KEY=
+SES_REGION=us-east-1
+SES_ACCESS_KEY_ID=
+SES_SECRET_ACCESS_KEY=
+SES_FROM_ADDRESS=
+HIGGSFIELD_API_KEY=
+LIBTV_ACCESS_KEY=
+ARK_API_KEY=

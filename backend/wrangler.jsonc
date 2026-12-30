@@ -1,0 +1,35 @@
+{
+  // livebeyond-api：复用 backend/src 业务服务的 Hono + Cloudflare Workers 入口。
+  // 生产 secrets：
+  //   INTERNAL_API_TOKEN、DATABASE_URL（Hyperdrive 不可用时回退）
+  "name": "livebeyond-api",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    // P3 初始保守频率：每 3 分钟驱动一轮 PG 队列/到期任务；上线后按队列指标调整为 1 分钟或事件驱动。
+    "crons": ["*/3 * * * *"]
+  },
+  "vars": {
+    "NODE_ENV": "production",
+    "PERSISTENCE": "pg",
+    "DEFAULT_LOCALE": "en-US",
+    "ALLOWED_ORIGINS": "https://livebeyond.io,https://www.livebeyond.io,http://localhost:5173,http://127.0.0.1:5173"
+  },
+  // Hyperdrive：livebeyond-pg，Origin 为 Supabase Session Pooler。
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "api.livebeyond.io/*",
+      "zone_name": "livebeyond.io"
+    }
+  ]
+}

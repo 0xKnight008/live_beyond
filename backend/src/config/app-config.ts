@@ -11,6 +11,10 @@ export interface AppConfig {
   /** 持久化画像：memory（默认，零外部依赖，测试/单机）| pg（PostgreSQL + 持久队列）。 */
   persistence: PersistenceProfile;
   databaseUrl?: string;
+  /** 单 isolate 内 PG 连接池上限；Workers + Hyperdrive 建议 1。 */
+  databasePoolMax: number;
+  /** pool：Node 长驻进程；client：Workers/Hyperdrive 短连接。 */
+  databaseConnectionMode: 'pool' | 'client';
   /** PG 队列/Worker 参数。 */
   worker: {
     batchSize: number;
@@ -71,6 +75,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     defaultLocale: env.DEFAULT_LOCALE ?? 'en-US',
     persistence,
     databaseUrl: env.DATABASE_URL,
+    databasePoolMax: num(env, 'DATABASE_POOL_MAX', 10),
+    databaseConnectionMode: env.DATABASE_CONNECTION_MODE === 'client' ? 'client' : 'pool',
     worker: {
       batchSize: num(env, 'WORKER_BATCH_SIZE', 10),
       leaseMs: num(env, 'WORKER_LEASE_MS', 5 * 60_000),

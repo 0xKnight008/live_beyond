@@ -51,6 +51,8 @@ export interface SubscriptionRepository {
   save(sub: SubscriptionRecord): Promise<void>;
   findByExternalId(externalSubId: string): Promise<SubscriptionRecord | null>;
   findByUser(userId: string): Promise<SubscriptionRecord | null>;
+  /** 列出有订阅记录的用户，供 Cron 做全量日对账。 */
+  listUserIds?(): Promise<string[]>;
 }
 
 export interface ProcessedEventRepository {
@@ -71,6 +73,9 @@ export class InMemorySubscriptionRepository implements SubscriptionRepository {
   }
   async findByUser(userId: string) {
     return this.byUser.get(userId) ?? null;
+  }
+  async listUserIds() {
+    return [...this.byUser.keys()];
   }
 }
 export class InMemoryProcessedEventRepository implements ProcessedEventRepository {

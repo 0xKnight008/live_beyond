@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { StoryGraph, StorySnapshotData, StoryState } from './story-graph.types';
 import { storyGraphSchema } from './story-graph.types';
 import { StoryGraphValidator } from './story-graph.validator';
@@ -34,7 +35,8 @@ export class StoryEngine {
 
     const existing = await this.scripts.get(graph.scriptId, graph.version);
     if (existing) {
-      if (JSON.stringify(existing) !== JSON.stringify(graph)) {
+      // PG jsonb 会规范化键顺序/空白，不能用 JSON.stringify 文本比较；按数据结构深比较。
+      if (!isDeepStrictEqual(existing, graph)) {
         throw new StoryEngineError(`剧本版本 ${graph.scriptId}@${graph.version} 已锁定且内容不一致，禁止修改`);
       }
       return existing; // 幂等：同内容重复发布直接返回

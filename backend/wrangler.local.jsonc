@@ -1,0 +1,16 @@
+{
+  // 仅用于本地 Workers 运行时验收：memory profile + 本地内部 token。
+  // 不部署、不连接真实数据库、不含任何真实密钥。
+  "name": "livebeyond-api-local",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "NODE_ENV": "development",
+    "PERSISTENCE": "memory",
+    "DEFAULT_LOCALE": "en-US",
+    "INTERNAL_API_TOKEN": "local-test-token",
+    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173,https://livebeyond.io"
+  }
+}

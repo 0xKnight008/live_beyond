@@ -8,12 +8,21 @@
     "build": "tsc -p tsconfig.json",
     "start": "tsx src/main.ts",
     "test": "node --import tsx --test test/*.test.ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "test:worker": "node --import tsx --test test/worker-app.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "worker:typecheck": "tsc -p tsconfig.worker.json",
+    "worker:dev": "wrangler dev --config wrangler.local.jsonc --port 8788",
+    "worker:dev:pg": "wrangler dev --port 8788",
+    "worker:dry-run": "wrangler deploy --dry-run --outdir /tmp/livebeyond-api-dryrun",
+    "worker:deploy": "wrangler deploy",
+    "db:status": "node scripts/migrate.mjs --status",
+    "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
+    "hono": "^4.13.28",
     "i18next": "^26.7.2",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
@@ -21,10 +30,12 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261225.1",
     "@types/express": "^5.0.0",
     "@types/node": "^22.10.0",
     "@types/pg": "^8.23.1",
     "tsx": "^4.19.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "wrangler": "^4.177.0"
   }
 }
