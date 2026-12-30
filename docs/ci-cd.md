@@ -14,7 +14,7 @@ For changes under `web/**`:
 - `npm run lint`
 - `npm run build`
 - Verify prerendered route files
-- Upload a Cloudflare Workers preview version when `CLOUDFLARE_API_TOKEN` is available
+- PR preview version upload is **disabled by default** since `livebeyond-site` preview URLs are off; set Actions variable `LIVEBEYOND_ENABLE_PR_PREVIEWS=true` only after a dedicated preview Worker is configured
 
 For changes under `backend/**` or `contracts/**`:
 
@@ -24,7 +24,7 @@ For changes under `backend/**` or `contracts/**`:
 - `npm run worker:typecheck`
 - `wrangler deploy --dry-run`
 
-Fork pull requests never receive repository Cloudflare secrets, so their preview upload is skipped while build/test checks still run.
+Fork pull requests never receive repository Cloudflare secrets. Build, lint, and test checks still run; the preview upload stays off unless explicitly enabled for a dedicated preview Worker.
 
 ### Merges to `main`
 
@@ -53,6 +53,7 @@ The `production` GitHub Environment is used for deployment jobs. Configure requi
 | `CLOUDFLARE_ACCOUNT_ID` | Web/API deploy | 32-character Cloudflare account ID. |
 | `LIVEBEYOND_HYPERDRIVE_ID` | API deploy | 32-character Hyperdrive config ID. The committed Wrangler config contains a zero placeholder; CI replaces it from this variable. |
 | `LIVEBEYOND_RUN_PROD_SMOKE` | Optional | Set to `true` only after both smoke secrets are configured. |
+| `LIVEBEYOND_ENABLE_PR_PREVIEWS` | Optional | Defaults to off. Set `true` only after a dedicated non-production preview Worker with reachable preview URLs exists; the current `livebeyond-site` has `preview_urls: false`. |
 
 Configure these in **Settings → Secrets and variables → Actions**.
 

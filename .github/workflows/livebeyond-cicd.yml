@@ -143,9 +143,14 @@ jobs:
           fi
 
   preview-web:
+    # Disabled by default (2026-12-30): livebeyond-site has workers.dev and
+    # version preview URLs disabled, so `wrangler versions upload --preview-alias`
+    # has no reachable preview hostname. Re-enable by creating a dedicated
+    # non-production preview Worker and setting Actions variable
+    # LIVEBEYOND_ENABLE_PR_PREVIEWS=true.
     name: Web PR preview version
     needs: [changes, web-checks]
-    if: ${{ github.event_name == 'pull_request' && needs.changes.outputs.web == 'true' && needs.web-checks.result == 'success' }}
+    if: ${{ github.event_name == 'pull_request' && vars.LIVEBEYOND_ENABLE_PR_PREVIEWS == 'true' && needs.changes.outputs.web == 'true' && needs.web-checks.result == 'success' }}
     runs-on: ubuntu-latest
     defaults:
       run:
