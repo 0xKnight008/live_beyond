@@ -51,7 +51,6 @@ The `production` GitHub Environment is used for deployment jobs. Configure requi
 | Name | Required for | Example / note |
 | --- | --- | --- |
 | `CLOUDFLARE_ACCOUNT_ID` | Web/API deploy | 32-character Cloudflare account ID. |
-| `CLOUDFLARE_ZONE_ID` | API route diagnostics/rendering | 32-character Cloudflare Zone ID for `livebeyond.io`. |
 | `LIVEBEYOND_HYPERDRIVE_ID` | API deploy | 32-character Hyperdrive config ID. The committed Wrangler config contains a zero placeholder; CI replaces it from this variable. |
 | `LIVEBEYOND_RUN_PROD_SMOKE` | Optional | Set to `true` only after both smoke secrets are configured. |
 

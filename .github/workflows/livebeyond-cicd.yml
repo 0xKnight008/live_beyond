@@ -31,10 +31,8 @@ concurrency:
 env:
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-  CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
   HYPERDRIVE_ID: ${{ vars.LIVEBEYOND_HYPERDRIVE_ID }}
   LIVEBEYOND_API_BASE: https://api.livebeyond.io
-  SITE_BASE: https://livebeyond.io
 
 jobs:
   changes:
@@ -48,6 +46,8 @@ jobs:
       deploy_api: ${{ steps.deploy-targets.outputs.api }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - id: filter
         uses: dorny/paths-filter@v3
         with:
