@@ -6,6 +6,9 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-29",
   "compatibility_flags": ["nodejs_compat"],
+  // 生产仅通过自定义域名 api.livebeyond.io 暴露；停用 workers.dev 与版本预览入口。
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": {
     "enabled": true
   },
