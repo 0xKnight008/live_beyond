@@ -25,7 +25,7 @@ test('Orchestrator: 端到端出片——HOLD→分镜→DAG→选路→合成�
   assert.equal(activated.assetRef, 'asset://portrait/lead');
 
   const job = await h.orchestrator.createJob({
-    userId: 'u1', instanceId: 'inst1', nodeId: 'n_platform_a',
+    userId: 'u1', instanceId: 'inst1', nodeId: 'laura-hawkins-02',
     sceneGoal: 'g', availableCharacters: ['lead'],
     idempotencyKey: 'req-001', cycle: CYCLE,
   });

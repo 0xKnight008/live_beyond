@@ -26,6 +26,7 @@ export interface CreateJobInput {
   nodeId: string;
   sceneGoal: string;
   availableCharacters: string[];
+  characterId?: string;
   idempotencyKey: string;
   cycle: string;
   resolution?: Resolution;
@@ -88,6 +89,9 @@ export class ProductionOrchestrator {
       costCap: input.costCap ?? 200,
       isFreeTrial: input.isFreeTrial ?? false,
       holdKey,
+      sceneGoal: input.sceneGoal,
+      availableCharacters: [...input.availableCharacters],
+      characterId: input.characterId,
       createdAt: now,
       updatedAt: now,
     };
@@ -104,8 +108,8 @@ export class ProductionOrchestrator {
     this.transition(job, JobStatus.STORYBOARDING);
     const plan = await this.planner.plan({
       nodeId: job.nodeId,
-      sceneGoal: '',
-      availableCharacters: [],
+      sceneGoal: job.sceneGoal ?? '',
+      availableCharacters: job.availableCharacters ?? [],
       shotBudgetSec: job.shotBudgetSec,
     });
     const shotEntities = plan.shots.map((s) => this.toShotEntity(job.jobId, s));
@@ -159,6 +163,26 @@ export class ProductionOrchestrator {
     }
     await this.jobs.save(job);
     return this.summarize(job, shotEntities);
+  }
+
+  async getJob(jobId: string): Promise<ProductionJob> {
+    return this.requireJob(jobId);
+  }
+
+  async markNotifying(jobId: string): Promise<ProductionJob> {
+    const job = await this.requireJob(jobId);
+    if (job.status === JobStatus.NOTIFYING || job.status === JobStatus.DELIVERED) return job;
+    this.transition(job, JobStatus.NOTIFYING);
+    await this.jobs.save(job);
+    return job;
+  }
+
+  async markDelivered(jobId: string): Promise<ProductionJob> {
+    const job = await this.requireJob(jobId);
+    if (job.status === JobStatus.DELIVERED) return job;
+    this.transition(job, JobStatus.DELIVERED);
+    await this.jobs.save(job);
+    return job;
   }
 
   /** 取消：仅未进入生成的作业可取消，释放预占。 */

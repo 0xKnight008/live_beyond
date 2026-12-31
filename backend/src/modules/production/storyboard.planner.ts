@@ -29,6 +29,7 @@ export interface StoryboardPlanner {
 export class FakeStoryboardPlanner implements StoryboardPlanner {
   async plan(input: {
     nodeId: string;
+    availableCharacters: string[];
     shotBudgetSec: number;
   }): Promise<StoryboardPlan> {
     const shots: PlannedShot[] = [
@@ -57,7 +58,7 @@ export class FakeStoryboardPlanner implements StoryboardPlanner {
         dependsOn: [2], // 高保真真人特写，连续性串行
         durationSec: 5,
         prompt: `${input.nodeId}#3 premium portrait close-up`,
-        characterAssetRefs: ['asset://portrait/lead'],
+        characterAssetRefs: [input.availableCharacters.find((ref) => ref.startsWith('asset://')) ?? 'asset://portrait/lead'],
         sceneRefs: [],
         routeTag: 'premium_portrait',
         containsRealFace: true,

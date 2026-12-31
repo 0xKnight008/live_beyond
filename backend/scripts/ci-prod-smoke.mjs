@@ -4,7 +4,7 @@
  *   INTERNAL_API_TOKEN, DATABASE_URL
  * Optional:
  *   LIVEBEYOND_API_BASE (default https://api.livebeyond.io)
- *   STORY_GRAPH_PATH (default ../contracts/story-graph.last-train.json)
+ *   STORY_GRAPH_PATH (default ../contracts/story-graph.the-gilded-age.json)
  *
  * The script never prints tokens or connection strings.
  */
@@ -20,7 +20,7 @@ const repoRoot = path.resolve(backendDir, '..');
 const base = process.env.LIVEBEYOND_API_BASE || 'https://api.livebeyond.io';
 const internalToken = process.env.INTERNAL_API_TOKEN;
 const databaseUrl = process.env.DATABASE_URL;
-const graphPath = process.env.STORY_GRAPH_PATH || path.join(repoRoot, 'contracts', 'story-graph.last-train.json');
+const graphPath = process.env.STORY_GRAPH_PATH || path.join(repoRoot, 'contracts', 'story-graph.the-gilded-age.json');
 
 if (!internalToken) throw new Error('INTERNAL_API_TOKEN is required for production smoke');
 if (!databaseUrl) throw new Error('DATABASE_URL is required for database assertions');
@@ -85,6 +85,7 @@ summary.auth = '401-without-and-with-wrong-token';
 
 const register = await request('register', '/iam/register', {
   method: 'POST',
+  headers: { 'x-internal-token': internalToken },
   body: JSON.stringify({ email, displayName: 'CI Smoke' }),
 }, 201);
 assert.ok(register.userId);
@@ -109,27 +110,33 @@ try {
   await db.end();
 }
 
-const verified = await request('verify email', `/iam/verify-email/${token}`, { method: 'POST', body: '{}' }, 200);
+const verified = await request('verify email', `/iam/verify-email/${token}`, {
+  method: 'POST',
+  headers: { 'x-internal-token': internalToken },
+  body: '{}',
+}, 200);
 assert.equal(verified.emailVerified, true);
 
 const graph = JSON.parse(await fs.readFile(graphPath, 'utf8'));
 const graphResponse = await request('publish graph', '/story/graphs', {
   method: 'POST',
+  headers: { 'x-internal-token': internalToken },
   body: JSON.stringify(graph),
 }, 201);
-assert.equal(graphResponse.scriptId, 'last-train');
+assert.equal(graphResponse.scriptId, 'the-gilded-age');
 assert.equal(graphResponse.version, 'v1.0.0');
 assert.equal(graphResponse.locked, true);
 summary.graph = `${graphResponse.scriptId}@${graphResponse.version}`;
 
 const instance = await request('create instance', '/story/instances', {
   method: 'POST',
+  headers: { 'x-internal-token': internalToken },
   body: JSON.stringify({
     userId: register.userId,
-    scriptId: 'last-train',
+    scriptId: 'the-gilded-age',
     version: 'v1.0.0',
-    entryNodeId: 'n_ep1_open',
-    characterIds: ['investigator'],
+    entryNodeId: 'laura-hawkins-01',
+    characterIds: ['laura-hawkins'],
   }),
 }, 201);
 assert.ok(instance.instanceId);
@@ -137,17 +144,20 @@ summary.instanceId = instance.instanceId;
 
 const choose = await request('choose branch', `/story/instances/${instance.instanceId}/choose`, {
   method: 'POST',
-  body: JSON.stringify({ choiceId: 'c_track_sender' }),
+  headers: { 'x-internal-token': internalToken },
+  body: JSON.stringify({ choiceId: 'laura-hawkins-01-a' }),
 });
-assert.equal(choose.nodeId, 'n_platform_a');
-assert.equal(choose.facts.clue_owner, 'user');
+assert.equal(choose.nodeId, 'laura-hawkins-02');
+assert.equal(choose.facts.branch, 'A');
+assert.equal(choose.facts.last_choice, 'laura-hawkins-01-a');
 
 const history = await request('history', `/story/instances/${instance.instanceId}/history`, {
   method: 'POST',
+  headers: { 'x-internal-token': internalToken },
   body: '{}',
 });
-assert.deepEqual(history.map((item) => item.nodeId), ['n_ep1_open', 'n_platform_a']);
-summary.story = ['n_ep1_open', 'n_platform_a'];
+assert.deepEqual(history.map((item) => item.nodeId), ['laura-hawkins-01', 'laura-hawkins-02']);
+summary.story = ['laura-hawkins-01', 'laura-hawkins-02'];
 
 const queue = await request('queue drain', '/queue/drain', {
   method: 'POST',
@@ -172,18 +182,18 @@ try {
   assert.equal(user.rows[0].email_verified, true);
 
   const current = await verifyDb.query('select current_node from story_instances where instance_id=$1', [instance.instanceId]);
-  assert.equal(current.rows[0].current_node, 'n_platform_a');
+  assert.equal(current.rows[0].current_node, 'laura-hawkins-02');
 
   const snapshots = await verifyDb.query(
-    `select node_id, facts->>'clue_owner' as clue_owner
+    `select node_id, facts->>'branch' as branch
        from story_snapshots
       where instance_id=$1
       order by created_at`,
     [instance.instanceId],
   );
-  assert.deepEqual(snapshots.rows.map((row) => [row.node_id, row.clue_owner]), [
-    ['n_ep1_open', null],
-    ['n_platform_a', 'user'],
+  assert.deepEqual(snapshots.rows.map((row) => [row.node_id, row.branch]), [
+    ['laura-hawkins-01', null],
+    ['laura-hawkins-02', 'A'],
   ]);
 
   const jobs = await verifyDb.query(
@@ -199,7 +209,7 @@ try {
   }
   summary.db = {
     emailVerified: true,
-    currentNode: 'n_platform_a',
+    currentNode: 'laura-hawkins-02',
     snapshots: snapshots.rowCount,
     dailyJobs: jobs.rowCount,
   };

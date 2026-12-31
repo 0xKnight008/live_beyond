@@ -8,6 +8,7 @@ import { AiDisclosureService } from '../modules/compliance/ai-disclosure.service
 
 export interface ProductionJobData {
   jobId: string;
+  playEntryUrl?: string;
 }
 export interface DeliveryJobData {
   jobId: string;
@@ -45,7 +46,18 @@ export class WorkerRegistrar {
   register(): void {
     // 制作：跑端到端流水线（M2 编排器；生产可进一步拆为每阶段子队列）
     this.queue.process<ProductionJobData>(QUEUE.PRODUCTION, async (job) => {
-      await this.deps.orchestrator.run(job.data.jobId);
+      const result = await this.deps.orchestrator.run(job.data.jobId);
+      if (result.status === 'READY' && result.masterUri) {
+        const production = await this.deps.orchestrator.getJob(job.data.jobId);
+        await this.deps.orchestrator.markNotifying(job.data.jobId);
+        await this.queue.add(QUEUE.DELIVERY, {
+          jobId: production.jobId,
+          userId: production.userId,
+          sourceUrl: result.masterUri,
+          locale: 'en-US',
+          playEntryUrl: job.data.playEntryUrl ?? '',
+        } satisfies DeliveryJobData, { dedupeKey: `delivery:${production.jobId}` });
+      }
     });
 
     // 交付：READY 后先过 AI 标识门禁，再入片 Cloudflare，最后入队成片邮件
@@ -60,6 +72,7 @@ export class WorkerRegistrar {
         sourceUrl: job.data.sourceUrl,
         defaultLocale: job.data.locale,
       });
+      await this.deps.orchestrator.markDelivered(job.data.jobId);
       await this.deps.notification.enqueue({
         userId: job.data.userId,
         purpose: 'ready',

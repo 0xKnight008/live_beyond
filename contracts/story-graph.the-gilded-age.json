@@ -1,0 +1,5650 @@
+{
+  "scriptId": "the-gilded-age",
+  "version": "v1.0.0",
+  "locked": true,
+  "mergeNodes": [],
+  "nodes": [
+    {
+      "nodeId": "laura-hawkins-01",
+      "sceneGoal": "北风号残舱里的黑眼女孩。在死伤转运的码头，寻访父母无果，你是否让霍金斯夫妇把这个黑眼女孩正式带回自己的家？",
+      "playableCharacters": [
+        "laura-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "laura-hawkins-01-a",
+          "text": "随霍金斯夫妇回家",
+          "to": "laura-hawkins-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "laura-hawkins-01-a",
+            "path": "laura-hawkins:1:A"
+          }
+        },
+        {
+          "choiceId": "laura-hawkins-01-b",
+          "text": "留下等待亲生父母",
+          "to": "laura-hawkins-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "laura-hawkins-01-b",
+            "path": "laura-hawkins:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "laura-hawkins-02",
+      "sceneGoal": "阁楼纸包里的名字。夜深的阁楼里，密信摊在膝上，母亲在楼下哭泣。你要如何处置这个秘密？",
+      "playableCharacters": [
+        "laura-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "laura-hawkins-02-a",
+          "text": "吞下秘密，承诺留下",
+          "to": "laura-hawkins-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "laura-hawkins-02-a",
+            "path": "laura-hawkins:2:A"
+          }
+        },
+        {
+          "choiceId": "laura-hawkins-02-b",
+          "text": "当众公开信，追查生父",
+          "to": "laura-hawkins-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "laura-hawkins-02-b",
+            "path": "laura-hawkins:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "laura-hawkins-03",
+      "sceneGoal": "哈丁镇的秘密婚礼。驿车明早开往哈丁，塞尔比在信里要你独自前来、不要告诉任何人。你会怎么做？",
+      "playableCharacters": [
+        "laura-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "laura-hawkins-03-a",
+          "text": "独自赴哈丁秘密结婚",
+          "to": "laura-hawkins-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "laura-hawkins-03-a",
+            "path": "laura-hawkins:3:A"
+          }
+        },
+        {
+          "choiceId": "laura-hawkins-03-b",
+          "text": "要求公开婚约并核实身份",
+          "to": "laura-hawkins-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "laura-hawkins-03-b",
+            "path": "laura-hawkins:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "laura-hawkins-04",
+      "sceneGoal": "两千美元置装支票。支票、车票和参议员的邀请摆在桌上。你要如何回应这张通往华盛顿的门票？",
+      "playableCharacters": [
+        "laura-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "laura-hawkins-04-a",
+          "text": "接受支票赴华盛顿",
+          "to": "laura-hawkins-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "laura-hawkins-04-a",
+            "path": "laura-hawkins:4:A"
+          }
+        },
+        {
+          "choiceId": "laura-hawkins-04-b",
+          "text": "接受邀请但立下字据边界",
+          "to": "laura-hawkins-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "laura-hawkins-04-b",
+            "path": "laura-hawkins:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "laura-hawkins-05",
+      "sceneGoal": "黄杨枝与缺页演讲稿。Trollop 卡壳后的那间密室里，缺页稿和旧股票账册都在你手中。下一步你要用哪一种方式拿下这一票？",
+      "playableCharacters": [
+        "laura-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "laura-hawkins-05-a",
+          "text": "设局勒索，逼其倒戈",
+          "to": "laura-hawkins-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "laura-hawkins-05-a",
+            "path": "laura-hawkins:5:A"
+          }
+        },
+        {
+          "choiceId": "laura-hawkins-05-b",
+          "text": "烧掉黑料，逼公开听证",
+          "to": "laura-hawkins-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "laura-hawkins-05-b",
+            "path": "laura-hawkins:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "laura-hawkins-06",
+      "sceneGoal": "乔治敦住址与匿名短笺。周三下午三点，宅邸将空无一人，左轮手枪在抽屉里。你要把这场重逢引向哪里？",
+      "playableCharacters": [
+        "laura-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "laura-hawkins-06-a",
+          "text": "匿名约见，接受复合",
+          "to": "laura-hawkins-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "laura-hawkins-06-a",
+            "path": "laura-hawkins:6:A"
+          }
+        },
+        {
+          "choiceId": "laura-hawkins-06-b",
+          "text": "交出信件，走法律公开路线",
+          "to": "laura-hawkins-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "laura-hawkins-06-b",
+            "path": "laura-hawkins:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "laura-hawkins-07",
+      "sceneGoal": "南方酒店的两枪与空剧场。无罪判决后的旅馆桌上摆着回家的车票、演讲合约和六七封求婚信。天亮前，你要为二十八岁的劳拉选择哪一条余生？",
+      "playableCharacters": [
+        "laura-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "laura-hawkins-07-a",
+          "text": "签约演讲，独自征服公众",
+          "to": "laura-hawkins-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "laura-hawkins-07-a",
+            "path": "laura-hawkins:7:A"
+          }
+        },
+        {
+          "choiceId": "laura-hawkins-07-b",
+          "text": "带母亲返乡，改写演讲",
+          "to": "laura-hawkins-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "laura-hawkins-07-b",
+            "path": "laura-hawkins:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "washington-hawkins-01",
+      "sceneGoal": "驿车到站与十八美元股本。早餐桌上，塞勒斯描绘四千万利润，伸手等你交出十八美元。你要把钱放进他的计划，还是先守住博斯韦尔事务所的工作？",
+      "playableCharacters": [
+        "washington-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "washington-hawkins-01-a",
+          "text": "崇拜入伙，追随大计划",
+          "to": "washington-hawkins-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "washington-hawkins-01-a",
+            "path": "washington-hawkins:1:A"
+          }
+        },
+        {
+          "choiceId": "washington-hawkins-01-b",
+          "text": "保留现金，先做实务学徒",
+          "to": "washington-hawkins-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "washington-hawkins-01-b",
+            "path": "washington-hawkins:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "washington-hawkins-02",
+      "sceneGoal": "风雪夜的地契与床边的妹妹。父亲的地契在烛火下，妹妹在隔壁发着高烧。作为长子，你此刻先接住哪一份遗产？",
+      "playableCharacters": [
+        "washington-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "washington-hawkins-02-a",
+          "text": "接过地契与父亲遗愿",
+          "to": "washington-hawkins-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "washington-hawkins-02-a",
+            "path": "washington-hawkins:2:A"
+          }
+        },
+        {
+          "choiceId": "washington-hawkins-02-b",
+          "text": "先救妹妹，重新审土地",
+          "to": "washington-hawkins-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "washington-hawkins-02-b",
+            "path": "washington-hawkins:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "washington-hawkins-03",
+      "sceneGoal": "参议员宅邸的委员会书记员。参议员把委员会记录和私人信件都交给你，贵妇们在客厅等你讲下一句妙语。你要怎样使用这个位置？",
+      "playableCharacters": [
+        "washington-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "washington-hawkins-03-a",
+          "text": "忠诚追随，享受名流角色",
+          "to": "washington-hawkins-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "washington-hawkins-03-a",
+            "path": "washington-hawkins:3:A"
+          }
+        },
+        {
+          "choiceId": "washington-hawkins-03-b",
+          "text": "守住记录与边界，做内部证人",
+          "to": "washington-hawkins-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "washington-hawkins-03-b",
+            "path": "washington-hawkins:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "washington-hawkins-04",
+      "sceneGoal": "三百万美元与一夜报喜。唱名结束，三百万美元购地条款写进法案，Sellers 在台阶上喊你百万富翁。你要立刻电告全家建房，还是先查清谁付款、谁签字、地如何交割？",
+      "playableCharacters": [
+        "washington-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "washington-hawkins-04-a",
+          "text": "欢庆胜利，电告家人",
+          "to": "washington-hawkins-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "washington-hawkins-04-a",
+            "path": "washington-hawkins:4:A"
+          }
+        },
+        {
+          "choiceId": "washington-hawkins-04-b",
+          "text": "冻结庆祝，核查交割条款",
+          "to": "washington-hawkins-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "washington-hawkins-04-b",
+            "path": "washington-hawkins:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "washington-hawkins-05",
+      "sceneGoal": "汤姆布斯监狱与禁酒集会。禁酒集会后台，Dilworthy 要你上台讲述'悔改富家青年'的见证；纽约监狱里 Laura 还在等律师费。你要站上讲台，还是先去做证人与筹款之外的事？",
+      "playableCharacters": [
+        "washington-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "washington-hawkins-05-a",
+          "text": "接受包装，等待法案奇迹",
+          "to": "washington-hawkins-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "washington-hawkins-05-a",
+            "path": "washington-hawkins:5:A"
+          }
+        },
+        {
+          "choiceId": "washington-hawkins-05-b",
+          "text": "拒绝作伪见证，转做辩护与切割",
+          "to": "washington-hawkins-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "washington-hawkins-05-b",
+            "path": "washington-hawkins:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "washington-hawkins-06",
+      "sceneGoal": "公告牌、无罪电报与空剧场。法案零票、Laura 判决未卜，随后无罪电报和演讲合约接连到来。作为兄长，你要怎样陪她走过自由后的第一道悬崖？",
+      "playableCharacters": [
+        "washington-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "washington-hawkins-06-a",
+          "text": "随失败崩溃，远观 Laura 毁灭",
+          "to": "washington-hawkins-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "washington-hawkins-06-a",
+            "path": "washington-hawkins:6:A"
+          }
+        },
+        {
+          "choiceId": "washington-hawkins-06-b",
+          "text": "立刻赴纽约，拦住巡演悬崖",
+          "to": "washington-hawkins-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "washington-hawkins-06-b",
+            "path": "washington-hawkins:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "washington-hawkins-07",
+      "sceneGoal": "廉价公寓里的税单和行李车。桌上是一百八十美元地税单、二百三十美元现金和 Louise 的信。你要如何结束 Hawkins 家的田纳西诅咒？",
+      "playableCharacters": [
+        "washington-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "washington-hawkins-07-a",
+          "text": "缴税撕单，乘车离开",
+          "to": "washington-hawkins-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "washington-hawkins-07-a",
+            "path": "washington-hawkins:7:A"
+          }
+        },
+        {
+          "choiceId": "washington-hawkins-07-b",
+          "text": "保留土地，做合法分割规划",
+          "to": "washington-hawkins-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "washington-hawkins-07-b",
+            "path": "washington-hawkins:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mrs-hawkins-01",
+      "sceneGoal": "油灯下的'你去哪里我都随你'。丈夫等你一句话，孩子们已经睡下。你要怎样回应这场西迁？",
+      "playableCharacters": [
+        "mrs-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mrs-hawkins-01-a",
+          "text": "追随丈夫，全家西迁",
+          "to": "mrs-hawkins-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mrs-hawkins-01-a",
+            "path": "mrs-hawkins:1:A"
+          }
+        },
+        {
+          "choiceId": "mrs-hawkins-01-b",
+          "text": "要求保留退路，先考察",
+          "to": "mrs-hawkins-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mrs-hawkins-01-b",
+            "path": "mrs-hawkins:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mrs-hawkins-02",
+      "sceneGoal": "坟前的玫瑰。Clay 穿着不合身的丧服站在马车旁，南希伸出手。你要如何让这个孩子进入家庭？",
+      "playableCharacters": [
+        "mrs-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mrs-hawkins-02-a",
+          "text": "立刻接纳，陪他祭母",
+          "to": "mrs-hawkins-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mrs-hawkins-02-a",
+            "path": "mrs-hawkins:2:A"
+          }
+        },
+        {
+          "choiceId": "mrs-hawkins-02-b",
+          "text": "先立寄养约定，再慢慢收养",
+          "to": "mrs-hawkins-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mrs-hawkins-02-b",
+            "path": "mrs-hawkins:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mrs-hawkins-03",
+      "sceneGoal": "她永远是我的女儿。阁楼灯下，Laura 拿着拉克兰的信看着你。你要怎样告诉她'母亲'两个字的含义？",
+      "playableCharacters": [
+        "mrs-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mrs-hawkins-03-a",
+          "text": "哭求挽留，接受承诺",
+          "to": "mrs-hawkins-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mrs-hawkins-03-a",
+            "path": "mrs-hawkins:3:A"
+          }
+        },
+        {
+          "choiceId": "mrs-hawkins-03-b",
+          "text": "坦诚收养经过，共同应对流言",
+          "to": "mrs-hawkins-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mrs-hawkins-03-b",
+            "path": "mrs-hawkins:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mrs-hawkins-04",
+      "sceneGoal": "空碗与一万美元。代理人起身要走，霍金斯还在喊三万美元。南希，你要在这张谈判桌上说什么？",
+      "playableCharacters": [
+        "mrs-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mrs-hawkins-04-a",
+          "text": "让丈夫主导，接受破裂",
+          "to": "mrs-hawkins-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mrs-hawkins-04-a",
+            "path": "mrs-hawkins:4:A"
+          }
+        },
+        {
+          "choiceId": "mrs-hawkins-04-b",
+          "text": "当场介入，先保现金条款",
+          "to": "mrs-hawkins-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mrs-hawkins-04-b",
+            "path": "mrs-hawkins:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mrs-hawkins-05",
+      "sceneGoal": "病床上的女儿与汇来的一百五十美元。汇款单和报纸上的'百万女继承人'标题同时摆在桌上，Laura 的信里只写好消息。你要怎样做母亲？",
+      "playableCharacters": [
+        "mrs-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mrs-hawkins-05-a",
+          "text": "收下钱，等女儿回家",
+          "to": "mrs-hawkins-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mrs-hawkins-05-a",
+            "path": "mrs-hawkins:5:A"
+          }
+        },
+        {
+          "choiceId": "mrs-hawkins-05-b",
+          "text": "追问真相，亲赴华盛顿",
+          "to": "mrs-hawkins-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mrs-hawkins-05-b",
+            "path": "mrs-hawkins:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mrs-hawkins-06",
+      "sceneGoal": "黑衣母亲在证人席。律师告诉你：要么把 Laura 讲成崩溃的疯女人，要么接受交叉询问的风险。你要在证人席上如何说出女儿的故事？",
+      "playableCharacters": [
+        "mrs-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mrs-hawkins-06-a",
+          "text": "以母爱与精神创伤作证",
+          "to": "mrs-hawkins-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mrs-hawkins-06-a",
+            "path": "mrs-hawkins:6:A"
+          }
+        },
+        {
+          "choiceId": "mrs-hawkins-06-b",
+          "text": "提交证据，讲完整真相",
+          "to": "mrs-hawkins-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mrs-hawkins-06-b",
+            "path": "mrs-hawkins:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mrs-hawkins-07",
+      "sceneGoal": "旅馆门口的分别与迟到的葬礼。旅馆门外，Laura 说她要征服演讲台，南希手里攥着回家的车票。这一次母亲要怎样告别？",
+      "playableCharacters": [
+        "mrs-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mrs-hawkins-07-a",
+          "text": "痛苦放手，返回西部",
+          "to": "mrs-hawkins-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mrs-hawkins-07-a",
+            "path": "mrs-hawkins:7:A"
+          }
+        },
+        {
+          "choiceId": "mrs-hawkins-07-b",
+          "text": "留下陪伴，带女儿回家疗愈",
+          "to": "mrs-hawkins-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mrs-hawkins-07-b",
+            "path": "mrs-hawkins:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "silas-hawkins-01",
+      "sceneGoal": "奥贝兹敦石阶上的密苏里来信。密苏里来信在膝上，南希在门内等你开口。你要如何决定全家的下一步？",
+      "playableCharacters": [
+        "silas-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "silas-hawkins-01-a",
+          "text": "举家西迁，投奔 Sellers",
+          "to": "silas-hawkins-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "silas-hawkins-01-a",
+            "path": "silas-hawkins:1:A"
+          }
+        },
+        {
+          "choiceId": "silas-hawkins-01-b",
+          "text": "暂不西迁，先勘测田纳西",
+          "to": "silas-hawkins-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "silas-hawkins-01-b",
+            "path": "silas-hawkins:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "silas-hawkins-02",
+      "sceneGoal": "七万五千英亩的秘密。南希问你买地的钱从哪来、欠税怎么还。你要继续把土地当成全家的秘密神话，还是摊开账本一起规划？",
+      "playableCharacters": [
+        "silas-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "silas-hawkins-02-a",
+          "text": "守住秘密，拒绝贱卖",
+          "to": "silas-hawkins-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "silas-hawkins-02-a",
+            "path": "silas-hawkins:2:A"
+          }
+        },
+        {
+          "choiceId": "silas-hawkins-02-b",
+          "text": "摊开账本，分批处置",
+          "to": "silas-hawkins-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "silas-hawkins-02-b",
+            "path": "silas-hawkins:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "silas-hawkins-03",
+      "sceneGoal": "林中小屋的母亲棺材。邻居说各家都自顾不暇，克莱抬头看着你。你要牵起他的手，还是留下一点钱继续西迁？",
+      "playableCharacters": [
+        "silas-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "silas-hawkins-03-a",
+          "text": "当众收养克莱",
+          "to": "silas-hawkins-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "silas-hawkins-03-a",
+            "path": "silas-hawkins:3:A"
+          }
+        },
+        {
+          "choiceId": "silas-hawkins-03-b",
+          "text": "留下钱款，托付邻里",
+          "to": "silas-hawkins-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "silas-hawkins-03-b",
+            "path": "silas-hawkins:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "silas-hawkins-04",
+      "sceneGoal": "码头大厅里的黑眼女孩。死伤转运的码头上，女孩在南希怀里睡着，远处登记员在喊无人认领者名单。你要把她带上船，还是留下她的信息？",
+      "playableCharacters": [
+        "silas-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "silas-hawkins-04-a",
+          "text": "收养 Laura 并带往密苏里",
+          "to": "silas-hawkins-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "silas-hawkins-04-a",
+            "path": "silas-hawkins:4:A"
+          }
+        },
+        {
+          "choiceId": "silas-hawkins-04-b",
+          "text": "登记认领，暂不带她走",
+          "to": "silas-hawkins-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "silas-hawkins-04-b",
+            "path": "silas-hawkins:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "silas-hawkins-05",
+      "sceneGoal": "新屋地毯与断粮的店铺。养骡生意刚有赚头，Sellers 催你把利润全压进下一轮南方市场。你要乘胜扩张，还是先给家里和店铺留一条退路？",
+      "playableCharacters": [
+        "silas-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "silas-hawkins-05-a",
+          "text": "跟随扩张，维持排场",
+          "to": "silas-hawkins-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "silas-hawkins-05-a",
+            "path": "silas-hawkins:5:A"
+          }
+        },
+        {
+          "choiceId": "silas-hawkins-05-b",
+          "text": "保留现金，设合伙边界",
+          "to": "silas-hawkins-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "silas-hawkins-05-b",
+            "path": "silas-hawkins:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "silas-hawkins-06",
+      "sceneGoal": "三万美元的临时改口。代理人把一万美元报价放在桌上，南希看着孩子们的空碗。你要如何回应这份报价？",
+      "playableCharacters": [
+        "silas-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "silas-hawkins-06-a",
+          "text": "临时抬价到三万，气走买家",
+          "to": "silas-hawkins-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "silas-hawkins-06-a",
+            "path": "silas-hawkins:6:A"
+          }
+        },
+        {
+          "choiceId": "silas-hawkins-06-b",
+          "text": "接受矿权分成，保留土地",
+          "to": "silas-hawkins-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "silas-hawkins-06-b",
+            "path": "silas-hawkins:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "silas-hawkins-07",
+      "sceneGoal": "风雪夜未说完的'那田……'。烛光摇曳，地契刚放到你手中，孩子们围在床边。你最后要留下怎样的遗命？",
+      "playableCharacters": [
+        "silas-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "silas-hawkins-07-a",
+          "text": "确认地契，嘱守土地",
+          "to": "silas-hawkins-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "silas-hawkins-07-a",
+            "path": "silas-hawkins:7:A"
+          }
+        },
+        {
+          "choiceId": "silas-hawkins-07-b",
+          "text": "承认失败，交代清楚债务",
+          "to": "silas-hawkins-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "silas-hawkins-07-b",
+            "path": "silas-hawkins:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-clay-hawkins-01",
+      "sceneGoal": "林中木屋与亡母棺前。当霍金斯夫妇在棺木前向你伸出手，十岁的克莱该如何回应这个可能再次失去的新家？",
+      "playableCharacters": [
+        "henry-clay-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-clay-hawkins-01-a",
+          "text": "接受收养，随霍金斯一家西行",
+          "to": "henry-clay-hawkins-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-clay-hawkins-01-a",
+            "path": "henry-clay-hawkins:1:A"
+          }
+        },
+        {
+          "choiceId": "henry-clay-hawkins-01-b",
+          "text": "拒绝被带走，坚持留守亡母木屋",
+          "to": "henry-clay-hawkins-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-clay-hawkins-01-b",
+            "path": "henry-clay-hawkins:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-clay-hawkins-02",
+      "sceneGoal": "北风号领航室与爆炸后的救援甲板。苋菜号爆炸、火光吞没沉船的瞬间，你要克莱先躲起来自保，还是冲上救援甲板帮忙并记住这一切？",
+      "playableCharacters": [
+        "henry-clay-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-clay-hawkins-02-a",
+          "text": "溜进领航室旁观，爆炸后随船获救",
+          "to": "henry-clay-hawkins-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-clay-hawkins-02-a",
+            "path": "henry-clay-hawkins:2:A"
+          }
+        },
+        {
+          "choiceId": "henry-clay-hawkins-02-b",
+          "text": "冲去救援并坚持说出领航室真相",
+          "to": "henry-clay-hawkins-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-clay-hawkins-02-b",
+            "path": "henry-clay-hawkins:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-clay-hawkins-03",
+      "sceneGoal": "断粮的霍金斯家与驿车站。当所有人都看着你口袋里那叠汗渍的钞票，克莱会怎样安排这近二百美元？",
+      "playableCharacters": [
+        "henry-clay-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-clay-hawkins-03-a",
+          "text": "拿出全部积蓄，替华盛顿付车钱并养家",
+          "to": "henry-clay-hawkins-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-clay-hawkins-03-a",
+            "path": "henry-clay-hawkins:3:A"
+          }
+        },
+        {
+          "choiceId": "henry-clay-hawkins-03-b",
+          "text": "只拿部分钱救急，逼家庭建立正经账目",
+          "to": "henry-clay-hawkins-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-clay-hawkins-03-b",
+            "path": "henry-clay-hawkins:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-clay-hawkins-04",
+      "sceneGoal": "风雪夜霍金斯家病榻前。在父亲临终的风雪夜，克莱该顺从地守住“土地遗愿”，还是趁机问清债务与地契、替这个家排雷？",
+      "playableCharacters": [
+        "henry-clay-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-clay-hawkins-04-a",
+          "text": "轮流守夜，接受父亲关于土地的遗言",
+          "to": "henry-clay-hawkins-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-clay-hawkins-04-a",
+            "path": "henry-clay-hawkins:4:A"
+          }
+        },
+        {
+          "choiceId": "henry-clay-hawkins-04-b",
+          "text": "坚持在病榻前理清债务与地契副本",
+          "to": "henry-clay-hawkins-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-clay-hawkins-04-b",
+            "path": "henry-clay-hawkins:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-clay-hawkins-05",
+      "sceneGoal": "霍基贫困家中与劳拉病床外。收到母亲闪烁其词的家信、得知劳拉大病归来，克莱该继续埋头经商汇款，还是亲自回家面对她的秘密？",
+      "playableCharacters": [
+        "henry-clay-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-clay-hawkins-05-a",
+          "text": "继续在外经商，以汇款供养全家",
+          "to": "henry-clay-hawkins-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-clay-hawkins-05-a",
+            "path": "henry-clay-hawkins:5:A"
+          }
+        },
+        {
+          "choiceId": "henry-clay-hawkins-05-b",
+          "text": "提前回家，陪劳拉面对婚姻骗局并收集证据",
+          "to": "henry-clay-hawkins-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-clay-hawkins-05-b",
+            "path": "henry-clay-hawkins:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-clay-hawkins-06",
+      "sceneGoal": "墨尔本—盐湖城—霍基的归途与葬礼后的家。站在劳拉新坟与破碎的家人面前，迟归的克莱要如何使用他带回的财富与时间？",
+      "playableCharacters": [
+        "henry-clay-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-clay-hawkins-06-a",
+          "text": "折价卖产赶回，留下安慰母亲并主持家务",
+          "to": "henry-clay-hawkins-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-clay-hawkins-06-a",
+            "path": "henry-clay-hawkins:6:A"
+          }
+        },
+        {
+          "choiceId": "henry-clay-hawkins-06-b",
+          "text": "先追查代理人舞弊与劳拉经纪合约，再谈善后",
+          "to": "henry-clay-hawkins-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-clay-hawkins-06-b",
+            "path": "henry-clay-hawkins:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-clay-hawkins-07",
+      "sceneGoal": "葬礼后的霍金斯家与火车站。当火车汽笛催促华盛顿与塞勒斯启程，克莱要为这个家选择怎样的重建方式？",
+      "playableCharacters": [
+        "henry-clay-hawkins"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-clay-hawkins-07-a",
+          "text": "留在霍基安慰母亲、主持家务",
+          "to": "henry-clay-hawkins-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-clay-hawkins-07-a",
+            "path": "henry-clay-hawkins:7:A"
+          }
+        },
+        {
+          "choiceId": "henry-clay-hawkins-07-b",
+          "text": "把全家迁入自己的跨洋贸易生意，带华盛顿同行",
+          "to": "henry-clay-hawkins-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-clay-hawkins-07-b",
+            "path": "henry-clay-hawkins:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "beriah-sellers-01",
+      "sceneGoal": "奥贝兹敦邮差到来与密苏里村口。面对远道而来、疲惫不堪的霍金斯一家，塞勒斯要先吹起宏大计划，还是先承认自己其实还没有一分把握？",
+      "playableCharacters": [
+        "beriah-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "beriah-sellers-01-a",
+          "text": "狂热接待并游说霍金斯入股养骡",
+          "to": "beriah-sellers-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "beriah-sellers-01-a",
+            "path": "beriah-sellers:1:A"
+          }
+        },
+        {
+          "choiceId": "beriah-sellers-01-b",
+          "text": "坦诚计划未成型，先帮老友安家再谈合作",
+          "to": "beriah-sellers-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "beriah-sellers-01-b",
+            "path": "beriah-sellers:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "beriah-sellers-02",
+      "sceneGoal": "塞勒斯家破客厅与只有生芜菁的餐桌。当华盛顿突然登门、孩子们盯着那盆生芜菁，塞勒斯该继续把贫穷吹成传奇，还是放下上校身段求助？",
+      "playableCharacters": [
+        "beriah-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "beriah-sellers-02-a",
+          "text": "用浮夸说辞掩盖寒酸，继续兜售计划",
+          "to": "beriah-sellers-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "beriah-sellers-02-a",
+            "path": "beriah-sellers:2:A"
+          }
+        },
+        {
+          "choiceId": "beriah-sellers-02-b",
+          "text": "坦白断炊，让华盛顿帮忙换一顿真饭",
+          "to": "beriah-sellers-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "beriah-sellers-02-b",
+            "path": "beriah-sellers:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "beriah-sellers-03",
+      "sceneGoal": "圣路易斯南方酒店与鹅溪边的拿破仑城蓝图。当杰夫、哈里和当地居民都围着你的拿破仑城大图，塞勒斯要把风险讲清楚，还是让宏图自己说话？",
+      "playableCharacters": [
+        "beriah-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "beriah-sellers-03-a",
+          "text": "夸大造城前景，全力推动改线与拨款请愿",
+          "to": "beriah-sellers-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "beriah-sellers-03-a",
+            "path": "beriah-sellers:3:A"
+          }
+        },
+        {
+          "choiceId": "beriah-sellers-03-b",
+          "text": "公开勘测风险，改做小规模航运与木材试点",
+          "to": "beriah-sellers-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "beriah-sellers-03-b",
+            "path": "beriah-sellers:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "beriah-sellers-04",
+      "sceneGoal": "斯通兰丁沸腾工地、被焚航运办公室与塞勒斯家餐桌地图。当愤怒工人点燃办公室、把绞索套向你的承诺，塞勒斯要继续演说赠地，还是当众认账并提出可执行的赔偿计划？",
+      "playableCharacters": [
+        "beriah-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "beriah-sellers-04-a",
+          "text": "靠赠地演说与分光余款暂时平息工人",
+          "to": "beriah-sellers-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "beriah-sellers-04-a",
+            "path": "beriah-sellers:4:A"
+          }
+        },
+        {
+          "choiceId": "beriah-sellers-04-b",
+          "text": "提前公开账目，拍卖个人资产偿还工资",
+          "to": "beriah-sellers-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "beriah-sellers-04-b",
+            "path": "beriah-sellers:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "beriah-sellers-05",
+      "sceneGoal": "首都沙龙、报纸电讯与迪尔沃西的政治客厅。当全城都在议论劳拉与塞尔比、报纸等着你的内幕，塞勒斯要继续推高地价，还是劝劳拉收手并切割丑闻？",
+      "playableCharacters": [
+        "beriah-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "beriah-sellers-05-a",
+          "text": "参与土地游说与报纸放风，延续投机",
+          "to": "beriah-sellers-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "beriah-sellers-05-a",
+            "path": "beriah-sellers:5:A"
+          }
+        },
+        {
+          "choiceId": "beriah-sellers-05-b",
+          "text": "暂停土地炒作，帮劳拉准备丑闻脱身",
+          "to": "beriah-sellers-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "beriah-sellers-05-b",
+            "path": "beriah-sellers:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "beriah-sellers-06",
+      "sceneGoal": "汤姆布斯监狱、纽约法庭与华盛顿国会走廊。轮到你站上证人席、陪审团目光聚焦，塞勒斯要献上一场哄堂大笑的表演，还是做一个克制而可靠的证人？",
+      "playableCharacters": [
+        "beriah-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "beriah-sellers-06-a",
+          "text": "即兴演说逗笑陪审团，随后经历法案与贿选崩塌",
+          "to": "beriah-sellers-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "beriah-sellers-06-a",
+            "path": "beriah-sellers:6:A"
+          }
+        },
+        {
+          "choiceId": "beriah-sellers-06-b",
+          "text": "遵守辩方策略，提交完整证据并预警贿选",
+          "to": "beriah-sellers-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "beriah-sellers-06-b",
+            "path": "beriah-sellers:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "beriah-sellers-07",
+      "sceneGoal": "华盛顿廉价公寓、行李车站与返乡路。当行李车驶向车站、旧蓝图散落一地，塞勒斯要把“首席大法官”当成新的大话，还是一个从清偿旧债开始的真实计划？",
+      "playableCharacters": [
+        "beriah-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "beriah-sellers-07-a",
+          "text": "宣布学法律，与华盛顿离开华盛顿返乡",
+          "to": "beriah-sellers-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "beriah-sellers-07-a",
+            "path": "beriah-sellers:7:A"
+          }
+        },
+        {
+          "choiceId": "beriah-sellers-07-b",
+          "text": "先回家还债，从乡村书记员做起",
+          "to": "beriah-sellers-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "beriah-sellers-07-b",
+            "path": "beriah-sellers:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "polly-sellers-01",
+      "sceneGoal": "塞勒斯家新婚后的木屋厨房与宴席。丈夫已拍胸脯要款待八口之家，波莉要拿出全部存粮撑场面，还是暗中把宴席控制在家庭能承受的范围？",
+      "playableCharacters": [
+        "polly-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "polly-sellers-01-a",
+          "text": "配合丈夫，端出炸鸡玉米面包盛宴",
+          "to": "polly-sellers-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "polly-sellers-01-a",
+            "path": "polly-sellers:1:A"
+          }
+        },
+        {
+          "choiceId": "polly-sellers-01-b",
+          "text": "与丈夫约定招待预算，保留家用底线",
+          "to": "polly-sellers-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "polly-sellers-01-b",
+            "path": "polly-sellers:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "polly-sellers-02",
+      "sceneGoal": "塞勒斯家残破客厅与假炉火前。当华盛顿被请进冷风刺骨的客厅，波莉要继续陪丈夫演“豪宅发明”，还是让客人看见这个家的真实窟窿？",
+      "playableCharacters": [
+        "polly-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "polly-sellers-02-a",
+          "text": "沉默织毛衣，配合丈夫维持体面",
+          "to": "polly-sellers-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "polly-sellers-02-a",
+            "path": "polly-sellers:2:A"
+          }
+        },
+        {
+          "choiceId": "polly-sellers-02-b",
+          "text": "私下向华盛顿说明家境并商量真实食宿",
+          "to": "polly-sellers-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "polly-sellers-02-b",
+            "path": "polly-sellers:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "polly-sellers-03",
+      "sceneGoal": "塞勒斯家餐桌与孩子们饥饿的目光。华盛顿的叉子已经伸向最后几份芜菁，波莉要任由丈夫演完，还是结束这场让孩子挨饿的晚餐？",
+      "playableCharacters": [
+        "polly-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "polly-sellers-03-a",
+          "text": "配合谎言，让华盛顿吃下芜菁",
+          "to": "polly-sellers-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "polly-sellers-03-a",
+            "path": "polly-sellers:3:A"
+          }
+        },
+        {
+          "choiceId": "polly-sellers-03-b",
+          "text": "承认断炊，向华盛顿或邻居凑一顿真饭",
+          "to": "polly-sellers-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "polly-sellers-03-b",
+            "path": "polly-sellers:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "polly-sellers-04",
+      "sceneGoal": "塞勒斯家出租房间与博斯韦尔事务所之间。波莉要不要趁华盛顿有了薪水，正式和他定下食宿与互助规矩？",
+      "playableCharacters": [
+        "polly-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "polly-sellers-04-a",
+          "text": "继续无偿招待，维持世交情谊",
+          "to": "polly-sellers-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "polly-sellers-04-a",
+            "path": "polly-sellers:4:A"
+          }
+        },
+        {
+          "choiceId": "polly-sellers-04-b",
+          "text": "立下食宿、抄写与家庭账目规矩",
+          "to": "polly-sellers-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "polly-sellers-04-b",
+            "path": "polly-sellers:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "polly-sellers-05",
+      "sceneGoal": "斯通兰丁骚乱后的塞勒斯家餐桌。当塞勒斯用土豆和捕鼠器摆出下一条铁路，波莉该跟着笑，还是在笑声后逼他面对账单？",
+      "playableCharacters": [
+        "polly-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "polly-sellers-05-a",
+          "text": "被丈夫逗乐，接受乐观安慰",
+          "to": "polly-sellers-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "polly-sellers-05-a",
+            "path": "polly-sellers:5:A"
+          }
+        },
+        {
+          "choiceId": "polly-sellers-05-b",
+          "text": "笑完后要求立即清点损失并停止签约",
+          "to": "polly-sellers-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "polly-sellers-05-b",
+            "path": "polly-sellers:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "polly-sellers-06",
+      "sceneGoal": "塞勒斯家收到华尔街消息后的厨房。当账册显示丈夫可能背上巨债和贿赂牵连，波莉要劝他继续等下一笔拨款，还是立刻切割、清算并保护家庭？",
+      "playableCharacters": [
+        "polly-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "polly-sellers-06-a",
+          "text": "痛哭后仍随塞勒斯承受，等待转机",
+          "to": "polly-sellers-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "polly-sellers-06-a",
+            "path": "polly-sellers:6:A"
+          }
+        },
+        {
+          "choiceId": "polly-sellers-06-b",
+          "text": "要求切割腐败公司，保留账目并谈赔偿",
+          "to": "polly-sellers-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "polly-sellers-06-b",
+            "path": "polly-sellers:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "polly-sellers-07",
+      "sceneGoal": "霍基塞勒斯家小屋与返乡火车站。当丈夫拎着旧行李箱和“首席大法官”的新梦想进门，波莉要怎样安排这个家的下一步？",
+      "playableCharacters": [
+        "polly-sellers"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "polly-sellers-07-a",
+          "text": "接纳归来的塞勒斯，继续家庭生活",
+          "to": "polly-sellers-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "polly-sellers-07-a",
+            "path": "polly-sellers:7:A"
+          }
+        },
+        {
+          "choiceId": "polly-sellers-07-b",
+          "text": "要求法律梦从书记员和还款计划开始",
+          "to": "polly-sellers-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "polly-sellers-07-b",
+            "path": "polly-sellers:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "general-boswell-01",
+      "sceneGoal": "博斯韦尔将军的房地产办公室。面对塞勒斯极力推荐、眼神却总飘向女儿的华盛顿，将军要给他一份怎样的差事？",
+      "playableCharacters": [
+        "general-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "general-boswell-01-a",
+          "text": "录用华盛顿并提供食宿",
+          "to": "general-boswell-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "general-boswell-01-a",
+            "path": "general-boswell:1:A"
+          }
+        },
+        {
+          "choiceId": "general-boswell-01-b",
+          "text": "只给外部抄写零工，不许住进家中",
+          "to": "general-boswell-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "general-boswell-01-b",
+            "path": "general-boswell:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "general-boswell-02",
+      "sceneGoal": "博斯韦尔宅邸客厅与路易丝卧室门外。将军要怎样处置路易丝与华盛顿之间刚刚燃起的感情？",
+      "playableCharacters": [
+        "general-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "general-boswell-02-a",
+          "text": "与妻子告诫女儿择偶须看经济能力",
+          "to": "general-boswell-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "general-boswell-02-a",
+            "path": "general-boswell:2:A"
+          }
+        },
+        {
+          "choiceId": "general-boswell-02-b",
+          "text": "安排社交机会与婚约候选人，转移女儿注意",
+          "to": "general-boswell-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "general-boswell-02-b",
+            "path": "general-boswell:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "general-boswell-03",
+      "sceneGoal": "博斯韦尔将军宅邸客房与欢迎会场。迪尔沃西暗示拨款需要“必要开支”，将军要如何使用与参议员的老友关系？",
+      "playableCharacters": [
+        "general-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "general-boswell-03-a",
+          "text": "作为东道主支持欢迎与政治活动",
+          "to": "general-boswell-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "general-boswell-03-a",
+            "path": "general-boswell:3:A"
+          }
+        },
+        {
+          "choiceId": "general-boswell-03-b",
+          "text": "私下提醒老友划清公益与贿款边界",
+          "to": "general-boswell-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "general-boswell-03-b",
+            "path": "general-boswell:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "general-boswell-04",
+      "sceneGoal": "博斯韦尔家书房与路易丝读信的窗边。面对“四万变五十万”的来信，将军要怎样干预女儿的未婚夫候选人？",
+      "playableCharacters": [
+        "general-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "general-boswell-04-a",
+          "text": "让路易丝保密并写信警告",
+          "to": "general-boswell-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "general-boswell-04-a",
+            "path": "general-boswell:4:A"
+          }
+        },
+        {
+          "choiceId": "general-boswell-04-b",
+          "text": "亲自召见华盛顿，提出资金托管与婚事条件",
+          "to": "general-boswell-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "general-boswell-04-b",
+            "path": "general-boswell:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "general-boswell-05",
+      "sceneGoal": "霍基恐慌认捐会与将军关闭的地产窗口。铁路改线消息逼近，将军要带领霍基硬扛，还是公开止损、保全家庭？",
+      "playableCharacters": [
+        "general-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "general-boswell-05-a",
+          "text": "卷入铁路投机，最终近乎破产",
+          "to": "general-boswell-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "general-boswell-05-a",
+            "path": "general-boswell:5:A"
+          }
+        },
+        {
+          "choiceId": "general-boswell-05-b",
+          "text": "提前公开风险并带领镇民有序止损",
+          "to": "general-boswell-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "general-boswell-05-b",
+            "path": "general-boswell:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "general-boswell-06",
+      "sceneGoal": "博斯韦尔宅邸客厅与收到首都来信的早晨。当霍基报纸转载华盛顿的订婚传闻，将军要逼女儿分手，还是先查清首都真相？",
+      "playableCharacters": [
+        "general-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "general-boswell-06-a",
+          "text": "默认等待，让路易丝与华盛顿自行通信澄清",
+          "to": "general-boswell-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "general-boswell-06-a",
+            "path": "general-boswell:6:A"
+          }
+        },
+        {
+          "choiceId": "general-boswell-06-b",
+          "text": "派可靠律师或妻子赴华盛顿核实并带回女儿选择权",
+          "to": "general-boswell-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "general-boswell-06-b",
+            "path": "general-boswell:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "general-boswell-07",
+      "sceneGoal": "博斯韦尔家书房与华盛顿归来的火车站。当华盛顿一无所有地回到霍基，将军要如何面对女儿的婚事和自己的失败？",
+      "playableCharacters": [
+        "general-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "general-boswell-07-a",
+          "text": "因破产而不再嫌弃华盛顿，同意婚事",
+          "to": "general-boswell-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "general-boswell-07-a",
+            "path": "general-boswell:7:A"
+          }
+        },
+        {
+          "choiceId": "general-boswell-07-b",
+          "text": "主动召开家庭会议，把破产、债务与婚礼计划摊开",
+          "to": "general-boswell-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "general-boswell-07-b",
+            "path": "general-boswell:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "louise-boswell-01",
+      "sceneGoal": "烧毁名字的夜晚。在华盛顿返乡奔丧、两人可能长期分离的前夜，路易丝要如何处理这份刚被父母警告的感情？",
+      "playableCharacters": [
+        "louise-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "louise-boswell-01-a",
+          "text": "把名字烧毁，继续隐秘等待",
+          "to": "louise-boswell-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "louise-boswell-01-a",
+            "path": "louise-boswell:1:A"
+          }
+        },
+        {
+          "choiceId": "louise-boswell-01-b",
+          "text": "递出短信，请求父亲设下考验",
+          "to": "louise-boswell-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "louise-boswell-01-b",
+            "path": "louise-boswell:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "louise-boswell-02",
+      "sceneGoal": "生芜菁晚宴之后。当路易丝察觉华盛顿从塞勒斯家回来后羞愧、不适又强撑体面时，她要如何回应？",
+      "playableCharacters": [
+        "louise-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "louise-boswell-02-a",
+          "text": "保持距离，让他猜测",
+          "to": "louise-boswell-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "louise-boswell-02-a",
+            "path": "louise-boswell:2:A"
+          }
+        },
+        {
+          "choiceId": "louise-boswell-02-b",
+          "text": "温和关怀，组织济助",
+          "to": "louise-boswell-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "louise-boswell-02-b",
+            "path": "louise-boswell:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "louise-boswell-03",
+      "sceneGoal": "四万美元来信。面对华盛顿“四万美元到手后一年赚五十万”的狂热计划，路易丝要怎样写这封决定婚约经济基础的信？",
+      "playableCharacters": [
+        "louise-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "louise-boswell-03-a",
+          "text": "遵从父命，写信告诫",
+          "to": "louise-boswell-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "louise-boswell-03-a",
+            "path": "louise-boswell:3:A"
+          }
+        },
+        {
+          "choiceId": "louise-boswell-03-b",
+          "text": "要求立约，隔离成家钱",
+          "to": "louise-boswell-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "louise-boswell-03-b",
+            "path": "louise-boswell:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "louise-boswell-04",
+      "sceneGoal": "十五万幻想之后。在华盛顿抬价毁约、又哀求低价脱手的消息传来后，路易丝是继续闭门哭泣，还是介入这场异地挽局？",
+      "playableCharacters": [
+        "louise-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "louise-boswell-04-a",
+          "text": "大哭几场，继续等待",
+          "to": "louise-boswell-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "louise-boswell-04-a",
+            "path": "louise-boswell:4:A"
+          }
+        },
+        {
+          "choiceId": "louise-boswell-04-b",
+          "text": "请父亲出面，重启谈判",
+          "to": "louise-boswell-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "louise-boswell-04-b",
+            "path": "louise-boswell:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "louise-boswell-05",
+      "sceneGoal": "给劳拉的消息。当劳拉即将带着迪尔沃西的邀请和家族土地希望前往华盛顿时，路易丝要交给她的只是口信，还是一份清醒的风险提醒？",
+      "playableCharacters": [
+        "louise-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "louise-boswell-05-a",
+          "text": "信任劳拉，传递消息",
+          "to": "louise-boswell-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "louise-boswell-05-a",
+            "path": "louise-boswell:5:A"
+          }
+        },
+        {
+          "choiceId": "louise-boswell-05-b",
+          "text": "先核条件，再送口信",
+          "to": "louise-boswell-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "louise-boswell-05-b",
+            "path": "louise-boswell:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "louise-boswell-06",
+      "sceneGoal": "辟谣信之外。当订婚谣言和“百万家产”幻想从华盛顿不断传回霍基时，路易丝要继续在家等辟谣信，还是亲自前往华盛顿看清真相？",
+      "playableCharacters": [
+        "louise-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "louise-boswell-06-a",
+          "text": "相信辟谣，留乡等待",
+          "to": "louise-boswell-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "louise-boswell-06-a",
+            "path": "louise-boswell:6:A"
+          }
+        },
+        {
+          "choiceId": "louise-boswell-06-b",
+          "text": "由长辈陪同，赴华盛顿求证",
+          "to": "louise-boswell-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "louise-boswell-06-b",
+            "path": "louise-boswell:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "louise-boswell-07",
+      "sceneGoal": "回家吧，父亲同意了。在华盛顿白发还乡、父亲终于同意婚事时，路易丝要写一封怎样的信，决定两人重逢后的关系基础？",
+      "playableCharacters": [
+        "louise-boswell"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "louise-boswell-07-a",
+          "text": "写信唤他回家成亲",
+          "to": "louise-boswell-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "louise-boswell-07-a",
+            "path": "louise-boswell:7:A"
+          }
+        },
+        {
+          "choiceId": "louise-boswell-07-b",
+          "text": "写下债务与婚期条件",
+          "to": "louise-boswell-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "louise-boswell-07-b",
+            "path": "louise-boswell:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "abner-dilworthy-01",
+      "sceneGoal": "法院演讲与教堂初见。在霍克艾的欢迎宴后，塞勒斯递上斯通兰丁地图、劳拉在客厅等你致意。你此刻第一步该怎么走？",
+      "playableCharacters": [
+        "abner-dilworthy"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "abner-dilworthy-01-a",
+          "text": "收编华盛顿并邀劳拉赴京",
+          "to": "abner-dilworthy-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "abner-dilworthy-01-a",
+            "path": "abner-dilworthy:1:A"
+          }
+        },
+        {
+          "choiceId": "abner-dilworthy-01-b",
+          "text": "只带华盛顿，疏远劳拉",
+          "to": "abner-dilworthy-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "abner-dilworthy-01-b",
+            "path": "abner-dilworthy:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "abner-dilworthy-02",
+      "sceneGoal": "拨款法案惊险过关。委员会投票前夜，关键议员仍在犹豫。你作为操盘参议员，要选择用什么手段把票凑齐？",
+      "playableCharacters": [
+        "abner-dilworthy"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "abner-dilworthy-02-a",
+          "text": "私下运作，惊险凑票",
+          "to": "abner-dilworthy-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "abner-dilworthy-02-a",
+            "path": "abner-dilworthy:2:A"
+          }
+        },
+        {
+          "choiceId": "abner-dilworthy-02-b",
+          "text": "转走公开听证与审计",
+          "to": "abner-dilworthy-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "abner-dilworthy-02-b",
+            "path": "abner-dilworthy:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "abner-dilworthy-03",
+      "sceneGoal": "置装借款、免费票与华盛顿名媛。首场部长招待会之后，劳拉一炮而红；早餐桌上，迪尔沃西该给她怎样的资助与公开名分？",
+      "playableCharacters": [
+        "abner-dilworthy"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "abner-dilworthy-03-a",
+          "text": "赊账置装，认作“女儿”",
+          "to": "abner-dilworthy-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "abner-dilworthy-03-a",
+            "path": "abner-dilworthy:3:A"
+          }
+        },
+        {
+          "choiceId": "abner-dilworthy-03-b",
+          "text": "设信托边界，只做公开倡导",
+          "to": "abner-dilworthy-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "abner-dilworthy-03-b",
+            "path": "abner-dilworthy:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "abner-dilworthy-04",
+      "sceneGoal": "八十五票与委员会主席。深夜书房，劳拉递上写满暗号的笔记本，其中三格写着你的亲戚名字。你要如何处置这本名单？",
+      "playableCharacters": [
+        "abner-dilworthy"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "abner-dilworthy-04-a",
+          "text": "继续暗号名单与亲属分肥",
+          "to": "abner-dilworthy-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "abner-dilworthy-04-a",
+            "path": "abner-dilworthy:4:A"
+          }
+        },
+        {
+          "choiceId": "abner-dilworthy-04-b",
+          "text": "销毁暗号，推动回避与留痕",
+          "to": "abner-dilworthy-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "abner-dilworthy-04-b",
+            "path": "abner-dilworthy:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "abner-dilworthy-05",
+      "sceneGoal": "半小时之外的大胜。劳拉深夜回来报告特罗洛普已答应投票，桌上同时摊着骂声最烈的报纸。你要如何回应这场胜利？",
+      "playableCharacters": [
+        "abner-dilworthy"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "abner-dilworthy-05-a",
+          "text": "赞赏并加码胁迫，借骂声动员",
+          "to": "abner-dilworthy-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "abner-dilworthy-05-a",
+            "path": "abner-dilworthy:5:A"
+          }
+        },
+        {
+          "choiceId": "abner-dilworthy-05-b",
+          "text": "封存把柄，转秘密谈判",
+          "to": "abner-dilworthy-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "abner-dilworthy-05-b",
+            "path": "abner-dilworthy:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "abner-dilworthy-06",
+      "sceneGoal": "深夜谈话与虔诚表演。凌晨的旅馆房间，诺布尔刚离开，桌上留着六名议员假反对、再倒戈的名单。你要如何为明天的投票做准备？",
+      "playableCharacters": [
+        "abner-dilworthy"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "abner-dilworthy-06-a",
+          "text": "信任诺布尔，分期支付七千美元现金",
+          "to": "abner-dilworthy-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "abner-dilworthy-06-a",
+            "path": "abner-dilworthy:6:A"
+          }
+        },
+        {
+          "choiceId": "abner-dilworthy-06-b",
+          "text": "拒付现金，改走献金与项目",
+          "to": "abner-dilworthy-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "abner-dilworthy-06-b",
+            "path": "abner-dilworthy:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "abner-dilworthy-07",
+      "sceneGoal": "七千美元与“证据不足”。参议院听证室里，诺布尔刚被法警带出，主席问你是否还有补充陈述；你要选择怎样的最终辩护策略？",
+      "playableCharacters": [
+        "abner-dilworthy"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "abner-dilworthy-07-a",
+          "text": "反咬为借款，运作委员会开脱",
+          "to": "abner-dilworthy-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "abner-dilworthy-07-a",
+            "path": "abner-dilworthy:7:A"
+          }
+        },
+        {
+          "choiceId": "abner-dilworthy-07-b",
+          "text": "承认并合作调查",
+          "to": "abner-dilworthy-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "abner-dilworthy-07-b",
+            "path": "abner-dilworthy:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "buckstone-01",
+      "sceneGoal": "被锁定的关键主席。书店门铃响起，劳拉抬头看见你。你可以径直离开，也可以顺着她的游戏进入。此刻你怎么选？",
+      "playableCharacters": [
+        "buckstone"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "buckstone-01-a",
+          "text": "接受夜访，自信将反制劳拉",
+          "to": "buckstone-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "buckstone-01-a",
+            "path": "buckstone:1:A"
+          }
+        },
+        {
+          "choiceId": "buckstone-01-b",
+          "text": "拒绝独处，改为公开会见",
+          "to": "buckstone-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "buckstone-01-b",
+            "path": "buckstone:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "buckstone-02",
+      "sceneGoal": "沉睡军营里的埋伏。劳拉伸手要夺回黄杨枝，指尖发抖。你会把枝条还给她，还是收进自己的胸袋？",
+      "playableCharacters": [
+        "buckstone"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "buckstone-02-a",
+          "text": "留下黄杨枝，维持秘密暧昧",
+          "to": "buckstone-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "buckstone-02-a",
+            "path": "buckstone:2:A"
+          }
+        },
+        {
+          "choiceId": "buckstone-02-b",
+          "text": "归还黄杨枝，划清边界",
+          "to": "buckstone-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "buckstone-02-b",
+            "path": "buckstone:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "buckstone-03",
+      "sceneGoal": "密谋者的程序越界。办公室里，劳拉把养老金演讲稿和被抽出的统计页递给你，让你去怂恿特罗洛普登台。你接不接？",
+      "playableCharacters": [
+        "buckstone"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "buckstone-03-a",
+          "text": "配合设局并替劳拉保密",
+          "to": "buckstone-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "buckstone-03-a",
+            "path": "buckstone:3:A"
+          }
+        },
+        {
+          "choiceId": "buckstone-03-b",
+          "text": "拒绝构陷，转为程序纠偏",
+          "to": "buckstone-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "buckstone-03-b",
+            "path": "buckstone:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "buckstone-04",
+      "sceneGoal": "主席登上风口。清晨剪报摊在桌上，幕僚问你今天在委员会该强硬推进，还是提出修正案？",
+      "playableCharacters": [
+        "buckstone"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "buckstone-04-a",
+          "text": "强硬推进，借骂声凝聚阵营",
+          "to": "buckstone-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "buckstone-04-a",
+            "path": "buckstone:4:A"
+          }
+        },
+        {
+          "choiceId": "buckstone-04-b",
+          "text": "公开修正购地与审计条款",
+          "to": "buckstone-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "buckstone-04-b",
+            "path": "buckstone:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "buckstone-05",
+      "sceneGoal": "暂停规则的纸条。议长看向委员会席，巴克斯通手中同时有有利报告和迪尔沃西的纸条。你先做什么？",
+      "playableCharacters": [
+        "buckstone"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "buckstone-05-a",
+          "text": "发表包装演说并配合突袭",
+          "to": "buckstone-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "buckstone-05-a",
+            "path": "buckstone:5:A"
+          }
+        },
+        {
+          "choiceId": "buckstone-05-b",
+          "text": "坚持法定人数与完整辩论",
+          "to": "buckstone-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "buckstone-05-b",
+            "path": "buckstone:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "buckstone-06",
+      "sceneGoal": "购地金额表决。全院委员会里，三百万美元动议已提出，反对派要求削减并等待独立估价。你如何指示本阵营投票？",
+      "playableCharacters": [
+        "buckstone"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "buckstone-06-a",
+          "text": "支持三百万美元并完成三读",
+          "to": "buckstone-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "buckstone-06-a",
+            "path": "buckstone:6:A"
+          }
+        },
+        {
+          "choiceId": "buckstone-06-b",
+          "text": "压减金额并加入审计条款",
+          "to": "buckstone-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "buckstone-06-b",
+            "path": "buckstone:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "buckstone-07",
+      "sceneGoal": "法案已出众议院。参议院调查的消息传到众议院，记者等在委员会门口，要求主席回应“大学法案是不是分赃”。你如何作答？",
+      "playableCharacters": [
+        "buckstone"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "buckstone-07-a",
+          "text": "与迪尔沃西和多数派保持一致",
+          "to": "buckstone-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "buckstone-07-a",
+            "path": "buckstone:7:A"
+          }
+        },
+        {
+          "choiceId": "buckstone-07-b",
+          "text": "公开记录，推动改革",
+          "to": "buckstone-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "buckstone-07-b",
+            "path": "buckstone:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "trollop-01",
+      "sceneGoal": "被选中的反对者。委员会休息室里，Buckstone 拍着你的肩，建议你在全院面前发表养老金大演说，还说有人愿意提供精采数据稿。你接受吗？",
+      "playableCharacters": [
+        "trollop"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "trollop-01-a",
+          "text": "接受怂恿，使用对方提供的演讲稿",
+          "to": "trollop-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "trollop-01-a",
+            "path": "trollop:1:A"
+          }
+        },
+        {
+          "choiceId": "trollop-01-b",
+          "text": "只用自己核实的讲稿",
+          "to": "trollop-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "trollop-01-b",
+            "path": "trollop:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "trollop-02",
+      "sceneGoal": "圆形大厅的羞辱威胁。Laura 把缺页在桌上摊开，说一周后它可能挂上圆形大厅。你第一反应是什么？",
+      "playableCharacters": [
+        "trollop"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "trollop-02-a",
+          "text": "震怒后被威胁压垮，接受谈判",
+          "to": "trollop-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "trollop-02-a",
+            "path": "trollop:2:A"
+          }
+        },
+        {
+          "choiceId": "trollop-02-b",
+          "text": "拒绝勒索，主动找议长",
+          "to": "trollop-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "trollop-02-b",
+            "path": "trollop:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "trollop-03",
+      "sceneGoal": "从恐惧到交易。Laura 推来一份大学组织架构草图，妻弟的名字旁写着“财务秘书”。你要不要把他的名字填上去？",
+      "playableCharacters": [
+        "trollop"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "trollop-03-a",
+          "text": "接受职位诱饵，承诺全力助案",
+          "to": "trollop-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "trollop-03-a",
+            "path": "trollop:3:A"
+          }
+        },
+        {
+          "choiceId": "trollop-03-b",
+          "text": "拒绝家族职位，只按修正案投票",
+          "to": "trollop-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "trollop-03-b",
+            "path": "trollop:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "trollop-04",
+      "sceneGoal": "反对者变宣传战果。记者在国会走廊拦住你，问你是否真的从法案死敌变成支持者。你准备怎么回答？",
+      "playableCharacters": [
+        "trollop"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "trollop-04-a",
+          "text": "按“迫害促使细读”剧本高调倒戈",
+          "to": "trollop-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "trollop-04-a",
+            "path": "trollop:4:A"
+          }
+        },
+        {
+          "choiceId": "trollop-04-b",
+          "text": "发有条件支持声明",
+          "to": "trollop-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "trollop-04-b",
+            "path": "trollop:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "trollop-05",
+      "sceneGoal": "高声 Second the motion。议长刚说完“动议暂停规则”，全场目光扫向你所在的席位。你是否立刻起身附议？",
+      "playableCharacters": [
+        "trollop"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "trollop-05-a",
+          "text": "立刻高声附议并支持突袭",
+          "to": "trollop-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "trollop-05-a",
+            "path": "trollop:5:A"
+          }
+        },
+        {
+          "choiceId": "trollop-05-b",
+          "text": "拒绝附议，要求完整程序",
+          "to": "trollop-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "trollop-05-b",
+            "path": "trollop:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "trollop-06",
+      "sceneGoal": "胜利的隔夜崩塌。电报传来参议院零票结果，妻弟慌张问大学职位是否还算数。你如何处置这场失败？",
+      "playableCharacters": [
+        "trollop"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "trollop-06-a",
+          "text": "追随沉没阵营，等待下届会期",
+          "to": "trollop-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "trollop-06-a",
+            "path": "trollop:6:A"
+          }
+        },
+        {
+          "choiceId": "trollop-06-b",
+          "text": "公开切割并作证",
+          "to": "trollop-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "trollop-06-b",
+            "path": "trollop:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "trollop-07",
+      "sceneGoal": "遗产与改革选择。家乡邀请你在独立日集会上讲“荣誉与公共服务”，而伦理委员会要求你补充股票与游说接触记录。你怎么做？",
+      "playableCharacters": [
+        "trollop"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "trollop-07-a",
+          "text": "继续表演荣誉，掩盖旧账",
+          "to": "trollop-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "trollop-07-a",
+            "path": "trollop:7:A"
+          }
+        },
+        {
+          "choiceId": "trollop-07-b",
+          "text": "公开忏悔，推动改革",
+          "to": "trollop-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "trollop-07-b",
+            "path": "trollop:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "noble-01",
+      "sceneGoal": "迪尔沃西口中的“被收买者”。宴会次日，报纸已刊登迪尔沃西痛斥“某议员被收买”的演说，你的名字虽未全点，人人都知道指谁。你如何回应？",
+      "playableCharacters": [
+        "noble"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "noble-01-a",
+          "text": "暂不公开决裂，继续接近迪尔沃西",
+          "to": "noble-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "noble-01-a",
+            "path": "noble:1:A"
+          }
+        },
+        {
+          "choiceId": "noble-01-b",
+          "text": "立即公开反击",
+          "to": "noble-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "noble-01-b",
+            "path": "noble:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "noble-02",
+      "sceneGoal": "第一次收买谈判。迪尔沃西身体前倾，问你“五千美元，够不够表达诚意”。你怎么接这句话？",
+      "playableCharacters": [
+        "noble"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "noble-02-a",
+          "text": "伪装接受，诱使对方出现金",
+          "to": "noble-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "noble-02-a",
+            "path": "noble:2:A"
+          }
+        },
+        {
+          "choiceId": "noble-02-b",
+          "text": "拒绝现金，布置证人",
+          "to": "noble-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "noble-02-b",
+            "path": "noble:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "noble-03",
+      "sceneGoal": "反间计成形。迪尔沃西把六名议员的选区名单推到桌上，要求你明早逐一确认。你如何处理这份名单？",
+      "playableCharacters": [
+        "noble"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "noble-03-a",
+          "text": "按计划收钱并组织假倒戈",
+          "to": "noble-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "noble-03-a",
+            "path": "noble:3:A"
+          }
+        },
+        {
+          "choiceId": "noble-03-b",
+          "text": "连夜动员同伴而非操纵",
+          "to": "noble-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "noble-03-b",
+            "path": "noble:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "noble-04",
+      "sceneGoal": "电报、公告牌与议场。议场钟声响起，议长准备开始唱名。你把信封放进外套内袋，下一步去哪里？",
+      "playableCharacters": [
+        "noble"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "noble-04-a",
+          "text": "投票前直接走上议长桌",
+          "to": "noble-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "noble-04-a",
+            "path": "noble:4:A"
+          }
+        },
+        {
+          "choiceId": "noble-04-b",
+          "text": "先封存证据再揭发",
+          "to": "noble-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "noble-04-b",
+            "path": "noble:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "noble-05",
+      "sceneGoal": "集体腐败的数字。议长敲槌问：“你指控的五十人，姓甚名谁？”你手中只有部分线索。你如何回答？",
+      "playableCharacters": [
+        "noble"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "noble-05-a",
+          "text": "公开宣称网络存在，不立即逐一命名",
+          "to": "noble-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "noble-05-a",
+            "path": "noble:5:A"
+          }
+        },
+        {
+          "choiceId": "noble-05-b",
+          "text": "只指控可证实的网络",
+          "to": "noble-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "noble-05-b",
+            "path": "noble:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "noble-06",
+      "sceneGoal": "五千、一万与七千元。主席警告你“注意对参议院的态度”，法警已向你走近。你下一步是拍桌怒骂，还是转向速记员和记者完成最后陈述？",
+      "playableCharacters": [
+        "noble"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "noble-06-a",
+          "text": "强硬质问并被逐出会场",
+          "to": "noble-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "noble-06-a",
+            "path": "noble:6:A"
+          }
+        },
+        {
+          "choiceId": "noble-06-b",
+          "text": "转入程序取证与公开记录",
+          "to": "noble-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "noble-06-b",
+            "path": "noble:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "noble-07",
+      "sceneGoal": "迪尔沃西留任，Noble 走向何方。旅馆桌上并排放着演讲经纪人的名片、州议员连任文件和一份改革议员联盟草案。你选择哪一条路？",
+      "playableCharacters": [
+        "noble"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "noble-07-a",
+          "text": "保持战斗姿态，回乡继续揭发机器",
+          "to": "noble-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "noble-07-a",
+            "path": "noble:7:A"
+          }
+        },
+        {
+          "choiceId": "noble-07-b",
+          "text": "组建改革联盟",
+          "to": "noble-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "noble-07-b",
+            "path": "noble:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "george-selby-01",
+      "sceneGoal": "哈丁镇小教堂外的新婚夜。新婚夜，劳拉熟睡在侧，你望着那张无法公开的婚书——你要何时告诉她新奥尔良还有一位塞尔比太太？",
+      "playableCharacters": [
+        "george-selby"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "george-selby-01-a",
+          "text": "把婚史带进坟墓，继续演戏",
+          "to": "george-selby-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "george-selby-01-a",
+            "path": "george-selby:1:A"
+          }
+        },
+        {
+          "choiceId": "george-selby-01-b",
+          "text": "天亮前坦白已婚，任她处置",
+          "to": "george-selby-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "george-selby-01-b",
+            "path": "george-selby:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "george-selby-02",
+      "sceneGoal": "哈丁旅馆的最后摊牌。明天部队开拔，劳拉还在为你收拾行装——你要如何结束这段关系？",
+      "playableCharacters": [
+        "george-selby"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "george-selby-02-a",
+          "text": "宣布婚姻无效，冷酷抛弃",
+          "to": "george-selby-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "george-selby-02-a",
+            "path": "george-selby:2:A"
+          }
+        },
+        {
+          "choiceId": "george-selby-02-b",
+          "text": "留下书面承诺与生活费",
+          "to": "george-selby-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "george-selby-02-b",
+            "path": "george-selby:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "george-selby-03",
+      "sceneGoal": "Schoonmaker 夫人日间招待会。女主人正把劳拉的名字引向你——十二年后第一次正面相对，你要怎么做？",
+      "playableCharacters": [
+        "george-selby"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "george-selby-03-a",
+          "text": "稳住风度，按原著随后赴约",
+          "to": "george-selby-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "george-selby-03-a",
+            "path": "george-selby:3:A"
+          }
+        },
+        {
+          "choiceId": "george-selby-03-b",
+          "text": "当场携妻退场并求助律师",
+          "to": "george-selby-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "george-selby-03-b",
+            "path": "george-selby:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "george-selby-04",
+      "sceneGoal": "空宅邸里的假誓与旧吻。她哭着问你是否还爱她，嘴唇在发抖——你要给她哪一种答案？",
+      "playableCharacters": [
+        "george-selby"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "george-selby-04-a",
+          "text": "跪下假誓，承诺离婚娶她",
+          "to": "george-selby-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "george-selby-04-a",
+            "path": "george-selby:4:A"
+          }
+        },
+        {
+          "choiceId": "george-selby-04-b",
+          "text": "承认不会离婚，愿做经济补偿",
+          "to": "george-selby-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "george-selby-04-b",
+            "path": "george-selby:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "george-selby-05",
+      "sceneGoal": "乔治敦住所的两场谎言。妻子在隔壁核对赴欧行装，劳拉的最后通牒压在手杖旁——你先对谁说实话？",
+      "playableCharacters": [
+        "george-selby"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "george-selby-05-a",
+          "text": "两边欺骗，拖到赴欧再说",
+          "to": "george-selby-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "george-selby-05-a",
+            "path": "george-selby:5:A"
+          }
+        },
+        {
+          "choiceId": "george-selby-05-b",
+          "text": "向妻子摊牌并取消赴欧",
+          "to": "george-selby-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "george-selby-05-b",
+            "path": "george-selby:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "george-selby-06",
+      "sceneGoal": "华盛顿住所的对质与监视。仆人说劳拉已在街角问过你的船期，手杖在你手中发凉——离开华盛顿前，你怎么处理她？",
+      "playableCharacters": [
+        "george-selby"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "george-selby-06-a",
+          "text": "当面抵赖，继续准备赴欧",
+          "to": "george-selby-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "george-selby-06-a",
+            "path": "george-selby:6:A"
+          }
+        },
+        {
+          "choiceId": "george-selby-06-b",
+          "text": "提前向警方报备并申请保护",
+          "to": "george-selby-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "george-selby-06-b",
+            "path": "george-selby:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "george-selby-07",
+      "sceneGoal": "南方酒店客厅的两枪。枪口抬起，客厅客人尖叫，你背靠门框——最后一句话，你要为自己说，还是为真相说？",
+      "playableCharacters": [
+        "george-selby"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "george-selby-07-a",
+          "text": "指控她纠缠，保留原著遗言",
+          "to": "george-selby-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "george-selby-07-a",
+            "path": "george-selby:7:A"
+          }
+        },
+        {
+          "choiceId": "george-selby-07-b",
+          "text": "夺枪或挡开枪口，争取生还",
+          "to": "george-selby-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "george-selby-07-b",
+            "path": "george-selby:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "braham-01",
+      "sceneGoal": "汤姆布斯监狱会客室。牢门在你身后关上，Laura 只说“他是个恶棍”——这桩全美瞩目的案子，你要先买时间、买同情，还是买一条认罪活路？",
+      "playableCharacters": [
+        "braham"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "braham-01-a",
+          "text": "接下大案，主打精神失常与拖延",
+          "to": "braham-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "braham-01-a",
+            "path": "braham:1:A"
+          }
+        },
+        {
+          "choiceId": "braham-01-b",
+          "text": "先查证据与辩诉交易",
+          "to": "braham-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "braham-01-b",
+            "path": "braham:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "braham-02",
+      "sceneGoal": "律师办公室的日历与报剪。日历翻到第二年二月，报纸还在刊登她的黑衣照片——这一年，你要让时间替你辩护，还是主动制造故事？",
+      "playableCharacters": [
+        "braham"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "braham-02-a",
+          "text": "延期冷却，放料塑造悲剧美人",
+          "to": "braham-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "braham-02-a",
+            "path": "braham:2:A"
+          }
+        },
+        {
+          "choiceId": "braham-02-b",
+          "text": "限制媒体，主动让当事人发声",
+          "to": "braham-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "braham-02-b",
+            "path": "braham:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "braham-03",
+      "sceneGoal": "四天选出的十二人。候选人一个个坐上陪审席，你手里的否决权有限——你要选出最容易被你打动的十二个人，还是最可能听懂证据的十二个人？",
+      "playableCharacters": [
+        "braham"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "braham-03-a",
+          "text": "剔除有主见者，锁定 O'Toole",
+          "to": "braham-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "braham-03-a",
+            "path": "braham:3:A"
+          }
+        },
+        {
+          "choiceId": "braham-03-b",
+          "text": "保留识字陪审员，打专家证据",
+          "to": "braham-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "braham-03-b",
+            "path": "braham:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "braham-04",
+      "sceneGoal": "低沉清晰的长篇开场。McFlinn 刚把手枪、威胁和车票串成一条冷硬的链——你的开场陈词，要让陪审团看见一个女恶魔，还是一个被制造出来的伤者？",
+      "playableCharacters": [
+        "braham"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "braham-04-a",
+          "text": "创伤史诗：她是被毁掉的人",
+          "to": "braham-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "braham-04-a",
+            "path": "braham:4:A"
+          }
+        },
+        {
+          "choiceId": "braham-04-b",
+          "text": "先承认枪击，再打一级谋杀不成立",
+          "to": "braham-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "braham-04-b",
+            "path": "braham:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "braham-05",
+      "sceneGoal": "求爱者站上证人席。Harry 在证人席上窘迫得像个孩子，McFlinn 盯着你——你要把他撕成情杀嫌犯，还是让他成为 Laura 崩溃的见证人？",
+      "playableCharacters": [
+        "braham"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "braham-05-a",
+          "text": "逼问求爱被拒，暗示情杀",
+          "to": "braham-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "braham-05-a",
+            "path": "braham:5:A"
+          }
+        },
+        {
+          "choiceId": "braham-05-b",
+          "text": "温和引导自杀与精神崩溃证言",
+          "to": "braham-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "braham-05-b",
+            "path": "braham:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "braham-06",
+      "sceneGoal": "塞勒斯大闹证人席与专家对决。Sellers 上校已经站起来准备对陪审团演讲，专家们在旁互相仇视——你要松开缰绳让法庭哭和笑，还是收紧缰绳保住可信度？",
+      "playableCharacters": [
+        "braham"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "braham-06-a",
+          "text": "放任煽情与闹剧，再以结案收束",
+          "to": "braham-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "braham-06-a",
+            "path": "braham:6:A"
+          }
+        },
+        {
+          "choiceId": "braham-06-b",
+          "text": "约束 Sellers，统一专家标准",
+          "to": "braham-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "braham-06-b",
+            "path": "braham:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "braham-07",
+      "sceneGoal": "亲吻布拉汉姆与后台邀请。法庭里的亲吻和门外的合约同时涌来，Laura 站在欢呼声中发抖——胜诉之后，你还要为她的下一段人生负责吗？",
+      "playableCharacters": [
+        "braham"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "braham-07-a",
+          "text": "接受英雄崇拜，放手让她巡演",
+          "to": "braham-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "braham-07-a",
+            "path": "braham:7:A"
+          }
+        },
+        {
+          "choiceId": "braham-07-b",
+          "text": "阻截巡演，安排康复与匿名生活",
+          "to": "braham-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "braham-07-b",
+            "path": "braham:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mcflinn-01",
+      "sceneGoal": "地方检察官办公室的卷宗。卷宗里同时装着两发子弹、一句“他逃不掉”和一段十二年的骗婚史——你要以什么罪名把 Laura Hawkins 送上法庭？",
+      "playableCharacters": [
+        "mcflinn"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mcflinn-01-a",
+          "text": "坚持一级谋杀，完整举证",
+          "to": "mcflinn-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mcflinn-01-a",
+            "path": "mcflinn:1:A"
+          }
+        },
+        {
+          "choiceId": "mcflinn-01-b",
+          "text": "预留二级谋杀与辩诉窗口",
+          "to": "mcflinn-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mcflinn-01-b",
+            "path": "mcflinn:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mcflinn-02",
+      "sceneGoal": "座无虚席的刑事法庭。Laura 的薄纱遮住表情，旁听席满是好奇——你的第一句话，要让他们害怕下一个受害者，还是让他们看清这条证据链？",
+      "playableCharacters": [
+        "mcflinn"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mcflinn-02-a",
+          "text": "女恶魔叙事加家庭恐惧",
+          "to": "mcflinn-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mcflinn-02-a",
+            "path": "mcflinn:2:A"
+          }
+        },
+        {
+          "choiceId": "mcflinn-02-b",
+          "text": "克制时间线开场，少用形容词",
+          "to": "mcflinn-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mcflinn-02-b",
+            "path": "mcflinn:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mcflinn-03",
+      "sceneGoal": "询问席上的偏见与常识。Braham 正把读过报的人一个个请出陪审席，O'Toole 向他微笑——你要争这十二个人，还是把胜负留到证据？",
+      "playableCharacters": [
+        "mcflinn"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mcflinn-03-a",
+          "text": "接受平民陪审团，专注证据",
+          "to": "mcflinn-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mcflinn-03-a",
+            "path": "mcflinn:3:A"
+          }
+        },
+        {
+          "choiceId": "mcflinn-03-b",
+          "text": "反击否决，争取识字陪审员",
+          "to": "mcflinn-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mcflinn-03-b",
+            "path": "mcflinn:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mcflinn-04",
+      "sceneGoal": "求爱者与夺枪人。Harry 紧张地看着 Laura，Braham 已准备好情书问题——你的首位证人，要如何在被撕碎前说出关键事实？",
+      "playableCharacters": [
+        "mcflinn"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mcflinn-04-a",
+          "text": "固定预谋事实，不碰感情线",
+          "to": "mcflinn-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mcflinn-04-a",
+            "path": "mcflinn:4:A"
+          }
+        },
+        {
+          "choiceId": "mcflinn-04-b",
+          "text": "主动披露求爱，先发制人",
+          "to": "mcflinn-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mcflinn-04-b",
+            "path": "mcflinn:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mcflinn-05",
+      "sceneGoal": "女仆、医生、店员与华盛顿。下一位是刚失去朋友的医生、听到死亡威胁的女仆，还有必须承认手枪属于自己的 Washington——你先让谁开口？",
+      "playableCharacters": [
+        "mcflinn"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mcflinn-05-a",
+          "text": "按预谋链条强举证",
+          "to": "mcflinn-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mcflinn-05-a",
+            "path": "mcflinn:5:A"
+          }
+        },
+        {
+          "choiceId": "mcflinn-05-b",
+          "text": "保护证人，减少家庭羞辱",
+          "to": "mcflinn-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mcflinn-05-b",
+            "path": "mcflinn:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mcflinn-06",
+      "sceneGoal": "法庭上的疯癫定义权。Braham 把汽船爆炸、秘密婚姻和十二年创伤都搬上法庭，法官正在听——你要把疯癫的定义夺回来，还是让陪审团记住她也曾是受害者？",
+      "playableCharacters": [
+        "mcflinn"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mcflinn-06-a",
+          "text": "强硬异议加专家反驳",
+          "to": "mcflinn-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mcflinn-06-a",
+            "path": "mcflinn:6:A"
+          }
+        },
+        {
+          "choiceId": "mcflinn-06-b",
+          "text": "承认创伤，坚持责任边界",
+          "to": "mcflinn-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mcflinn-06-b",
+            "path": "mcflinn:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mcflinn-07",
+      "sceneGoal": "陪审团退庭之后。陪审团即将退庭，旁听席已站满——你的最后陈述，要把 Laura 送上绞架，还是把这桩案子留在公众的良心里？",
+      "playableCharacters": [
+        "mcflinn"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mcflinn-07-a",
+          "text": "冷静复盘预谋，接受无罪结果",
+          "to": "mcflinn-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mcflinn-07-a",
+            "path": "mcflinn:7:A"
+          }
+        },
+        {
+          "choiceId": "mcflinn-07-b",
+          "text": "败诉后调查演讲剥削与威胁余波",
+          "to": "mcflinn-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mcflinn-07-b",
+            "path": "mcflinn:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "griller-01",
+      "sceneGoal": "一万二千美元的名片。旅馆客厅里全是贺客与记者，Laura 刚说“我也与世界为敌”——你要递上怎样的第一份合约？",
+      "playableCharacters": [
+        "griller"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "griller-01-a",
+          "text": "高价锁定三十晚巡演",
+          "to": "griller-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "griller-01-a",
+            "path": "griller:1:A"
+          }
+        },
+        {
+          "choiceId": "griller-01-b",
+          "text": "先签小规模试演与诊断条款",
+          "to": "griller-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "griller-01-b",
+            "path": "griller:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "griller-02",
+      "sceneGoal": "《一个女人一生的启示》。印刷厂等着海报标题，Laura 问“我到底要在台上说什么”——你要把她做成凶手明星、忏悔女，还是作家？",
+      "playableCharacters": [
+        "griller"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "griller-02-a",
+          "text": "审判秘闻与启示录包装",
+          "to": "griller-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "griller-02-a",
+            "path": "griller:2:A"
+          }
+        },
+        {
+          "choiceId": "griller-02-b",
+          "text": "真实自传与女性法律困境",
+          "to": "griller-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "griller-02-b",
+            "path": "griller:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "griller-03",
+      "sceneGoal": "全城都是她的名字。三家报馆开出广告价，主编问你要不要提前泄露“枪击之夜真相”——你要把火煽得更旺，还是在首演前灭火？",
+      "playableCharacters": [
+        "griller"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "griller-03-a",
+          "text": "耸动泄密，把争议拉满",
+          "to": "griller-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "griller-03-a",
+            "path": "griller:3:A"
+          }
+        },
+        {
+          "choiceId": "griller-03-b",
+          "text": "媒体预览与体面赞助",
+          "to": "griller-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "griller-03-b",
+            "path": "griller:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "griller-04",
+      "sceneGoal": "不足四十人的大厅。台上猫叫声越来越大，Laura 在侧幕浑身发抖，观众开始扔东西——作为经纪人，你下一道命令是什么？",
+      "playableCharacters": [
+        "griller"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "griller-04-a",
+          "text": "仓促收场，带她逃离",
+          "to": "griller-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "griller-04-a",
+            "path": "griller:4:A"
+          }
+        },
+        {
+          "choiceId": "griller-04-b",
+          "text": "上台控场，改成问答或朗读",
+          "to": "griller-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "griller-04-b",
+            "path": "griller:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "griller-05",
+      "sceneGoal": "后台账单与晨报。晨报把你的首演写成笑话，剧场经理送来账单，Laura 的寓所电话无人接听——你先救合约，还是先确认她活着？",
+      "playableCharacters": [
+        "griller"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "griller-05-a",
+          "text": "止损切割，任由她独处",
+          "to": "griller-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "griller-05-a",
+            "path": "griller:5:A"
+          }
+        },
+        {
+          "choiceId": "griller-05-b",
+          "text": "承担善后，敲门并找医生",
+          "to": "griller-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "griller-05-b",
+            "path": "griller:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "griller-06",
+      "sceneGoal": "三十晚合约的陷阱。律师把合约推到你面前：三十晚、一万二千美元、违约赔偿和形象授权——你要让 Laura 签下怎样的纸？",
+      "playableCharacters": [
+        "griller"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "griller-06-a",
+          "text": "高保底密集巡演",
+          "to": "griller-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "griller-06-a",
+            "path": "griller:6:A"
+          }
+        },
+        {
+          "choiceId": "griller-06-b",
+          "text": "分成制与取消/医疗条款",
+          "to": "griller-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "griller-06-b",
+            "path": "griller:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "griller-07",
+      "sceneGoal": "旧海报与下一个名人。印刷厂还堆着 Laura 的海报，另一件全国丑闻已登上晨报——你要把她的死做成最后一张票，还是把海报收进档案？",
+      "playableCharacters": [
+        "griller"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "griller-07-a",
+          "text": "换下旧海报，寻找下一个热点",
+          "to": "griller-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "griller-07-a",
+            "path": "griller:7:A"
+          }
+        },
+        {
+          "choiceId": "griller-07-b",
+          "text": "留存档案，转型改革演讲经纪",
+          "to": "griller-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "griller-07-b",
+            "path": "griller:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-brierly-01",
+      "sceneGoal": "弹簧靴与牛皮地图。出发前夜，菲利普问你“哈里，你到底会不会算线？”你怎么回答？",
+      "playableCharacters": [
+        "henry-brierly"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-brierly-01-a",
+          "text": "拍胸脯吹大牛，拉 Philip 西行",
+          "to": "henry-brierly-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-brierly-01-a",
+            "path": "henry-brierly:1:A"
+          }
+        },
+        {
+          "choiceId": "henry-brierly-01-b",
+          "text": "坦白不懂工程，求 Philip 教真本事",
+          "to": "henry-brierly-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-brierly-01-b",
+            "path": "henry-brierly:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-brierly-02",
+      "sceneGoal": "参议员的门廊与拨款账单。当迪尔沃西第一次暗示“必要开支”时，你要怎么做？",
+      "playableCharacters": [
+        "henry-brierly"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-brierly-02-a",
+          "text": "假装听不懂贿意，安心当说客",
+          "to": "henry-brierly-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-brierly-02-a",
+            "path": "henry-brierly:2:A"
+          }
+        },
+        {
+          "choiceId": "henry-brierly-02-b",
+          "text": "私留账册副本，暗查拨款去向",
+          "to": "henry-brierly-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-brierly-02-b",
+            "path": "henry-brierly:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-brierly-03",
+      "sceneGoal": "翻谱的人与失火的剧场。露丝当着菲利普的面挽住你的手臂走进音乐厅，你要如何应对？",
+      "playableCharacters": [
+        "henry-brierly"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-brierly-03-a",
+          "text": "顺水推舟，卖力献殷勤",
+          "to": "henry-brierly-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-brierly-03-a",
+            "path": "henry-brierly:3:A"
+          }
+        },
+        {
+          "choiceId": "henry-brierly-03-b",
+          "text": "当众保持分寸，失火时回身救人",
+          "to": "henry-brierly-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-brierly-03-b",
+            "path": "henry-brierly:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-brierly-04",
+      "sceneGoal": "投入壁炉的信。菲利普把劳拉“飞蛾”的原话告诉你后，你今晚要怎么做？",
+      "playableCharacters": [
+        "henry-brierly"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-brierly-04-a",
+          "text": "不死心，继续守在劳拉身边",
+          "to": "henry-brierly-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-brierly-04-a",
+            "path": "henry-brierly:4:A"
+          }
+        },
+        {
+          "choiceId": "henry-brierly-04-b",
+          "text": "接受拒绝，临别逼问塞尔比真相",
+          "to": "henry-brierly-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-brierly-04-b",
+            "path": "henry-brierly:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-brierly-05",
+      "sceneGoal": "同行男子。出狱当晚，菲利普替你付了德尔莫尼科的账单。你要先做什么？",
+      "playableCharacters": [
+        "henry-brierly"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-brierly-05-a",
+          "text": "豪宴压惊，按律师口径等待出庭",
+          "to": "henry-brierly-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-brierly-05-a",
+            "path": "henry-brierly:5:A"
+          }
+        },
+        {
+          "choiceId": "henry-brierly-05-b",
+          "text": "拒绝豪宴，主动向辩方与检方完整陈述",
+          "to": "henry-brierly-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-brierly-05-b",
+            "path": "henry-brierly:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-brierly-06",
+      "sceneGoal": "宣誓后的小丑。布拉汉姆逼问“你是否因求爱被拒而怀恨在心”，你如何回答？",
+      "playableCharacters": [
+        "henry-brierly"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-brierly-06-a",
+          "text": "窘迫否认，只按律师口径回答",
+          "to": "henry-brierly-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-brierly-06-a",
+            "path": "henry-brierly:6:A"
+          }
+        },
+        {
+          "choiceId": "henry-brierly-06-b",
+          "text": "承认嫉妒，但只陈述亲眼所见",
+          "to": "henry-brierly-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-brierly-06-b",
+            "path": "henry-brierly:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "henry-brierly-07",
+      "sceneGoal": "一百美元与下一张地图。哈里在旅馆铺开一张太平洋海岸新地图，又提笔给菲利普写借钱信。这一次他怎么选？",
+      "playableCharacters": [
+        "henry-brierly"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "henry-brierly-07-a",
+          "text": "继续秘密计划，写信借一百美元",
+          "to": "henry-brierly-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "henry-brierly-07-a",
+            "path": "henry-brierly:7:A"
+          }
+        },
+        {
+          "choiceId": "henry-brierly-07-b",
+          "text": "撕掉新地图，留下做偿还与实业",
+          "to": "henry-brierly-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "henry-brierly-07-b",
+            "path": "henry-brierly:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "philip-sterling-01",
+      "sceneGoal": "反对党报纸与西行列车。当外省报人要求你把报纸办成反对党的喉舌时，你怎么答复？",
+      "playableCharacters": [
+        "philip-sterling"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "philip-sterling-01-a",
+          "text": "拒绝违心主笔，随 Harry 西行",
+          "to": "philip-sterling-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "philip-sterling-01-a",
+            "path": "philip-sterling:1:A"
+          }
+        },
+        {
+          "choiceId": "philip-sterling-01-b",
+          "text": "接下报纸，但坚持事实专栏",
+          "to": "philip-sterling-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "philip-sterling-01-b",
+            "path": "philip-sterling:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "philip-sterling-02",
+      "sceneGoal": "她的未来设想里没有他。冬宴后散步时，露丝问你“你是不是觉得我不该再学医？”你怎么回答？",
+      "playableCharacters": [
+        "philip-sterling"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "philip-sterling-02-a",
+          "text": "支持她学医，克制表白",
+          "to": "philip-sterling-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "philip-sterling-02-a",
+            "path": "philip-sterling:2:A"
+          }
+        },
+        {
+          "choiceId": "philip-sterling-02-b",
+          "text": "坦白不安，提议共同规划而非等待",
+          "to": "philip-sterling-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "philip-sterling-02-b",
+            "path": "philip-sterling:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "philip-sterling-03",
+      "sceneGoal": "被扔下火车的人。治安法官告诉你“告铁路公司没有用”，你接下来怎么做？",
+      "playableCharacters": [
+        "philip-sterling"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "philip-sterling-03-a",
+          "text": "压下愤怒，专心勘测煤矿",
+          "to": "philip-sterling-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "philip-sterling-03-a",
+            "path": "philip-sterling:3:A"
+          }
+        },
+        {
+          "choiceId": "philip-sterling-03-b",
+          "text": "提起自诉并收集铁路暴力证据",
+          "to": "philip-sterling-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "philip-sterling-03-b",
+            "path": "philip-sterling:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "philip-sterling-04",
+      "sceneGoal": "长椅上的人墙。“失火”喊声响起、人群涌向过道，你第一反应是什么？",
+      "playableCharacters": [
+        "philip-sterling"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "philip-sterling-04-a",
+          "text": "跳上长椅挡人群，指挥秩序",
+          "to": "philip-sterling-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "philip-sterling-04-a",
+            "path": "philip-sterling:4:A"
+          }
+        },
+        {
+          "choiceId": "philip-sterling-04-b",
+          "text": "不开个人英雄式堵截，组织分工疏散",
+          "to": "philip-sterling-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "philip-sterling-04-b",
+            "path": "philip-sterling:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "philip-sterling-05",
+      "sceneGoal": "清晨的空房间与晚报。你从劳拉房间外的动静和华盛顿手枪感到她可能采取极端行动，案发前你要怎么做？",
+      "playableCharacters": [
+        "philip-sterling"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "philip-sterling-05-a",
+          "text": "事后追往纽约，先保 Harry",
+          "to": "philip-sterling-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "philip-sterling-05-a",
+            "path": "philip-sterling:5:A"
+          }
+        },
+        {
+          "choiceId": "philip-sterling-05-b",
+          "text": "案发前预警，试图切断暴力链条",
+          "to": "philip-sterling-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "philip-sterling-05-b",
+            "path": "philip-sterling:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "philip-sterling-06",
+      "sceneGoal": "发亮的煤和破产的家。破产拍卖后，你手握伊利厄姆矿地和蒙塔古乡绅的初步兴趣。下一步怎么走？",
+      "playableCharacters": [
+        "philip-sterling"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "philip-sterling-06-a",
+          "text": "借款复工，费城告白",
+          "to": "philip-sterling-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "philip-sterling-06-a",
+            "path": "philip-sterling:6:A"
+          }
+        },
+        {
+          "choiceId": "philip-sterling-06-b",
+          "text": "不再借债，组建工人合作社再勘探",
+          "to": "philip-sterling-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "philip-sterling-06-b",
+            "path": "philip-sterling:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "philip-sterling-07",
+      "sceneGoal": "七英尺煤层与“我真想活”。你刚证实七英尺厚煤，桌上却是“露丝病重”的电报。接下来先做什么？",
+      "playableCharacters": [
+        "philip-sterling"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "philip-sterling-07-a",
+          "text": "连夜奔费城，矿权归还 Bolton",
+          "to": "philip-sterling-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "philip-sterling-07-a",
+            "path": "philip-sterling:7:A"
+          }
+        },
+        {
+          "choiceId": "philip-sterling-07-b",
+          "text": "先稳定矿场安全与工人，再奔费城",
+          "to": "philip-sterling-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "philip-sterling-07-b",
+            "path": "philip-sterling:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "ruth-bolton-01",
+      "sceneGoal": "“我要去学医”。母亲问你“一个纤细女孩怎么进解剖室？”你要如何回答并选择下一步？",
+      "playableCharacters": [
+        "ruth-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "ruth-bolton-01-a",
+          "text": "平静宣布学医，要求试读机会",
+          "to": "ruth-bolton-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "ruth-bolton-01-a",
+            "path": "ruth-bolton:1:A"
+          }
+        },
+        {
+          "choiceId": "ruth-bolton-01-b",
+          "text": "先争取家庭诊所与学徒式医学路径",
+          "to": "ruth-bolton-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "ruth-bolton-01-b",
+            "path": "ruth-bolton:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "ruth-bolton-02",
+      "sceneGoal": "“穷人的钱怎么办？”。比格勒笑称“大企业难免牺牲小钱”，你要不要继续追问并要求父亲远离他？",
+      "playableCharacters": [
+        "ruth-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "ruth-bolton-02-a",
+          "text": "当面追问穷人下场，夜里完成解剖",
+          "to": "ruth-bolton-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "ruth-bolton-02-a",
+            "path": "ruth-bolton:2:A"
+          }
+        },
+        {
+          "choiceId": "ruth-bolton-02-b",
+          "text": "记录骗局证据，组织女性投资者/家属预警",
+          "to": "ruth-bolton-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "ruth-bolton-02-b",
+            "path": "ruth-bolton:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "ruth-bolton-03",
+      "sceneGoal": "从解剖室到月夜划船。艾丽斯笑着问你“这些青年是不是你的新研究对象？”你要如何度过这个社交季？",
+      "playableCharacters": [
+        "ruth-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "ruth-bolton-03-a",
+          "text": "尽情跳舞野餐，暂时放下紧绷",
+          "to": "ruth-bolton-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "ruth-bolton-03-a",
+            "path": "ruth-bolton:3:A"
+          }
+        },
+        {
+          "choiceId": "ruth-bolton-03-b",
+          "text": "把社交季变成“人学”与修养整合",
+          "to": "ruth-bolton-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "ruth-bolton-03-b",
+            "path": "ruth-bolton:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "ruth-bolton-04",
+      "sceneGoal": "道别时最后一个名字。亲戚追问“你是不是和那个纽约来的花花公子订婚了？”你如何回应？",
+      "playableCharacters": [
+        "ruth-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "ruth-bolton-04-a",
+          "text": "否认订婚，坚持先职业独立",
+          "to": "ruth-bolton-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "ruth-bolton-04-a",
+            "path": "ruth-bolton:4:A"
+          }
+        },
+        {
+          "choiceId": "ruth-bolton-04-b",
+          "text": "主动写信厘清三方关系与谣言",
+          "to": "ruth-bolton-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "ruth-bolton-04-b",
+            "path": "ruth-bolton:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "ruth-bolton-05",
+      "sceneGoal": "餐桌改成的手术台。外科医生问“博尔顿小姐，你能稳住灯和手吗？”你如何完成第一次救护？",
+      "playableCharacters": [
+        "ruth-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "ruth-bolton-05-a",
+          "text": "冷静协助医生完成急救",
+          "to": "ruth-bolton-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "ruth-bolton-05-a",
+            "path": "ruth-bolton:5:A"
+          }
+        },
+        {
+          "choiceId": "ruth-bolton-05-b",
+          "text": "组织现场检伤并建立术后感染观察",
+          "to": "ruth-bolton-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "ruth-bolton-05-b",
+            "path": "ruth-bolton:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "ruth-bolton-06",
+      "sceneGoal": "破产之家的灯光。菲利普笨拙地说“我爱你”。在家庭破产、你即将毕业的此刻，你如何回答？",
+      "playableCharacters": [
+        "ruth-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "ruth-bolton-06-a",
+          "text": "回应 Everything，同时不放弃文凭",
+          "to": "ruth-bolton-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "ruth-bolton-06-a",
+            "path": "ruth-bolton:6:A"
+          }
+        },
+        {
+          "choiceId": "ruth-bolton-06-b",
+          "text": "先订婚约与职业条款，共同承担破产",
+          "to": "ruth-bolton-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "ruth-bolton-06-b",
+            "path": "ruth-bolton:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "ruth-bolton-07",
+      "sceneGoal": "病危电报与乡村康复。退烧后你虚弱地看见菲利普守在床边。你想怎样定义自己活下来的理由？",
+      "playableCharacters": [
+        "ruth-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "ruth-bolton-07-a",
+          "text": "为 Philip 求生，康复后回到生活与爱",
+          "to": "ruth-bolton-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "ruth-bolton-07-a",
+            "path": "ruth-bolton:7:A"
+          }
+        },
+        {
+          "choiceId": "ruth-bolton-07-b",
+          "text": "把热病经历转为医院改革与矿工医疗使命",
+          "to": "ruth-bolton-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "ruth-bolton-07-b",
+            "path": "ruth-bolton:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "alice-montague-01",
+      "sceneGoal": "蒙塔古家书房：露丝的社交觉醒。当露丝把舞会和野餐看得比医学书更重，而菲利普的来信满是失落，你会怎样安置这个秘密？",
+      "playableCharacters": [
+        "alice-montague"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "alice-montague-01-a",
+          "text": "守密旁观，以玩笑陪伴",
+          "to": "alice-montague-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "alice-montague-01-a",
+            "path": "alice-montague:1:A"
+          }
+        },
+        {
+          "choiceId": "alice-montague-01-b",
+          "text": "发起女子观察社",
+          "to": "alice-montague-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "alice-montague-01-b",
+            "path": "alice-montague:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "alice-montague-02",
+      "sceneGoal": "冬宴之后：嫉妒、忠告与未说出口的话。菲利普痛苦地问你是否该立刻质问露丝，你要给他时间的安慰，还是给他一次坦诚的勇气？",
+      "playableCharacters": [
+        "alice-montague"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "alice-montague-02-a",
+          "text": "劝他耐心，别显自私",
+          "to": "alice-montague-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "alice-montague-02-a",
+            "path": "alice-montague:2:A"
+          }
+        },
+        {
+          "choiceId": "alice-montague-02-b",
+          "text": "逼他湖畔坦诚",
+          "to": "alice-montague-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "alice-montague-02-b",
+            "path": "alice-montague:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "alice-montague-03",
+      "sceneGoal": "火场、血与急救：秘密持有者的手。当菲利普满头是血、露丝第一次主助外科处理，你要退回等待的位置，还是伸出手成为救护与真相的一部分？",
+      "playableCharacters": [
+        "alice-montague"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "alice-montague-03-a",
+          "text": "退后照料，守住秘密",
+          "to": "alice-montague-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "alice-montague-03-a",
+            "path": "alice-montague:3:A"
+          }
+        },
+        {
+          "choiceId": "alice-montague-03-b",
+          "text": "参与救护，唤醒露丝",
+          "to": "alice-montague-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "alice-montague-03-b",
+            "path": "alice-montague:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "alice-montague-04",
+      "sceneGoal": "漫长康复：宁静、错觉与情感边界。当菲利普在病榻边把你误认成安宁与归属，你要借这一刻靠近，还是轻轻把他交还给他真正所爱的人？",
+      "playableCharacters": [
+        "alice-montague"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "alice-montague-04-a",
+          "text": "不越界，继续读书",
+          "to": "alice-montague-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "alice-montague-04-a",
+            "path": "alice-montague:4:A"
+          }
+        },
+        {
+          "choiceId": "alice-montague-04-b",
+          "text": "温柔拒绝 rebound 求婚",
+          "to": "alice-montague-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "alice-montague-04-b",
+            "path": "alice-montague:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "alice-montague-05",
+      "sceneGoal": "一句失言、四叶草与房门后的哭声。当那句“砍掉右手”已经泄露太多，而菲利普正走向你的房门，你要继续否认，还是平静说出真相却不索取任何回应？",
+      "playableCharacters": [
+        "alice-montague"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "alice-montague-05-a",
+          "text": "掩饰泪水，送他去爱",
+          "to": "alice-montague-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "alice-montague-05-a",
+            "path": "alice-montague:5:A"
+          }
+        },
+        {
+          "choiceId": "alice-montague-05-b",
+          "text": "不勒索的坦诚",
+          "to": "alice-montague-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "alice-montague-05-b",
+            "path": "alice-montague:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "alice-montague-06",
+      "sceneGoal": "乡绅的支票、煤层与不愿再借的人。当父亲准备开出支持支票，而菲利普宁可不借钱也不愿被视为负担，你要让信任只凭勇气，还是为勇气加上合同与底线？",
+      "playableCharacters": [
+        "alice-montague"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "alice-montague-06-a",
+          "text": "尊重信任，不加束缚",
+          "to": "alice-montague-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "alice-montague-06-a",
+            "path": "alice-montague:6:A"
+          }
+        },
+        {
+          "choiceId": "alice-montague-06-b",
+          "text": "分期投资与工资保障",
+          "to": "alice-montague-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "alice-montague-06-b",
+            "path": "alice-montague:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "alice-montague-07",
+      "sceneGoal": "褪色四叶草：把秘密留给过去。当你在窗前写完祝福信，褪色四叶草仍压在纸下，你要让它永远沉默，还是把它作为青春遗物寄给过去？",
+      "playableCharacters": [
+        "alice-montague"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "alice-montague-07-a",
+          "text": "永远沉默，含泪祝福",
+          "to": "alice-montague-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "alice-montague-07-a",
+            "path": "alice-montague:7:A"
+          }
+        },
+        {
+          "choiceId": "alice-montague-07-b",
+          "text": "寄回四叶草，走向公共生活",
+          "to": "alice-montague-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "alice-montague-07-b",
+            "path": "alice-montague:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "eli-bolton-01",
+      "sceneGoal": "费城郊外宅邸：猛鹰与鸽巢。露丝夜谈时直视你，问你是否也认为她该放弃医学、等待婚姻。作为伊莱，你如何回答？",
+      "playableCharacters": [
+        "eli-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "eli-bolton-01-a",
+          "text": "尊重志向，提醒勿被感情分心",
+          "to": "eli-bolton-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "eli-bolton-01-a",
+            "path": "eli-bolton:1:A"
+          }
+        },
+        {
+          "choiceId": "eli-bolton-01-b",
+          "text": "暂缓学医，先安排门当户对的婚事",
+          "to": "eli-bolton-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "eli-bolton-01-b",
+            "path": "eli-bolton:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "eli-bolton-02",
+      "sceneGoal": "晚宴后的书房：宁愿借钱，不愿结怨。比格勒把借据推过书桌，笑称‘博尔顿先生，哈里斯堡的朋友都知道您从不驳人面子’。你签还是不签？",
+      "playableCharacters": [
+        "eli-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "eli-bolton-02-a",
+          "text": "借小钱消灾，维持情面",
+          "to": "eli-bolton-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "eli-bolton-02-a",
+            "path": "eli-bolton:2:A"
+          }
+        },
+        {
+          "choiceId": "eli-bolton-02-b",
+          "text": "拒绝借款并留下书面记录",
+          "to": "eli-bolton-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "eli-bolton-02-b",
+            "path": "eli-bolton:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "eli-bolton-03",
+      "sceneGoal": "恐慌中的客厅：被标为可疑的票据。斯莫尔跪在地毯上谈起生病的女儿，管家递上标注‘可疑’的票据夹。伊莱，你救不救？",
+      "playableCharacters": [
+        "eli-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "eli-bolton-03-a",
+          "text": "出面筹款一万，再信一次",
+          "to": "eli-bolton-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "eli-bolton-03-a",
+            "path": "eli-bolton:3:A"
+          }
+        },
+        {
+          "choiceId": "eli-bolton-03-b",
+          "text": "只给有限赈济，拒绝联保",
+          "to": "eli-bolton-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "eli-bolton-03-b",
+            "path": "eli-bolton:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "eli-bolton-04",
+      "sceneGoal": "伊利厄姆荒山：相信一个青年的地质判断。菲利普的勘测图与开硐预算摆在桌上，信末写着‘我以名誉担保煤层存在’。伊莱，拨款吗？",
+      "playableCharacters": [
+        "eli-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "eli-bolton-04-a",
+          "text": "批准开硐，给青年合伙人地位",
+          "to": "eli-bolton-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "eli-bolton-04-a",
+            "path": "eli-bolton:4:A"
+          }
+        },
+        {
+          "choiceId": "eli-bolton-04-b",
+          "text": "只拨小额勘测费，暂缓掘硐",
+          "to": "eli-bolton-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "eli-bolton-04-b",
+            "path": "eli-bolton:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "eli-bolton-05",
+      "sceneGoal": "音乐会踩踏之后 / 客厅里的第二次担保。比格勒把城市债券清单摊在钢琴上，玛格丽特在门边看着你。伊莱，这一次你怎么说？",
+      "playableCharacters": [
+        "eli-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "eli-bolton-05-a",
+          "text": "再次担保，预留开矿款",
+          "to": "eli-bolton-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "eli-bolton-05-a",
+            "path": "eli-bolton:5:A"
+          }
+        },
+        {
+          "choiceId": "eli-bolton-05-b",
+          "text": "拒绝担保，提出债务清理方案",
+          "to": "eli-bolton-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "eli-bolton-05-b",
+            "path": "eli-bolton:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "eli-bolton-06",
+      "sceneGoal": "破晓的电报：从狂喜到拍卖。律师问你：是再用宅邸做一笔短期抵押赌矿区下一条矿脉，还是现在就挂牌出售、申请破产清算？伊莱，落笔吧。",
+      "playableCharacters": [
+        "eli-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "eli-bolton-06-a",
+          "text": "卖宅清算，承担破产",
+          "to": "eli-bolton-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "eli-bolton-06-a",
+            "path": "eli-bolton:6:A"
+          }
+        },
+        {
+          "choiceId": "eli-bolton-06-b",
+          "text": "隐瞒亏损再抵押，赌最后一条矿脉",
+          "to": "eli-bolton-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "eli-bolton-06-b",
+            "path": "eli-bolton:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "eli-bolton-07",
+      "sceneGoal": "窄屋与新矿之间：让他们互相起诉。斯莫尔刚从前门离开，比格勒又从后门进来，两人都求你‘看在老交情和新煤矿的份上’拉一把。伊莱，你怎么办？",
+      "playableCharacters": [
+        "eli-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "eli-bolton-07-a",
+          "text": "转回矿权，让骗子互相起诉",
+          "to": "eli-bolton-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "eli-bolton-07-a",
+            "path": "eli-bolton:7:A"
+          }
+        },
+        {
+          "choiceId": "eli-bolton-07-b",
+          "text": "设立还债基金，有限度清算旧账",
+          "to": "eli-bolton-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "eli-bolton-07-b",
+            "path": "eli-bolton:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "margaret-bolton-01",
+      "sceneGoal": "早餐室：钢琴、教会警告与一份雄心。露丝说完‘死人比活人有何可怕’后，全桌等你表态。玛格丽特，你站在哪一边？",
+      "playableCharacters": [
+        "margaret-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "margaret-bolton-01-a",
+          "text": "担忧但同意进城试读",
+          "to": "margaret-bolton-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "margaret-bolton-01-a",
+            "path": "margaret-bolton:1:A"
+          }
+        },
+        {
+          "choiceId": "margaret-bolton-01-b",
+          "text": "坚决否决，送女儿去社交季",
+          "to": "margaret-bolton-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "margaret-bolton-01-b",
+            "path": "margaret-bolton:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "margaret-bolton-02",
+      "sceneGoal": "返校的行李箱：她笑得太大声了。汉娜姨妈在茶会上递来‘订婚谣言’的信，等你表态。玛格丽特，你怎么处理福尔基尔的露丝？",
+      "playableCharacters": [
+        "margaret-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "margaret-bolton-02-a",
+          "text": "不信流言，安排转学休养",
+          "to": "margaret-bolton-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "margaret-bolton-02-a",
+            "path": "margaret-bolton:2:A"
+          }
+        },
+        {
+          "choiceId": "margaret-bolton-02-b",
+          "text": "勒令回家，当面澄清婚约",
+          "to": "margaret-bolton-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "margaret-bolton-02-b",
+            "path": "margaret-bolton:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "margaret-bolton-03",
+      "sceneGoal": "壁炉两侧：先有职业，还是先有爱。露丝问你：‘难道女人必须等爱情来推翻自己的计划吗？’而书房里伊莱正为斯莫尔写联保信。玛格丽特，你先回应哪一场战争？",
+      "playableCharacters": [
+        "margaret-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "margaret-bolton-03-a",
+          "text": "辩论爱情，并追问联保风险",
+          "to": "margaret-bolton-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "margaret-bolton-03-a",
+            "path": "margaret-bolton:3:A"
+          }
+        },
+        {
+          "choiceId": "margaret-bolton-03-b",
+          "text": "站在女儿一边，联合抵制投机联保",
+          "to": "margaret-bolton-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "margaret-bolton-03-b",
+            "path": "margaret-bolton:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "margaret-bolton-04",
+      "sceneGoal": "失火的音乐厅：把姑娘们按在座位上。浓烟与喊声中，菲利普回头吼‘让她们坐稳！’。玛格丽特，你下一个动作是什么？",
+      "playableCharacters": [
+        "margaret-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "margaret-bolton-04-a",
+          "text": "稳住女眷，配合儿子般的菲利普",
+          "to": "margaret-bolton-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "margaret-bolton-04-a",
+            "path": "margaret-bolton:4:A"
+          }
+        },
+        {
+          "choiceId": "margaret-bolton-04-b",
+          "text": "先带露丝挤出人群，另寻出口",
+          "to": "margaret-bolton-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "margaret-bolton-04-b",
+            "path": "margaret-bolton:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "margaret-bolton-05",
+      "sceneGoal": "夫妻卧室：‘一点不便’到底是多少。伊莱低声说‘只是一点不便’。玛格丽特看着他的眼睛：你要逼他撤保，还是先守住最后的钱？",
+      "playableCharacters": [
+        "margaret-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "margaret-bolton-05-a",
+          "text": "接受坦白，守住开矿款底线",
+          "to": "margaret-bolton-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "margaret-bolton-05-a",
+            "path": "margaret-bolton:5:A"
+          }
+        },
+        {
+          "choiceId": "margaret-bolton-05-b",
+          "text": "要求次日前撤回担保，否则分居析产",
+          "to": "margaret-bolton-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "margaret-bolton-05-b",
+            "path": "margaret-bolton:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "margaret-bolton-06",
+      "sceneGoal": "摘下门牌的早晨：全家最体面的破产。拍卖商在门廊贴清单，邻居的马车在远处张望。玛格丽特，你要如何带全家走出这扇门？",
+      "playableCharacters": [
+        "margaret-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "margaret-bolton-06-a",
+          "text": "体面清算，搬入窄屋维持温情",
+          "to": "margaret-bolton-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "margaret-bolton-06-a",
+            "path": "margaret-bolton:6:A"
+          }
+        },
+        {
+          "choiceId": "margaret-bolton-06-b",
+          "text": "拒绝卖宅，组织债权人展期与家庭募捐",
+          "to": "margaret-bolton-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "margaret-bolton-06-b",
+            "path": "margaret-bolton:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "margaret-bolton-07",
+      "sceneGoal": "窄屋病榻：唯有菲利普能让她想活。隆斯特里特医生低声说‘她需要的是那个年轻人’。电报员在门外等候。玛格丽特，你发不发这封电报？",
+      "playableCharacters": [
+        "margaret-bolton"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "margaret-bolton-07-a",
+          "text": "立刻发电报，把床前位置让给菲利普",
+          "to": "margaret-bolton-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "margaret-bolton-07-a",
+            "path": "margaret-bolton:7:A"
+          }
+        },
+        {
+          "choiceId": "margaret-bolton-07-b",
+          "text": "先瞒住病情，等露丝自己挺过危险期",
+          "to": "margaret-bolton-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "margaret-bolton-07-b",
+            "path": "margaret-bolton:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "duff-brown-01",
+      "sceneGoal": "纽约华尔街茶馆：一张西行车票。亨利在茶馆里吹嘘自己能拿到前五十英里分包合同，菲利普沉默地翻看工程手册。达夫·布朗，你给这两个年轻人什么位置？",
+      "playableCharacters": [
+        "duff-brown"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "duff-brown-01-a",
+          "text": "纳入队伍，按承包商规则使用",
+          "to": "duff-brown-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "duff-brown-01-a",
+            "path": "duff-brown:1:A"
+          }
+        },
+        {
+          "choiceId": "duff-brown-01-b",
+          "text": "设见习考核，要求真实勘线成果",
+          "to": "duff-brown-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "duff-brown-01-b",
+            "path": "duff-brown:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "duff-brown-02",
+      "sceneGoal": "西行专列沙龙车厢：酒壶与补贴。亨利举杯问：‘布朗先生，一条铁路到底是靠车票赚钱，还是靠别的？’满桌哄笑中等你回答。达夫·布朗，你说多少真话？",
+      "playableCharacters": [
+        "duff-brown"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "duff-brown-02-a",
+          "text": "炫耀式讲述，维持导师姿态",
+          "to": "duff-brown-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "duff-brown-02-a",
+            "path": "duff-brown:2:A"
+          }
+        },
+        {
+          "choiceId": "duff-brown-02-b",
+          "text": "警告菲利普：别学亨利的快钱",
+          "to": "duff-brown-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "duff-brown-02-b",
+            "path": "duff-brown:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "duff-brown-03",
+      "sceneGoal": "圣路易斯南方酒店：两种体面。塞勒斯在南方酒店高谈铁路改线，谢克微笑着观察你的脸色。布朗，你给这个南方上校多大的承诺？",
+      "playableCharacters": [
+        "duff-brown"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "duff-brown-03-a",
+          "text": "含糊许诺，让塞勒斯自己去游说",
+          "to": "duff-brown-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "duff-brown-03-a",
+            "path": "duff-brown:3:A"
+          }
+        },
+        {
+          "choiceId": "duff-brown-03-b",
+          "text": "买下塞勒斯的方案但写入对赌条款",
+          "to": "duff-brown-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "duff-brown-03-b",
+            "path": "duff-brown:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "duff-brown-04",
+      "sceneGoal": "华盛顿威拉德旅馆走廊：给议员的信。哈里把一叠空白信纸推到你面前：‘只要您署名，华盛顿的门都会开。’布朗，你的名字值多少担保？",
+      "playableCharacters": [
+        "duff-brown"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "duff-brown-04-a",
+          "text": "出具引荐信，乐见拨款通关",
+          "to": "duff-brown-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "duff-brown-04-a",
+            "path": "duff-brown:4:A"
+          }
+        },
+        {
+          "choiceId": "duff-brown-04-b",
+          "text": "限定背书，派审计员随行",
+          "to": "duff-brown-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "duff-brown-04-b",
+            "path": "duff-brown:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "duff-brown-05",
+      "sceneGoal": "华尔街总部：拨款为什么还没到。哈里的电报一封接一封：‘工人要吊死上校，看在引荐信的份上电汇！’谢克等你表态。布朗，救不救斯通兰丁？",
+      "playableCharacters": [
+        "duff-brown"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "duff-brown-05-a",
+          "text": "不填窟窿，让泡沫破裂",
+          "to": "duff-brown-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "duff-brown-05-a",
+            "path": "duff-brown:5:A"
+          }
+        },
+        {
+          "choiceId": "duff-brown-05-b",
+          "text": "有限救援，接管工程与债务",
+          "to": "duff-brown-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "duff-brown-05-b",
+            "path": "duff-brown:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "duff-brown-06",
+      "sceneGoal": "华尔街后室：迪尔沃西的价码。谢克把莫比尔与哈里斯堡的两份合同草案推到桌上：‘这一冬没人赚到钱，所以价码正好谈。’布朗，你下注吗？",
+      "playableCharacters": [
+        "duff-brown"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "duff-brown-06-a",
+          "text": "通过中间人分散参与市政债券",
+          "to": "duff-brown-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "duff-brown-06-a",
+            "path": "duff-brown:6:A"
+          }
+        },
+        {
+          "choiceId": "duff-brown-06-b",
+          "text": "拒绝市政游说合同，转投煤矿运输",
+          "to": "duff-brown-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "duff-brown-06-b",
+            "path": "duff-brown:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "duff-brown-07",
+      "sceneGoal": "调查委员会休庭后的车站。律师告诉你：委员会想要一份完整的拨款成本账，谢克希望你们‘统一口径’。车站外，菲利普的第一车煤正在等待挂车。布朗，你把哪一份文件带上车？",
+      "playableCharacters": [
+        "duff-brown"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "duff-brown-07-a",
+          "text": "有限配合调查，保住公司转向铁路",
+          "to": "duff-brown-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "duff-brown-07-a",
+            "path": "duff-brown:7:A"
+          }
+        },
+        {
+          "choiceId": "duff-brown-07-b",
+          "text": "公开完整账本，推动铁路回扣改革",
+          "to": "duff-brown-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "duff-brown-07-b",
+            "path": "duff-brown:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mr-bigler-01",
+      "sceneGoal": "费城郊宅餐厅：铁路、债券与‘见见议会的人’。露丝放下叉子，全桌安静下来：‘那些把积蓄换成股票的穷人，最后谁来负责？’比格勒，你怎么回答？",
+      "playableCharacters": [
+        "mr-bigler"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mr-bigler-01-a",
+          "text": "厚颜宣称大企业难免小事",
+          "to": "mr-bigler-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mr-bigler-01-a",
+            "path": "mr-bigler:1:A"
+          }
+        },
+        {
+          "choiceId": "mr-bigler-01-b",
+          "text": "收敛话术，承诺投资者保护条款",
+          "to": "mr-bigler-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mr-bigler-01-b",
+            "path": "mr-bigler:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mr-bigler-02",
+      "sceneGoal": "旅馆酒吧：让博尔顿先生不敢说不。酒吧里，同伙问你怎么让费城的老贵格会一直掏钱。比格勒，你的下一招是威胁，还是装可怜？",
+      "playableCharacters": [
+        "mr-bigler"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mr-bigler-02-a",
+          "text": "恩威并施，养出长期担保人",
+          "to": "mr-bigler-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mr-bigler-02-a",
+            "path": "mr-bigler:2:A"
+          }
+        },
+        {
+          "choiceId": "mr-bigler-02-b",
+          "text": "见好就收，转为正经铁路分包",
+          "to": "mr-bigler-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mr-bigler-02-b",
+            "path": "mr-bigler:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mr-bigler-03",
+      "sceneGoal": "博尔顿书房：把荒山说成金山。窗外是银行挤兑的人群，书房里你把北方铁路股票摊在伊莱的荒山地图上。比格勒，你还要不要让他抵押？",
+      "playableCharacters": [
+        "mr-bigler"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mr-bigler-03-a",
+          "text": "鼓吹铁路煤田，拉他抵押",
+          "to": "mr-bigler-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mr-bigler-03-a",
+            "path": "mr-bigler:3:A"
+          }
+        },
+        {
+          "choiceId": "mr-bigler-03-b",
+          "text": "承认恐慌风险，建议持有土地等勘测",
+          "to": "mr-bigler-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mr-bigler-03-b",
+            "path": "mr-bigler:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mr-bigler-04",
+      "sceneGoal": "博尔顿家客厅：五万美元的最后一次。钢笔递给伊莱，玛格丽特在门口看着。比格勒，你要让他签下五万美元，还是承认这合同并没那么保险？",
+      "playableCharacters": [
+        "mr-bigler"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mr-bigler-04-a",
+          "text": "用双保险说辞拿下担保",
+          "to": "mr-bigler-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mr-bigler-04-a",
+            "path": "mr-bigler:4:A"
+          }
+        },
+        {
+          "choiceId": "mr-bigler-04-b",
+          "text": "坦白抵押瑕疵，只请求介绍投资人",
+          "to": "mr-bigler-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mr-bigler-04-b",
+            "path": "mr-bigler:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mr-bigler-05",
+      "sceneGoal": "债权人会议室：抵押品无法变现。律师问你：‘博尔顿签的五万，有多少进了工程，多少进了你的旧债？’门外是赶来的斯莫尔。比格勒，你怎么算账？",
+      "playableCharacters": [
+        "mr-bigler"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mr-bigler-05-a",
+          "text": "推给同伙与市场，保全自己",
+          "to": "mr-bigler-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mr-bigler-05-a",
+            "path": "mr-bigler:5:A"
+          }
+        },
+        {
+          "choiceId": "mr-bigler-05-b",
+          "text": "交出资产并作证，厘清资金流向",
+          "to": "mr-bigler-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mr-bigler-05-b",
+            "path": "mr-bigler:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mr-bigler-06",
+      "sceneGoal": "旅馆读报：迪尔沃西倒下的那天。壁炉里已经点燃第一叠信，斯莫尔催你把博尔顿的名字也拖下水。比格勒，烧，还是留？",
+      "playableCharacters": [
+        "mr-bigler"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mr-bigler-06-a",
+          "text": "沉默串供，继续逃命",
+          "to": "mr-bigler-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mr-bigler-06-a",
+            "path": "mr-bigler:6:A"
+          }
+        },
+        {
+          "choiceId": "mr-bigler-06-b",
+          "text": "向记者与调查者交出哈里斯堡名单",
+          "to": "mr-bigler-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mr-bigler-06-b",
+            "path": "mr-bigler:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "mr-bigler-07",
+      "sceneGoal": "博尔顿窄屋厨房：互相起诉的建议。博尔顿端着茶杯说：‘既然你们都说是对方害了自己，为什么不互相起诉？’斯莫尔在门外等你翻脸。比格勒，最后一句台词你怎么说？",
+      "playableCharacters": [
+        "mr-bigler"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "mr-bigler-07-a",
+          "text": "哀求不成，转而造谣",
+          "to": "mr-bigler-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "mr-bigler-07-a",
+            "path": "mr-bigler:7:A"
+          }
+        },
+        {
+          "choiceId": "mr-bigler-07-b",
+          "text": "放弃哀求，去矿场讨一份力气活",
+          "to": "mr-bigler-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "mr-bigler-07-b",
+            "path": "mr-bigler:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "small-01",
+      "sceneGoal": "费城后街票据经纪铺：一张可疑的期票。博尔顿账房问你这张期票背后究竟有什么。斯莫尔，你说真话，还是讲一个铁路城市的故事？",
+      "playableCharacters": [
+        "small"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "small-01-a",
+          "text": "用故事贴现，混入投机网络",
+          "to": "small-02",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "small-01-a",
+            "path": "small:1:A"
+          }
+        },
+        {
+          "choiceId": "small-01-b",
+          "text": "如实说明风险，只求小额短期拆借",
+          "to": "small-02",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "small-01-b",
+            "path": "small:1:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "small-02",
+      "sceneGoal": "博尔顿家晨间客厅：眼泪的报价。玛格丽特端来热茶，账房站在门口等你离开。斯莫尔，你要把眼泪开到什么价钱？",
+      "playableCharacters": [
+        "small"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "small-02-a",
+          "text": "放大惨状，接受一万美元募款",
+          "to": "small-03",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "small-02-a",
+            "path": "small:2:A"
+          }
+        },
+        {
+          "choiceId": "small-02-b",
+          "text": "承认无力偿还，请求工作与赈济",
+          "to": "small-03",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "small-02-b",
+            "path": "small:2:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "small-03",
+      "sceneGoal": "哈里斯堡廉价旅馆：分赃顺序。桌上摊着莫比尔合同和博尔顿担保草约，彭尼贝克盯着你怎么分第一笔预付款。斯莫尔，你站谁那边？",
+      "playableCharacters": [
+        "small"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "small-03-a",
+          "text": "加入同盟，共同包装担保",
+          "to": "small-04",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "small-03-a",
+            "path": "small:3:A"
+          }
+        },
+        {
+          "choiceId": "small-03-b",
+          "text": "暗留证据，准备随时切割",
+          "to": "small-04",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "small-03-b",
+            "path": "small:3:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "small-04",
+      "sceneGoal": "莫比尔工地：欠薪、泥浆与空头期票。工头把湿掉的期票摔在你胸前：‘这上面写着博尔顿担保，我们就找博尔顿！’斯莫尔，你怎么收场？",
+      "playableCharacters": [
+        "small"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "small-04-a",
+          "text": "继续赖账，把担保推给博尔顿",
+          "to": "small-05",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "small-04-a",
+            "path": "small:4:A"
+          }
+        },
+        {
+          "choiceId": "small-04-b",
+          "text": "公开账本，带工人集体找主谋",
+          "to": "small-05",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "small-04-b",
+            "path": "small:4:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "small-05",
+      "sceneGoal": "伊利厄姆矿场工棚：从票据到镐把。菲利普把一份周薪账本和镐把推到你面前：‘这里没有人听你的故事，只看你每天搬了多少。’斯莫尔，接不接？",
+      "playableCharacters": [
+        "small"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "small-05-a",
+          "text": "继续游荡行骗，不进矿场",
+          "to": "small-06",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "small-05-a",
+            "path": "small:5:A"
+          }
+        },
+        {
+          "choiceId": "small-05-b",
+          "text": "接下工棚工作，从仓库做起",
+          "to": "small-06",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "small-05-b",
+            "path": "small:5:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "small-06",
+      "sceneGoal": "博尔顿家窄屋：互相起诉的建议。比格勒递给你一张报纸匿名信草稿，标题暗示博尔顿靠假破产隐匿煤矿。斯莫尔，签不签你的名字？",
+      "playableCharacters": [
+        "small"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "small-06-a",
+          "text": "合谋造谣，然后被事实碾碎",
+          "to": "small-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "small-06-a",
+            "path": "small:6:A"
+          }
+        },
+        {
+          "choiceId": "small-06-b",
+          "text": "拒绝署名，交出谣言与旧账证据",
+          "to": "small-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "small-06-b",
+            "path": "small:6:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    },
+    {
+      "nodeId": "small-07",
+      "sceneGoal": "费城码头与矿镇之间：两种美国。一个年轻票据商向你请教‘怎么靠一个好名字借钱’，远处一列运煤火车鸣笛。斯莫尔，你最后教他什么？",
+      "playableCharacters": [
+        "small"
+      ],
+      "entryConditions": [],
+      "choices": [
+        {
+          "choiceId": "small-07-a",
+          "text": "传授厚黑生存术，消失在人群",
+          "to": "small-07",
+          "stateDelta": {
+            "branch": "A",
+            "last_choice": "small-07-a",
+            "path": "small:7:A"
+          }
+        },
+        {
+          "choiceId": "small-07-b",
+          "text": "警告年轻人别签不懂的字",
+          "to": "small-07",
+          "stateDelta": {
+            "branch": "B",
+            "last_choice": "small-07-b",
+            "path": "small:7:B"
+          }
+        }
+      ],
+      "shotBudgetSec": 120
+    }
+  ]
+}

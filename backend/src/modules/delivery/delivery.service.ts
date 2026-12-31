@@ -42,7 +42,7 @@ export class InMemoryDeliveryRepository implements DeliveryRepository {
 
 /** 权益校验端口：签名前确认订阅/权益仍有效（M3 由 Billing/Quota 提供判定）。 */
 export interface AccessPolicy {
-  canPlay(userId: string, at?: Date): Promise<boolean>;
+  canPlay(userId: string, at?: Date, jobId?: string): Promise<boolean>;
 }
 
 export class DeliveryError extends Error {}
@@ -109,7 +109,7 @@ export class DeliveryService {
     if (new Date(record.viewExpiresAt).getTime() <= now.getTime()) {
       throw new DeliveryError('观看窗口已过期（90 天）');
     }
-    if (!(await this.access.canPlay(record.userId, now))) {
+    if (!(await this.access.canPlay(record.userId, now, jobId))) {
       throw new DeliveryError('权益校验失败：订阅/额度无效，拒绝播放');
     }
     return this.adapter.signPlayback(record.playbackId, ttlSec);

@@ -158,7 +158,7 @@ export default function App({ locale = 'en-US' }: { locale?: Locale }) {
           <nav className="language-nav" aria-label="Language selector">
             {languageLinks.map((item) => <a key={item.locale} className={item.locale === locale ? 'is-current' : ''} href={content[item.locale].path} lang={content[item.locale].htmlLang} aria-current={item.locale === locale ? 'page' : undefined} aria-label={item.label}>{item.short}</a>)}
           </nav>
-          <a className="header-cta" href="#start">{c.nav.start}<ArrowUpRight aria-hidden="true" /></a>
+          <a className="header-cta" href="/login/">{c.nav.start}<ArrowUpRight aria-hidden="true" /></a>
           <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={c.menu.open} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(true)}><Menu aria-hidden="true" /></button>
         </div>
       </header>
@@ -181,7 +181,7 @@ export default function App({ locale = 'en-US' }: { locale?: Locale }) {
             <h1 id="hero-title"><span>LIVE</span><span>BEYOND</span></h1>
             <p className="hero-slogan">{BRAND.slogan}</p>
             <p className="hero-synopsis">{c.hero.synopsis}</p>
-            <div className="hero-actions"><a className="pop-button" href="#experience">{c.hero.cta}<ArrowUpRight aria-hidden="true" /></a><a className="text-link" href="#story">{c.hero.secondary}<ArrowDown aria-hidden="true" /></a></div>
+            <div className="hero-actions"><a className="pop-button" href="/login/">{c.hero.cta}<ArrowUpRight aria-hidden="true" /></a><a className="text-link" href="#story">{c.hero.secondary}<ArrowDown aria-hidden="true" /></a></div>
           </div>
           <HeroArt imageAlt={c.hero.imageAlt} reality={BRAND.reality} />
           <div className="hero-meta">{c.hero.meta.map((item) => <span key={item}>{item}</span>)}</div>
@@ -235,7 +235,7 @@ export default function App({ locale = 'en-US' }: { locale?: Locale }) {
 
         <section id="pricing" className="pricing-section" aria-labelledby="pricing-title">
           <div className="section-heading split-heading"><div><p className="kicker">{c.pricing.chapter}</p><h2 id="pricing-title">{c.pricing.title}</h2></div><p>{c.pricing.body}</p></div>
-          <div className="plan-list">{c.pricing.plans.map((plan, index) => <article className={`plan-row plan-${index + 1} ${selectedPlan === plan.name ? 'is-selected' : ''}`} key={plan.name}><span className="plan-index">0{index + 1}</span><div className="plan-name"><h3>{plan.name}</h3><p>{plan.description}</p></div><div className="plan-price"><strong>{plan.price}</strong><span>{plan.period}</span></div><ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul><a href="#start" onClick={() => setSelectedPlan(plan.name)} aria-label={`${plan.cta}: ${plan.name}`}>{plan.cta}<ArrowUpRight aria-hidden="true" /></a></article>)}</div>
+          <div className="plan-list">{c.pricing.plans.map((plan, index) => <article className={`plan-row plan-${index + 1} ${selectedPlan === plan.name ? 'is-selected' : ''}`} key={plan.name}><span className="plan-index">0{index + 1}</span><div className="plan-name"><h3>{plan.name}</h3><p>{plan.description}</p></div><div className="plan-price"><strong>{plan.price}</strong><span>{plan.period}</span></div><ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul><a href={index === 0 ? '/login/' : `/login/?plan=${index === 1 ? 'renew19.99' : 'burst59.99'}`} onClick={() => setSelectedPlan(plan.name)} aria-label={`${plan.cta}: ${plan.name}`}>{plan.cta}<ArrowUpRight aria-hidden="true" /></a></article>)}</div>
           <p className="pricing-note">{c.pricing.note}</p>
         </section>
 
@@ -246,7 +246,7 @@ export default function App({ locale = 'en-US' }: { locale?: Locale }) {
 
         <section id="start" className="final-scene" aria-labelledby="start-title">
           <div className="final-outline" aria-hidden="true">BEYOND</div>
-          <div className="final-content"><p className="kicker">{c.final.kicker}</p><p className="final-slogan">{BRAND.slogan}</p><h2 id="start-title">{c.final.title}</h2><p>{c.final.body}</p><p className="selected-plan">{c.final.planLabel} <strong>{selectedPlan}</strong></p><a className="pop-button final-button" href="#experience" onClick={playScene}><Play aria-hidden="true" />{c.final.cta}</a><p className="final-note">{c.final.note}</p></div>
+          <div className="final-content"><p className="kicker">{c.final.kicker}</p><p className="final-slogan">{BRAND.slogan}</p><h2 id="start-title">{c.final.title}</h2><p>{c.final.body}</p><p className="selected-plan">{c.final.planLabel} <strong>{selectedPlan}</strong></p><a className="pop-button final-button" href="/login/"><Play aria-hidden="true" />{c.final.cta}</a><p className="final-note">{c.final.note}</p></div>
         </section>
       </main>
 

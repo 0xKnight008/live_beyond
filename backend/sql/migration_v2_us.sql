@@ -52,7 +52,7 @@ ALTER TABLE portrait_consents ADD COLUMN IF NOT EXISTS ai_disclosure_accepted bo
 
 -- 三语文案资源（节点逻辑语言中性，文案外置）
 CREATE TABLE IF NOT EXISTS localized_texts (
-  resource_key text NOT NULL,          -- 如 node.n_ticket.choice.c_track_sender
+  resource_key text NOT NULL,          -- 如 node.laura-hawkins-01.choice.laura-hawkins-01-a
   locale       locale_t NOT NULL,
   text         text NOT NULL,
   updated_at   timestamptz NOT NULL DEFAULT now(),

@@ -6,7 +6,16 @@ import { inspectAttr } from 'kimi-plugin-inspect-react'
 export default defineConfig({
   base: '/',
   plugins: [inspectAttr(), react()],
-  server: { port: 3000 },
+  server: {
+    port: 3000,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8788',
+        changeOrigin: true,
+        rewrite: (requestPath) => requestPath.replace(/^\/api/, ''),
+      },
+    },
+  },
   build: {
     rollupOptions: {
       input: {
@@ -19,6 +28,9 @@ export default defineConfig({
         esUS: path.resolve(__dirname, 'es-us/index.html'),
         esUSTerms: path.resolve(__dirname, 'es-us/terms/index.html'),
         esUSPrivacy: path.resolve(__dirname, 'es-us/privacy/index.html'),
+        login: path.resolve(__dirname, 'login/index.html'),
+        dashboard: path.resolve(__dirname, 'dashboard/index.html'),
+        watch: path.resolve(__dirname, 'watch/index.html'),
       },
     },
   },

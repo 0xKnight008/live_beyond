@@ -20,7 +20,7 @@ function newEngine() {
 }
 
 const graph: StoryGraph = JSON.parse(
-  readFileSync(join(__dirname, '../../contracts/story-graph.last-train.json'), 'utf8'),
+  readFileSync(join(__dirname, '../../contracts/story-graph.the-gilded-age.json'), 'utf8'),
 );
 
 test('Story: 发布锁定剧本图，重复发布同内容幂等', async () => {
@@ -39,31 +39,33 @@ test('Story: 拒绝修改已锁定的同版本剧本', async () => {
   await assert.rejects(() => engine.publishGraph(tampered), /已锁定/);
 });
 
-test('Story: 两条分支在同一 merge node 产生不同 Snapshot（M1 核心验收）', async () => {
+test('Story: A/B 分支在同一后续节点产生不同 Snapshot（M1 核心验收）', async () => {
   const engine = newEngine();
   await engine.publishGraph(graph);
 
-  // 路径 A：追踪递票人
+  // 路径 A：Laura 随 Hawkins 夫妇回家。
   const a = await engine.startInstance({
     userId: 'u-a', scriptId: graph.scriptId, version: graph.version,
-    entryNodeId: 'n_ep1_open', characterIds: ['investigator'],
+    entryNodeId: 'laura-hawkins-01', characterIds: ['laura-hawkins'],
   });
-  const snapA = await engine.choose(a.instanceId, 'c_track_sender');
+  const snapA = await engine.choose(a.instanceId, 'laura-hawkins-01-a');
 
-  // 路径 B：先调查票据
+  // 路径 B：Laura 留下等待亲生父母。
   const b = await engine.startInstance({
     userId: 'u-b', scriptId: graph.scriptId, version: graph.version,
-    entryNodeId: 'n_ep1_open', characterIds: ['conductor'],
+    entryNodeId: 'laura-hawkins-01', characterIds: ['laura-hawkins'],
   });
-  const snapB = await engine.choose(b.instanceId, 'c_check_ticket');
+  const snapB = await engine.choose(b.instanceId, 'laura-hawkins-01-b');
 
-  // 汇合到同一节点，但事实不同
-  assert.equal(snapA.nodeId, 'n_platform_a');
-  assert.equal(snapB.nodeId, 'n_platform_a');
-  assert.equal(snapA.facts.clue_owner, 'user');
-  assert.equal(snapA.facts.knows_ticket_origin, undefined);
-  assert.equal(snapB.facts.knows_ticket_origin, true);
-  assert.equal(snapB.facts.clue_owner, undefined);
+  // 汇合到同一节点，但分支事实与选择历史不同。
+  assert.equal(snapA.nodeId, 'laura-hawkins-02');
+  assert.equal(snapB.nodeId, 'laura-hawkins-02');
+  assert.equal(snapA.facts.branch, 'A');
+  assert.equal(snapA.facts.last_choice, 'laura-hawkins-01-a');
+  assert.equal(snapA.facts.path, 'laura-hawkins:1:A');
+  assert.equal(snapB.facts.branch, 'B');
+  assert.equal(snapB.facts.last_choice, 'laura-hawkins-01-b');
+  assert.equal(snapB.facts.path, 'laura-hawkins:1:B');
   assert.notDeepEqual(snapA.facts, snapB.facts);
 
   // 历史快照：起始 + 一次选择 = 2
@@ -76,7 +78,7 @@ test('Story: 非法选项与不满足进入条件被拒绝', async () => {
   await engine.publishGraph(graph);
   const inst = await engine.startInstance({
     userId: 'u', scriptId: graph.scriptId, version: graph.version,
-    entryNodeId: 'n_ep1_open', characterIds: ['investigator'],
+    entryNodeId: 'laura-hawkins-01', characterIds: ['laura-hawkins'],
   });
   await assert.rejects(() => engine.choose(inst.instanceId, 'not_a_choice'), /不属于当前节点/);
   await assert.rejects(() => engine.startInstance({

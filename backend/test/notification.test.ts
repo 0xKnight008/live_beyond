@@ -72,6 +72,18 @@ test('Notification: 到期提醒 T-14/T-7/T-1 正确映射且同档去重', asyn
   assert.equal(all.length, 3);
 });
 
+test('Notification: 发送前把 userId 解析为已验证邮箱', async () => {
+  const repo = new InMemoryEmailMessageRepository();
+  const emailer = new FakeTransactionalEmailer();
+  const service = new NotificationService(repo, emailer, { t }, 4, async (userId) => {
+    assert.equal(userId, 'u1');
+    return 'viewer@example.com';
+  });
+  const msg = await service.enqueue({ userId: 'u1', purpose: 'ready', locale: Locale.EN_US });
+  await service.processOne(msg.messageId);
+  assert.equal(emailer.sent[0].toUserId, 'viewer@example.com');
+});
+
 test('Notification: 三语主题解析', async () => {
   const { service } = svc();
   for (const locale of [Locale.EN_US, Locale.ZH_CN, Locale.ES_US]) {

@@ -1,0 +1,14 @@
+{
+  "name": "LIVE BEYOND — Private Screening Room",
+  "short_name": "LIVE BEYOND",
+  "description": "Choose a character, shape a story, and watch your personalized episodes.",
+  "start_url": "/dashboard/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#0064e6",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

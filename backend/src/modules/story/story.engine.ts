@@ -102,6 +102,10 @@ export class StoryEngine {
     return this.snapshots.listByInstance(instanceId);
   }
 
+  async getGraph(scriptId: string, version: string): Promise<StoryGraph> {
+    return this.requireGraph(scriptId, version);
+  }
+
   private async requireGraph(scriptId: string, version: string): Promise<StoryGraph> {
     const graph = await this.scripts.get(scriptId, version);
     if (!graph) throw new StoryEngineError(`剧本 ${scriptId}@${version} 未发布`);

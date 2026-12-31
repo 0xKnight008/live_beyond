@@ -109,6 +109,11 @@ import {
 import { StripeWebhookVerifier } from './adapters/stripe-webhook.verifier';
 import { CloudflareApiDeliveryAdapter } from './adapters/cloudflare-stream.adapter';
 import { SesTransactionalEmailer } from './adapters/ses-emailer.adapter';
+import { AuthService, InMemorySessionRepository } from '../modules/iam/auth.service';
+import { UserLoopService, InMemoryUserLoopRepository } from '../modules/user-loop/user-loop.service';
+import { CheckoutService, StripeApiGateway } from '../modules/billing/checkout.service';
+import { PgSessionRepository, PgUserLoopRepository } from './postgres/pg.user-loop.repo';
+import gildedAgeGraph from '../../../contracts/story-graph.the-gilded-age.json';
 
 const STRIPE_TEST_SECRET = 'whsec_test';
 
@@ -131,6 +136,9 @@ export interface AppContainer {
     alertService: AlertService;
     adminService: AdminService;
     aiDisclosure: AiDisclosureService;
+    auth: AuthService;
+    userLoop: UserLoopService;
+    checkout: CheckoutService;
   };
   scriptRepo: ScriptRepository;
   deliveryRepo: DeliveryRepository;
@@ -148,10 +156,15 @@ export async function buildContainer(config: AppConfig, i18n: I18nService): Prom
 
 /** 默认内存装配（M1–M4 既有行为，测试与本地零依赖）。 */
 async function buildMemory(config: AppConfig, i18n: I18nService): Promise<AppContainer> {
-  const iam = new IamService(
-    new InMemoryUserRepository(),
-    new InMemoryEmailTokenRepository(),
+  const userRepo = new InMemoryUserRepository();
+  const emailTokenRepo = new InMemoryEmailTokenRepository();
+  const iam = new IamService(userRepo, emailTokenRepo, async () => undefined);
+  const auth = new AuthService(
+    userRepo,
+    emailTokenRepo,
+    new InMemorySessionRepository(),
     async () => undefined,
+    `${config.publicWebUrl}/login/`,
   );
   const scriptRepo = new InMemoryScriptRepository();
   const storyEngine = new StoryEngine(
@@ -159,6 +172,7 @@ async function buildMemory(config: AppConfig, i18n: I18nService): Promise<AppCon
     new InMemoryStoryInstanceRepository(),
     new InMemorySnapshotRepository(),
   );
+  await storyEngine.publishGraph(gildedAgeGraph);
 
   const consentRepo = new InMemoryConsentRepository();
   const consent = new ConsentService(consentRepo, new FakePortraitAssetAdapter());
@@ -194,7 +208,7 @@ async function buildMemory(config: AppConfig, i18n: I18nService): Promise<AppCon
   const delivery = new DeliveryService(
     deliveryRepo,
     new FakeCloudflareStreamAdapter(),
-    new SubscriptionAccessPolicy(subscriptions),
+    new SubscriptionAccessPolicy(subscriptions, jobRepo),
   );
 
   const emailRepo = new InMemoryEmailMessageRepository();
@@ -211,6 +225,17 @@ async function buildMemory(config: AppConfig, i18n: I18nService): Promise<AppCon
     reconciliation,
     disclosure: aiDisclosure,
   }).register();
+
+  const userLoopRepo = new InMemoryUserLoopRepository();
+  const userLoop = new UserLoopService(
+    userRepo, userLoopRepo, consentRepo, jobRepo, deliveryRepo, subscriptions,
+    entitlements, storyEngine, orchestrator, queue, config.publicWebUrl,
+    config.userProductionEnabled, true,
+  );
+  const checkout = new CheckoutService(userLoopRepo, {
+    'renew19.99': config.secrets.stripeRenewPriceId ?? '',
+    'burst59.99': config.secrets.stripeBurstPriceId ?? '',
+  }, config.publicWebUrl, stripeGatewayFor(config));
 
   const rateLimiter = new SlidingWindowRateLimiter({ windowMs: 60_000, maxRequests: 10 });
   const budgetGuard = new DailyBudgetGuard(new InMemoryCostLedger(), 500);
@@ -245,6 +270,9 @@ async function buildMemory(config: AppConfig, i18n: I18nService): Promise<AppCon
       alertService,
       adminService,
       aiDisclosure,
+      auth,
+      userLoop,
+      checkout,
     },
     scriptRepo,
     deliveryRepo,
@@ -273,6 +301,7 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
     new PgStoryInstanceRepository(db),
     new PgSnapshotRepository(db),
   );
+  await storyEngine.publishGraph(gildedAgeGraph);
 
   const consentRepo = new PgConsentRepository(db);
   const consent = new ConsentService(consentRepo, new FakePortraitAssetAdapter());
@@ -322,7 +351,7 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
   const delivery = new DeliveryService(
     deliveryRepo,
     deliveryAdapter,
-    new SubscriptionAccessPolicy(subscriptions),
+    new SubscriptionAccessPolicy(subscriptions, jobRepo),
   );
 
   const emailRepo = new PgEmailMessageRepository(db);
@@ -335,7 +364,24 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
         configurationSet: config.ses.configurationSet,
       })
     : new FakeTransactionalEmailer();
-  const notification = new NotificationService(emailRepo, emailer, i18n);
+  const notification = new NotificationService(emailRepo, emailer, i18n, 4, async (userId) => {
+    const user = await userRepo.findById(userId);
+    if (!user?.emailVerified) throw new Error('Verified recipient email is unavailable.');
+    return user.email;
+  });
+  const auth = new AuthService(
+    userRepo,
+    emailTokenRepo,
+    new PgSessionRepository(db),
+    async ({ email, url, locale }) => {
+      await emailer.send({
+        toUserId: email,
+        subject: locale === 'zh-CN' ? '你的 LIVE BEYOND 登录链接' : 'Your LIVE BEYOND sign-in link',
+        body: `<p>Open this one-time link within 15 minutes:</p><p><a href="${url}">Sign in to LIVE BEYOND</a></p>`,
+      });
+    },
+    `${config.publicWebUrl}/login/`,
+  );
 
   const queue: MessageQueue = new PgQueue(pg, {
     batchSize: config.worker.batchSize,
@@ -352,6 +398,17 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
     reconciliation,
     disclosure: aiDisclosure,
   }).register();
+
+  const userLoopRepo = new PgUserLoopRepository(db);
+  const userLoop = new UserLoopService(
+    userRepo, userLoopRepo, consentRepo, jobRepo, deliveryRepo, subscriptions,
+    entitlements, storyEngine, orchestrator, queue, config.publicWebUrl,
+    config.userProductionEnabled,
+  );
+  const checkout = new CheckoutService(userLoopRepo, {
+    'renew19.99': config.secrets.stripeRenewPriceId ?? '',
+    'burst59.99': config.secrets.stripeBurstPriceId ?? '',
+  }, config.publicWebUrl, stripeGatewayFor(config));
 
   const rateLimiter = new SlidingWindowRateLimiter({ windowMs: 60_000, maxRequests: 10 });
   const budgetGuard = new DailyBudgetGuard(new PgCostLedger(db), 500);
@@ -386,6 +443,9 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
       alertService,
       adminService,
       aiDisclosure,
+      auth,
+      userLoop,
+      checkout,
     },
     scriptRepo,
     deliveryRepo,
@@ -394,12 +454,27 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
   };
 }
 
+function stripeGatewayFor(config: AppConfig): StripeApiGateway | undefined {
+  if (
+    config.secrets.stripeSecretKey &&
+    config.secrets.stripeRenewPriceId &&
+    config.secrets.stripeBurstPriceId
+  ) {
+    return new StripeApiGateway(config.secrets.stripeSecretKey);
+  }
+  return undefined;
+}
+
 function capabilityFlags(config: AppConfig): Record<string, boolean> {
   return {
     magi2: Boolean(config.secrets.higgsfieldApiKey),
     libtv: Boolean(config.secrets.libtvAccessKey),
     seedance: Boolean(config.secrets.arkApiKey),
-    cloudflare: Boolean(config.secrets.cloudflareStreamToken),
-    stripe: Boolean(config.secrets.stripeSecretKey),
+    cloudflare: Boolean(config.secrets.cloudflareAccountId && config.secrets.cloudflareStreamToken && config.cloudflareSigning),
+    stripe: Boolean(stripeGatewayFor(config)),
+    stripeWebhook: Boolean(config.secrets.stripeWebhookSecret),
+    magicLinkEmail: (config.env !== 'production' && config.persistence === 'memory') || Boolean(config.ses),
+    portraitAuthorization: config.env !== 'production' && config.persistence === 'memory',
+    userProduction: config.userProductionEnabled,
   };
 }
