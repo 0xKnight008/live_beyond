@@ -2,6 +2,24 @@
 
 按里程碑推进，每里程碑有可验收出口。M1–M3 为技术验证，M4 为 30 人闭环内测。
 
+## Build 前上游供应商确认门禁（2026-12-31）
+
+每次新的 build／开发开始前，必须先向用户列出本次涉及的上游供应商，并获得明确确认后才能开始实现。列表至少覆盖本次涉及的类别：
+
+| 类别 | 必列内容 |
+| --- | --- |
+| 事务邮件 | 默认供应商、回退供应商、发件域名与计费档位 |
+| 视频生成／分镜 | 主供应商、备用供应商、模型版本与路由边界 |
+| 肖像处理 | 授权、素材处理、删除与数据驻留供应商 |
+| 存储与播放 | 媒体存储、签名播放与 CDN 供应商 |
+| 支付 | 支付、Customer Portal 与 Webhook 供应商 |
+| 基础设施 | 本次有变化的计算、数据库、队列或监控供应商 |
+
+- 未确认前，不新增或替换供应商，不写入生产 secrets，不部署，也不向新供应商发送真实用户数据。
+- 确认后如需更换供应商、增加数据类别或改变数据流向，必须重新确认。
+- 代码评审应区分“代码已有适配器”“用户已确认选型”“生产已配置并验收”，三者不得混为一谈。
+- 本次确认记录：事务邮件默认供应商改为 **Resend**；旧 SES 仅保留代码级回退。其他供应商不因这一条记录而自动视为已重新确认，下次 build 仍须先列清单。
+
 ## M0 工程骨架与契约（当前）
 - [x] 架构/计费/供应链评审稿 + 5 项决策确认
 - [x] 仓库结构、DDL、状态枚举、Adapter 接口、剧本图样例、本地 compose
@@ -37,7 +55,7 @@
 - [x] 队列：与 BullMQ 同构的 MessageQueue 抽象 + InMemoryQueue（dedupeKey 幂等/重试/死信），WorkerRegistrar 绑定制作/交付/邮件/清理/对账处理器；生产零业务改动换 BullMQ(Redis)
 - [x] HTTP：/billing/stripe/webhook、/billing/reconcile、/delivery/jobs/*(sign/revoke/sweep)、/notifications/*、/queue/drain，共 23 路由
 - 验收：node:test **56/56 通过**、tsc 0 错误、build 通过；HTTP 冒烟全链路（webhook 付费→幂等→错签 400→授权→出片→Cloudflare 交付→签名播放→T-7 去重→对账零差异）
-- 边界：Stripe/Cloudflare/SES/BullMQ 真实 client 与 PG 仓储在凭证+环境就绪时同接口替换（Fake/内存实现已覆盖全部语义）；Docker Hub 不可达，PG/Redis 实跑待可用环境
+- 边界：Stripe/Cloudflare/邮件/BullMQ 真实 client 与 PG 仓储在凭证+环境就绪时同接口替换（Fake/内存实现已覆盖全部语义）；邮件当时为 SES，现默认 Resend；Docker Hub 不可达，PG/Redis 实跑待可用环境
 
 ## M4 闭环内测（30 人）与合规（已完成 2026-11-30）
 - [x] 治理：账户级滑动窗口限流（保守 10 req/min）+ 全局日成本预算闸门（$500/日，UTC 日重置，超预算拒新成本），端口化可换 Redis/PG
@@ -57,11 +75,11 @@
 - [x] PG 数据访问基座：PgDatabase 连接池 + withTx 事务模板 + ping + 幂等 close；jsonb/numeric/timestamptz 行映射
 - [x] PG 仓储（实现既有接口，业务零改动）：job/shot、权益/不可变流水/订阅/Stripe 事件幂等、交付/邮件/授权/成本/指标/复核/披露
 - [x] 持久队列 PgQueue：单事务 `FOR UPDATE SKIP LOCKED` 多节点原子领取 + lease 租约超时回收 + 指数退避 + 死信 + dedupe 幂等（与 BullMQ 同构，Worker 处理器零改动）
-- [x] 真实适配器（实现既有端口，业务层无供应商专有类型）：Stripe v1 验签（内置 crypto，防重放/恒定时间比较）、Cloudflare Stream（copy 入片/JWT 签名/删除）、SES v2（手写 SigV4 无 SDK）、通用 HTTP 视频引擎（UNKNOWN 不重提、审核拒绝不计费）、肖像私域 H5（仅存 asset://）
+- [x] 真实适配器（实现既有端口，业务层无供应商专有类型）：Stripe v1 验签（内置 crypto，防重放/恒定时间比较）、Cloudflare Stream（copy 入片/JWT 签名/删除）、Resend HTTPS API（当前默认）与 SES v2 回退、通用 HTTP 视频引擎（UNKNOWN 不重提、审核拒绝不计费）、肖像私域 H5（仅存 asset://）
 - [x] profile 装配：PERSISTENCE=memory|pg，组合工厂复用同一套服务/控制器；pg 缺 DATABASE_URL fail-fast；SIGTERM/SIGINT 优雅关停只关一次连接池
 - [x] 接口正规化：队列 getJobs/getDeadLetters、邮件 listAll 升级为异步；迁移 migration_m5_persistence.sql（幂等）
 - 验收：node:test **98/98 通过**（M5 新增 22）、tsc 0 错误、build 通过、8732 行 TS/22 测试文件；HTTP 冒烟 memory profile 全路由正常、pg fail-fast 验证
-- 待真实环境（staging）复核：SKIP LOCKED 并发互斥、租约回收、迁移顺序执行、真实 Stripe/CF/SES 联调；IAM/Story 仓储仍内存（下一批同模式补齐）
+- 待真实环境（staging）复核：SKIP LOCKED 并发互斥、租约回收、迁移顺序执行、真实 Stripe/CF/Resend 联调；IAM/Story 仓储仍内存（下一批同模式补齐）
 
 ## 放量决策（M4 后）
 凭实测转化与留存重估免费首集回收期，再决定扩免费配额或采购 Assets Advanced（¥1万/月）。

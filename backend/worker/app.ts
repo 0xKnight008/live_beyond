@@ -37,6 +37,8 @@ export interface WorkerEnv {
   WORKER_BATCH_SIZE?: string;
   WORKER_LEASE_MS?: string;
   WORKER_BACKOFF_BASE_MS?: string;
+  RESEND_API_KEY?: string;
+  RESEND_FROM_ADDRESS?: string;
   SES_REGION?: string;
   SES_ACCESS_KEY_ID?: string;
   SES_SECRET_ACCESS_KEY?: string;

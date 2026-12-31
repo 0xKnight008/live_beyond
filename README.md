@@ -64,6 +64,20 @@ psql $DATABASE_URL -f backend/sql/migration_v2_us.sql
 psql $DATABASE_URL -f backend/sql/migration_m5_persistence.sql
 ```
 
+## 事务邮件（Resend）
+
+生产默认使用 Resend 发送 Magic Link 与交付通知。先在 Resend 验证发件域名，再配置 `RESEND_API_KEY` 和 `RESEND_FROM_ADDRESS`；两项齐全时优先于旧 `SES_*` 配置。建议对登录邮件关闭点击跟踪，避免改写一次性登录 URL。
+
+Cloudflare Workers 通过交互命令写入，不要把真实 API Key 放入 `wrangler.jsonc`、命令参数或 Git：
+
+```bash
+cd backend
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put RESEND_FROM_ADDRESS
+```
+
+配置后，`GET /health` 的 `capabilities.magicLinkEmail` 应为 `true`，并需用真实收件邮箱完成一次注册验收。旧 SES 适配器仅用于未配置 Resend 的既有部署回退。
+
 ## 官网（web/）
 
 官网默认使用 en-US，并提供 zh-CN / es-US 三语首页、使用条款和隐私政策，共九个静态预渲染路由。所选 Classic Pop「Break The Frame」无箭头 Logo 已应用于页头、页尾和网站图标。

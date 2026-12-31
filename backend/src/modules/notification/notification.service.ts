@@ -55,7 +55,7 @@ export class InMemoryEmailMessageRepository implements EmailMessageRepository {
   }
 }
 
-/** 事务邮件发送端口（生产：SES/Postmark/SendGrid 事务 API）。 */
+/** 事务邮件发送端口（生产默认 Resend；旧部署可显式回退 SES）。 */
 export interface TransactionalEmailer {
   send(input: { toUserId: string; subject: string; body: string }): Promise<void>;
 }
