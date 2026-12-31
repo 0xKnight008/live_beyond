@@ -7,7 +7,7 @@ import { runMaintenanceTick } from '../worker/maintenance';
 import type { WorkerEnv } from '../worker/app';
 
 const graph = JSON.parse(
-  readFileSync(join(__dirname, '../../contracts/story-graph.last-train.json'), 'utf8'),
+  readFileSync(join(__dirname, '../../contracts/story-graph.the-gilded-age.json'), 'utf8'),
 );
 
 function memoryEnv(extra: Partial<WorkerEnv> = {}): WorkerEnv {
@@ -42,7 +42,11 @@ test('Worker: health、CORS 与剧本核心链路可在 Hono fetch 中运行', a
 
   const published = await app.request(
     '/story/graphs',
-    { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(graph) },
+    {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-internal-token': 'unit-internal-token' },
+      body: JSON.stringify(graph),
+    },
     env,
   );
   assert.equal(published.status, 201);
@@ -53,13 +57,13 @@ test('Worker: health、CORS 与剧本核心链路可在 Hono fetch 中运行', a
     '/story/instances',
     {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', 'x-internal-token': 'unit-internal-token' },
       body: JSON.stringify({
         userId: 'worker-u1',
         scriptId: graph.scriptId,
         version: graph.version,
-        entryNodeId: 'n_ep1_open',
-        characterIds: ['investigator'],
+        entryNodeId: 'laura-hawkins-01',
+        characterIds: ['laura-hawkins'],
       }),
     },
     env,
@@ -71,15 +75,16 @@ test('Worker: health、CORS 与剧本核心链路可在 Hono fetch 中运行', a
     `/story/instances/${instance.instanceId}/choose`,
     {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ choiceId: 'c_track_sender' }),
+      headers: { 'content-type': 'application/json', 'x-internal-token': 'unit-internal-token' },
+      body: JSON.stringify({ choiceId: 'laura-hawkins-01-a' }),
     },
     env,
   );
   assert.equal(chosen.status, 200);
   const snapshot: any = await chosen.json();
-  assert.equal(snapshot.nodeId, 'n_platform_a');
-  assert.equal(snapshot.facts.clue_owner, 'user');
+  assert.equal(snapshot.nodeId, 'laura-hawkins-02');
+  assert.equal(snapshot.facts.branch, 'A');
+  assert.equal(snapshot.facts.last_choice, 'laura-hawkins-01-a');
 });
 
 test('Worker: 内部运维端点缺少 token 配置时 fail-closed，错误 token 返回 401', async () => {
@@ -88,7 +93,7 @@ test('Worker: 内部运维端点缺少 token 配置时 fail-closed，错误 toke
 
   const disabled = await app.request(
     '/queue/drain',
-    { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' },
+    { method: 'POST', headers: { 'content-type': 'application/json', 'x-internal-token': 'unit-internal-token' }, body: '{}' },
     memoryEnv({ INTERNAL_API_TOKEN: undefined }),
   );
   assert.equal(disabled.status, 503);

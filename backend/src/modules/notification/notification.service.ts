@@ -97,6 +97,7 @@ export class NotificationService {
     private readonly emailer: TransactionalEmailer,
     private readonly i18n: { t(locale: Locale, key: string, vars?: Record<string, string | number>): string },
     private readonly maxAttempts = 4,
+    private readonly resolveRecipient?: (userId: string) => Promise<string>,
   ) {}
 
   async enqueue(input: {
@@ -129,8 +130,9 @@ export class NotificationService {
 
     msg.attempts += 1;
     try {
+      const toUserId = this.resolveRecipient ? await this.resolveRecipient(msg.userId) : msg.userId;
       await this.emailer.send({
-        toUserId: msg.userId,
+        toUserId,
         subject: msg.subject,
         body: msg.playEntryUrl ? `Play entry: ${msg.playEntryUrl}` : msg.subject,
       });

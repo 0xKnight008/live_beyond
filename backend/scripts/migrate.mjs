@@ -17,7 +17,7 @@ import pg from 'pg';
 const { Client } = pg;
 const here = dirname(fileURLToPath(import.meta.url));
 const sqlDir = resolve(here, '../sql');
-const files = ['schema.sql', 'migration_v2_us.sql', 'migration_m5_persistence.sql'];
+const files = ['schema.sql', 'migration_v2_us.sql', 'migration_m5_persistence.sql', 'migration_v1_user_loop.sql'];
 const statusOnly = process.argv.includes('--status');
 
 const rawConnectionString = process.env.DATABASE_URL;

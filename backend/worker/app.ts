@@ -9,11 +9,17 @@
  */
 import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
+import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { loadConfig } from '../src/config/app-config';
 import { I18nService } from '../src/modules/i18n/i18n.service';
 import { buildContainer, type AppContainer } from '../src/infra/composition';
 import { DASHBOARD_HTML } from '../src/modules/admin/dashboard-html';
 import { registerWorkerMaintenanceHandlers, runMaintenanceTick } from './maintenance';
+import type { UserRecord } from '../src/modules/iam/iam.service';
+import { UserLoopError } from '../src/modules/user-loop/user-loop.service';
+import { CheckoutError } from '../src/modules/billing/checkout.service';
+
+const SESSION_COOKIE = 'lb_session';
 
 export interface WorkerEnv {
   ENVIRONMENT?: string;
@@ -45,9 +51,14 @@ export interface WorkerEnv {
   CLOUDFLARE_STREAM_TOKEN?: string;
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
+  STRIPE_RENEW_PRICE_ID?: string;
+  STRIPE_BURST_PRICE_ID?: string;
+  PUBLIC_WEB_URL?: string;
+  USER_PRODUCTION_ENABLED?: string;
 }
 
-type AppContext = Context<{ Bindings: WorkerEnv; Variables: { container: AppContainer } }>;
+type AppVariables = { container: AppContainer; user?: UserRecord };
+type AppContext = Context<{ Bindings: WorkerEnv; Variables: AppVariables }>;
 
 let containerPromise: Promise<AppContainer> | undefined;
 
@@ -88,7 +99,8 @@ async function readJson(c: AppContext): Promise<Record<string, unknown>> {
 
 function badRequest(c: AppContext, e: unknown) {
   const message = e instanceof Error ? e.message : String(e);
-  return c.json({ statusCode: 400, error: 'Bad Request', message }, 400);
+  const statusCode = e instanceof UserLoopError || e instanceof CheckoutError ? e.statusCode : 400;
+  return c.json({ statusCode, error: statusCode >= 500 ? 'Service Unavailable' : 'Bad Request', message }, statusCode as 400);
 }
 
 function isProtectedPath(pathname: string, method: string): boolean {
@@ -101,6 +113,12 @@ function isProtectedPath(pathname: string, method: string): boolean {
   if (pathname === '/notifications/drain') return true;
   // 预算/限流检查可作为内部治理接口；GET budget 也不暴露业务数据给公网。
   if (pathname.startsWith('/governance/')) return true;
+  if (pathname.startsWith('/iam/')) return true;
+  if (pathname.startsWith('/story/')) return true;
+  if (pathname.startsWith('/consent')) return true;
+  if (pathname.startsWith('/production/')) return true;
+  if (pathname.startsWith('/delivery/')) return true;
+  if (pathname.startsWith('/metrics/')) return true;
   return false;
 }
 
@@ -111,18 +129,20 @@ function parseAllowedOrigins(raw?: string): string[] {
     .filter(Boolean);
 }
 
-export function createApp(): Hono<{ Bindings: WorkerEnv; Variables: { container: AppContainer } }> {
-  const app = new Hono<{ Bindings: WorkerEnv; Variables: { container: AppContainer } }>();
+export function createApp(): Hono<{ Bindings: WorkerEnv; Variables: AppVariables }> {
+  const app = new Hono<{ Bindings: WorkerEnv; Variables: AppVariables }>();
 
   app.use('*', async (c, next) => {
     const allowed = parseAllowedOrigins(c.env.ALLOWED_ORIGINS);
     const corsMiddleware = cors({
       origin: (origin) => {
-        if (!origin) return '*';
-        return allowed.includes(origin) ? origin : allowed[0] ?? '*';
+        if (!origin) return allowed[0] ?? '';
+        if (allowed.length) return allowed.includes(origin) ? origin : '';
+        return c.env.NODE_ENV === 'production' ? '' : origin;
       },
+      credentials: true,
       allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowHeaders: ['Content-Type', 'Authorization', 'Stripe-Signature', 'X-Internal-Token', 'X-Subject'],
+      allowHeaders: ['Content-Type', 'Authorization', 'Stripe-Signature', 'X-Internal-Token', 'X-Subject', 'Idempotency-Key'],
       maxAge: 86400,
     });
     return corsMiddleware(c, next);
@@ -154,6 +174,17 @@ export function createApp(): Hono<{ Bindings: WorkerEnv; Variables: { container:
     }
     await next();
   });
+
+  const requireSession = async (c: AppContext, next: () => Promise<void>) => {
+    const user = await c.get('container').services.auth.resolve(getCookie(c, SESSION_COOKIE));
+    if (!user) {
+      return c.json({ statusCode: 401, error: 'Unauthorized', message: 'Sign in to continue.' }, 401);
+    }
+    c.set('user', user);
+    await next();
+  };
+  app.use('/me', requireSession);
+  app.use('/me/*', requireSession);
 
   app.get('/', (c) =>
     c.json({
@@ -205,7 +236,196 @@ export function createApp(): Hono<{ Bindings: WorkerEnv; Variables: { container:
     });
   });
 
-  // ---------- IAM ----------
+  // ---------- Passwordless user session ----------
+  app.post('/auth/magic-link', async (c) => {
+    const body = await readJson(c);
+    try {
+      const container = c.get('container');
+      if (!container.capabilities.magicLinkEmail) {
+        return c.json({ statusCode: 503, error: 'Service Unavailable', message: 'Transactional email is not configured.' }, 503);
+      }
+      const requestedLocale = String(body.locale ?? 'en-US');
+      const locale = ['zh-CN', 'en-US', 'es-US'].includes(requestedLocale) ? requestedLocale as 'zh-CN' | 'en-US' | 'es-US' : 'en-US';
+      const result = await container.services.auth.requestMagicLink({ email: String(body.email ?? ''), locale });
+      const response: Record<string, unknown> = { accepted: true };
+      if (c.env.NODE_ENV !== 'production' && c.env.PERSISTENCE !== 'pg') {
+        response.developmentVerifyToken = result.verifyToken;
+      }
+      return c.json(response, 202);
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.post('/auth/verify', async (c) => {
+    const body = await readJson(c);
+    try {
+      const result = await c.get('container').services.auth.verifyMagicLink(String(body.token ?? ''));
+      const maxAge = Math.max(1, Math.floor((new Date(result.expiresAt).getTime() - Date.now()) / 1000));
+      setCookie(c, SESSION_COOKIE, result.sessionToken, {
+        httpOnly: true,
+        secure: c.env.NODE_ENV === 'production' || new URL(c.req.url).protocol === 'https:',
+        sameSite: 'Lax',
+        path: '/',
+        maxAge,
+      });
+      return c.json({ user: result.user, expiresAt: result.expiresAt });
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.post('/auth/logout', async (c) => {
+    await c.get('container').services.auth.logout(getCookie(c, SESSION_COOKIE));
+    deleteCookie(c, SESSION_COOKIE, { path: '/' });
+    return c.json({ signedOut: true });
+  });
+
+  app.get('/me', (c) => c.json({ user: c.get('user') }));
+  app.get('/me/dashboard', async (c) => {
+    try {
+      return c.json(await c.get('container').services.userLoop.dashboard(c.get('user')!.userId));
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.put('/me/character', async (c) => {
+    const body = await readJson(c);
+    try {
+      const selection = await c.get('container').services.userLoop.selectCharacter(
+        c.get('user')!.userId,
+        String(body.characterId ?? ''),
+      );
+      return c.json({ selection });
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.post('/me/portrait-consents', async (c) => {
+    const body = await readJson(c);
+    try {
+      const user = c.get('user')!;
+      const container = c.get('container');
+      if (!container.capabilities.portraitAuthorization) {
+        return c.json({
+          statusCode: 503,
+          error: 'Service Unavailable',
+          message: 'Portrait authorization is unavailable until the real provider is configured.',
+        }, 503);
+      }
+      const characterId = String(body.characterId ?? '');
+      const characters = container.services.userLoop.characters();
+      if (!characters.some((character) => character.characterId === characterId)) {
+        throw new UserLoopError('Choose a valid The Gilded Age character.');
+      }
+      const webUrl = (c.env.PUBLIC_WEB_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+      const result = await c.get('container').services.consent.startConsent({
+        userId: user.userId,
+        characterId,
+        jurisdiction: 'US',
+        scopes: ['preview', 'compose'],
+        redirectUrl: `${webUrl}/dashboard/?portrait=callback`,
+      });
+      return c.json(result, 201);
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.post('/me/portrait-consents/:consentId/complete', async (c) => {
+    const body = await readJson(c);
+    try {
+      const user = c.get('user')!;
+      await c.get('container').services.userLoop.requireConsent(user.userId, c.req.param('consentId'));
+      const consent = await c.get('container').services.consent.completeConsent(c.req.param('consentId'), body);
+      return c.json({ consentId: consent.consentId, characterId: consent.characterId, status: consent.status, expiresAt: consent.expiresAt });
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.post('/me/portrait-consents/:consentId/revoke', async (c) => {
+    try {
+      const user = c.get('user')!;
+      const services = c.get('container').services;
+      const owned = await services.userLoop.requireConsent(user.userId, c.req.param('consentId'));
+      const consent = await services.consent.revoke(owned.consentId);
+      const jobs = await services.userLoop.dashboard(user.userId);
+      const affected = jobs.episodes.filter((episode) => episode.characterId === owned.characterId && episode.playbackReady);
+      for (const episode of affected) await services.delivery.revokeForJob(episode.jobId);
+      return c.json({ consentId: consent.consentId, status: consent.status, revokedDeliveries: affected.length });
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.post('/me/episodes', async (c) => {
+    const body = await readJson(c);
+    try {
+      const idempotencyKey = c.req.header('idempotency-key') ?? String(body.idempotencyKey ?? '');
+      const job = await c.get('container').services.userLoop.startEpisode(c.get('user')!.userId, idempotencyKey);
+      return c.json({ jobId: job.jobId, status: job.status, characterId: job.characterId }, 201);
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.get('/me/episodes/:jobId/playback', async (c) => {
+    try {
+      const user = c.get('user')!;
+      const container = c.get('container');
+      if (c.env.NODE_ENV === 'production' && !container.capabilities.cloudflare) {
+        return c.json({
+          statusCode: 503,
+          error: 'Service Unavailable',
+          message: 'Cloudflare Stream playback is not configured.',
+        }, 503);
+      }
+      const services = container.services;
+      const delivery = await services.userLoop.requireDelivery(user.userId, c.req.param('jobId'));
+      const playback = await services.delivery.signPlayback(delivery.jobId, 900);
+      return c.json({
+        signedUrl: playback.signedUrl,
+        expiresAt: playback.expiresAt,
+        viewExpiresAt: delivery.viewExpiresAt,
+        provider: 'cloudflare-stream',
+      });
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.post('/me/billing/checkout', async (c) => {
+    const body = await readJson(c);
+    try {
+      return c.json(await c.get('container').services.checkout.checkout(c.get('user')!, String(body.planCode ?? '')));
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.post('/me/billing/portal', async (c) => {
+    try {
+      return c.json(await c.get('container').services.checkout.portal(c.get('user')!));
+    } catch (e) {
+      return badRequest(c, e);
+    }
+  });
+
+  app.post('/dev/activate-subscription', async (c) => {
+    if (c.env.NODE_ENV === 'production' || c.env.PERSISTENCE === 'pg') {
+      return c.json({ statusCode: 404, error: 'Not Found' }, 404);
+    }
+    const user = await c.get('container').services.auth.resolve(getCookie(c, SESSION_COOKIE));
+    if (!user) return c.json({ statusCode: 401, error: 'Unauthorized' }, 401);
+    const body = await readJson(c);
+    const planCode = body.planCode === 'burst59.99' ? 'burst59.99' : 'renew19.99';
+    return c.json(await c.get('container').services.userLoop.devActivateSubscription(user.userId, planCode));
+  });
+
+  // ---------- Legacy internal IAM (x-internal-token required) ----------
   app.post('/iam/register', async (c) => {
     const body = await readJson(c);
     try {
@@ -345,6 +565,13 @@ export function createApp(): Hono<{ Bindings: WorkerEnv; Variables: { container:
   });
 
   app.post('/billing/stripe/webhook', async (c) => {
+    if (c.env.NODE_ENV === 'production' && !c.get('container').capabilities.stripeWebhook) {
+      return c.json({
+        statusCode: 503,
+        error: 'Service Unavailable',
+        message: 'Stripe webhook is not configured; no event was accepted.',
+      }, 503);
+    }
     const raw = await c.req.text();
     try {
       const result = await c

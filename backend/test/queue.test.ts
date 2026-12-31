@@ -60,17 +60,19 @@ test('Worker: 制作→交付→邮件 全链路经队列驱动', async () => {
     idempotencyKey: 'w1', cycle: '2026-12',
   });
 
-  // 1) 制作队列
-  await s.queue.add(QUEUE.PRODUCTION, { jobId: job.jobId });
+  // 1) 制作队列：READY 后自动转入 NOTIFYING，并以 jobId 去重加入交付队列。
+  await s.queue.add(QUEUE.PRODUCTION, { jobId: job.jobId, playEntryUrl: 'https://app/p' });
   await s.queue.drain(QUEUE.PRODUCTION);
   const reloaded = await s.m2.jobs.findById(job.jobId);
-  assert.equal(reloaded!.status, JobStatus.READY);
+  assert.equal(reloaded!.status, JobStatus.NOTIFYING);
+  const queuedDeliveries = await s.queue.getJobs(QUEUE.DELIVERY);
+  assert.equal(queuedDeliveries.length, 1);
+  assert.equal((queuedDeliveries[0].data as { jobId: string }).jobId, job.jobId);
 
-  // 2) 交付队列（入片 Cloudflare + 成片邮件入队）
-  await s.queue.add(QUEUE.DELIVERY, {
-    jobId: job.jobId, userId: 'u1', sourceUrl: reloaded!.masterUri!, locale: Locale.EN_US, playEntryUrl: 'https://app/p',
-  });
+  // 2) 自动交付队列：入片 Cloudflare、标记 DELIVERED、生成成片邮件。
   await s.queue.drain(QUEUE.DELIVERY);
+  const delivered = await s.m2.jobs.findById(job.jobId);
+  assert.equal(delivered!.status, JobStatus.DELIVERED);
   const delivery = await s.deliveryRepo.findByJob(job.jobId);
   assert.ok(delivery);
   assert.match(delivery.storageUri, /^cfstream:\/\//);

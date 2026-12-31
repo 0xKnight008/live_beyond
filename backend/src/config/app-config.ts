@@ -8,6 +8,10 @@ export interface AppConfig {
   env: string;
   port: number;
   defaultLocale: string;
+  /** Public web origin used for Magic Links, playback entries and Stripe returns. */
+  publicWebUrl: string;
+  /** User-facing production is enabled only for explicit non-production test adapters here. */
+  userProductionEnabled: boolean;
   /** 持久化画像：memory（默认，零外部依赖，测试/单机）| pg（PostgreSQL + 持久队列）。 */
   persistence: PersistenceProfile;
   databaseUrl?: string;
@@ -42,6 +46,8 @@ export interface AppConfig {
     cloudflareStreamToken?: string;
     stripeSecretKey?: string;
     stripeWebhookSecret?: string;
+    stripeRenewPriceId?: string;
+    stripeBurstPriceId?: string;
   };
 }
 
@@ -73,6 +79,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     env: env.NODE_ENV ?? 'development',
     port: num(env, 'PORT', 3000),
     defaultLocale: env.DEFAULT_LOCALE ?? 'en-US',
+    publicWebUrl: (env.PUBLIC_WEB_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
+    userProductionEnabled: env.NODE_ENV !== 'production' && (persistence === 'memory' || env.USER_PRODUCTION_ENABLED === 'true'),
     persistence,
     databaseUrl: env.DATABASE_URL,
     databasePoolMax: num(env, 'DATABASE_POOL_MAX', 10),
@@ -92,6 +100,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       cloudflareStreamToken: env.CLOUDFLARE_STREAM_TOKEN,
       stripeSecretKey: env.STRIPE_SECRET_KEY,
       stripeWebhookSecret: env.STRIPE_WEBHOOK_SECRET,
+      stripeRenewPriceId: env.STRIPE_RENEW_PRICE_ID,
+      stripeBurstPriceId: env.STRIPE_BURST_PRICE_ID,
     },
   };
 }

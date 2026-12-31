@@ -25,6 +25,9 @@ interface JobRow {
   cost_cap: string;
   is_free_trial: boolean;
   hold_key: string | null;
+  scene_goal: string | null;
+  available_characters: string[] | string | null;
+  character_id: string | null;
   master_uri: string | null;
   created_at: Date | string;
   updated_at: Date | string;
@@ -63,6 +66,9 @@ function mapJob(r: JobRow): ProductionJob {
     costCap: toNum(r.cost_cap),
     isFreeTrial: r.is_free_trial,
     holdKey: r.hold_key ?? '',
+    sceneGoal: r.scene_goal ?? undefined,
+    availableCharacters: parseJsonb<string[]>(r.available_characters, []),
+    characterId: r.character_id ?? undefined,
     masterUri: r.master_uri ?? undefined,
     createdAt: toIso(r.created_at) as string,
     updatedAt: toIso(r.updated_at) as string,
@@ -104,8 +110,9 @@ export class PgJobRepository implements JobRepository {
     await this.db.query(
       `INSERT INTO production_jobs
         (job_id, user_id, instance_id, node_id, idempotency_key, cycle, status,
-         resolution, shot_budget_sec, cost_cap, is_free_trial, hold_key, master_uri, updated_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13, now())
+         resolution, shot_budget_sec, cost_cap, is_free_trial, hold_key, scene_goal,
+         available_characters, character_id, master_uri, updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16, now())
        ON CONFLICT (job_id) DO UPDATE SET
          status = EXCLUDED.status,
          resolution = EXCLUDED.resolution,
@@ -113,6 +120,9 @@ export class PgJobRepository implements JobRepository {
          cost_cap = EXCLUDED.cost_cap,
          is_free_trial = EXCLUDED.is_free_trial,
          hold_key = EXCLUDED.hold_key,
+         scene_goal = EXCLUDED.scene_goal,
+         available_characters = EXCLUDED.available_characters,
+         character_id = EXCLUDED.character_id,
          master_uri = EXCLUDED.master_uri,
          node_id = EXCLUDED.node_id,
          updated_at = now()`,
@@ -129,6 +139,9 @@ export class PgJobRepository implements JobRepository {
         job.costCap,
         job.isFreeTrial,
         job.holdKey || null,
+        job.sceneGoal ?? null,
+        JSON.stringify(job.availableCharacters ?? []),
+        job.characterId ?? null,
         job.masterUri ?? null,
       ],
     );
@@ -148,6 +161,14 @@ export class PgJobRepository implements JobRepository {
       [key],
     );
     return r.rowCount ? mapJob(r.rows[0]) : null;
+  }
+
+  async listByUser(userId: string): Promise<ProductionJob[]> {
+    const r = await this.db.query<JobRow>(
+      'SELECT * FROM production_jobs WHERE user_id = $1 ORDER BY created_at DESC',
+      [userId],
+    );
+    return r.rows.map(mapJob);
   }
 
   async listAll(): Promise<ProductionJob[]> {

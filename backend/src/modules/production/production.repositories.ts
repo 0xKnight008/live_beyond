@@ -35,6 +35,9 @@ export interface ProductionJob {
   costCap: number;
   isFreeTrial: boolean;
   holdKey: string;
+  sceneGoal?: string;
+  availableCharacters?: string[];
+  characterId?: string;
   masterUri?: string;
   createdAt: string;
   updatedAt: string;
@@ -44,6 +47,7 @@ export interface JobRepository {
   save(job: ProductionJob): Promise<void>;
   findById(jobId: string): Promise<ProductionJob | null>;
   findByIdempotencyKey(key: string): Promise<ProductionJob | null>;
+  listByUser(userId: string): Promise<ProductionJob[]>;
   listAll(): Promise<ProductionJob[]>;
 }
 export interface ShotRepository {
@@ -66,6 +70,9 @@ export class InMemoryJobRepository implements JobRepository {
   async findByIdempotencyKey(key: string) {
     const id = this.byKey.get(key);
     return id ? this.byId.get(id) ?? null : null;
+  }
+  async listByUser(userId: string): Promise<ProductionJob[]> {
+    return [...this.byId.values()].filter((job) => job.userId === userId);
   }
   /** 后台/告警只读：全部作业。 */
   async listAll(): Promise<ProductionJob[]> {

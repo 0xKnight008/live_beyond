@@ -69,7 +69,7 @@ CREATE TABLE characters (
   character_id  uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id       uuid REFERENCES users(user_id),       -- 预置演员可为空
   script_id     text NOT NULL,
-  role_key      text NOT NULL,                        -- investigator/conductor...
+  role_key      text NOT NULL,                        -- 如 laura-hawkins / philip-sterling
   is_self       boolean NOT NULL DEFAULT false,
   look_json     jsonb NOT NULL DEFAULT '{}',          -- 定妆/服装/色调（不含人脸原图）
   created_at    timestamptz NOT NULL DEFAULT now()

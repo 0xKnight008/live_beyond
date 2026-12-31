@@ -20,7 +20,8 @@
     "NODE_ENV": "production",
     "PERSISTENCE": "pg",
     "DEFAULT_LOCALE": "en-US",
-    "ALLOWED_ORIGINS": "https://livebeyond.io,https://www.livebeyond.io,http://localhost:5173,http://127.0.0.1:5173"
+    "PUBLIC_WEB_URL": "https://livebeyond.io",
+    "ALLOWED_ORIGINS": "https://livebeyond.io,https://www.livebeyond.io"
   },
   // Hyperdrive：livebeyond-pg，Origin 为 Supabase Session Pooler。
   "hyperdrive": [
