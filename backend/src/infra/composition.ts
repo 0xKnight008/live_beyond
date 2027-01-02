@@ -60,6 +60,7 @@ import {
   NotificationService,
   InMemoryEmailMessageRepository,
   FakeTransactionalEmailer,
+  type TransactionalEmailer,
 } from '../modules/notification/notification.service';
 import { InMemoryQueue } from '../queue/in-memory.queue';
 import { MessageQueue } from '../queue/message-queue.interface';
@@ -108,6 +109,7 @@ import {
 } from './postgres/pg.iam-story.repo';
 import { StripeWebhookVerifier } from './adapters/stripe-webhook.verifier';
 import { CloudflareApiDeliveryAdapter } from './adapters/cloudflare-stream.adapter';
+import { ResendTransactionalEmailer } from './adapters/resend-emailer.adapter';
 import { SesTransactionalEmailer } from './adapters/ses-emailer.adapter';
 import { AuthService, InMemorySessionRepository } from '../modules/iam/auth.service';
 import { UserLoopService, InMemoryUserLoopRepository } from '../modules/user-loop/user-loop.service';
@@ -355,15 +357,7 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
   );
 
   const emailRepo = new PgEmailMessageRepository(db);
-  const emailer = config.ses
-    ? new SesTransactionalEmailer({
-        region: config.ses.region,
-        accessKeyId: config.ses.accessKeyId,
-        secretAccessKey: config.ses.secretAccessKey,
-        fromAddress: config.ses.fromAddress,
-        configurationSet: config.ses.configurationSet,
-      })
-    : new FakeTransactionalEmailer();
+  const emailer = transactionalEmailerFor(config);
   const notification = new NotificationService(emailRepo, emailer, i18n, 4, async (userId) => {
     const user = await userRepo.findById(userId);
     if (!user?.emailVerified) throw new Error('Verified recipient email is unavailable.');
@@ -454,6 +448,26 @@ async function buildPg(config: AppConfig, i18n: I18nService): Promise<AppContain
   };
 }
 
+/** Resend 为默认生产供应商；仅在未配置 Resend 时兼容旧 SES 部署。 */
+export function transactionalEmailerFor(config: AppConfig): TransactionalEmailer {
+  if (config.resend) {
+    return new ResendTransactionalEmailer({
+      apiKey: config.resend.apiKey,
+      fromAddress: config.resend.fromAddress,
+    });
+  }
+  if (config.ses) {
+    return new SesTransactionalEmailer({
+      region: config.ses.region,
+      accessKeyId: config.ses.accessKeyId,
+      secretAccessKey: config.ses.secretAccessKey,
+      fromAddress: config.ses.fromAddress,
+      configurationSet: config.ses.configurationSet,
+    });
+  }
+  return new FakeTransactionalEmailer();
+}
+
 function stripeGatewayFor(config: AppConfig): StripeApiGateway | undefined {
   if (
     config.secrets.stripeSecretKey &&
@@ -473,7 +487,9 @@ function capabilityFlags(config: AppConfig): Record<string, boolean> {
     cloudflare: Boolean(config.secrets.cloudflareAccountId && config.secrets.cloudflareStreamToken && config.cloudflareSigning),
     stripe: Boolean(stripeGatewayFor(config)),
     stripeWebhook: Boolean(config.secrets.stripeWebhookSecret),
-    magicLinkEmail: (config.env !== 'production' && config.persistence === 'memory') || Boolean(config.ses),
+    magicLinkEmail:
+      (config.env !== 'production' && config.persistence === 'memory') ||
+      Boolean(config.resend || config.ses),
     portraitAuthorization: config.env !== 'production' && config.persistence === 'memory',
     userProduction: config.userProductionEnabled,
   };

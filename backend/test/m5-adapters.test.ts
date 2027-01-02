@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CloudflareApiDeliveryAdapter } from '../src/infra/adapters/cloudflare-stream.adapter';
+import { ResendTransactionalEmailer } from '../src/infra/adapters/resend-emailer.adapter';
 import { SesTransactionalEmailer } from '../src/infra/adapters/ses-emailer.adapter';
 import { HttpVideoEngineAdapter } from '../src/infra/adapters/http-video-engine.adapter';
 import { EngineProvider } from '../src/domain/enums';
@@ -85,6 +86,82 @@ test('Cloudflare 删除：404 视为幂等成功，正常 200 也成功', async 
   });
   const r = await a.delete('cf_gone');
   assert.ok(r.deletedAt instanceof Date);
+});
+
+test('Resend：通过 HTTPS API 发信，API Key 仅进入 Authorization header', async () => {
+  let seenUrl = '';
+  let seenInit: RequestInit | undefined;
+  const fetchImpl: typeof fetch = async (url, init) => {
+    seenUrl = String(url);
+    seenInit = init;
+    return jsonResponse({ id: 'email_123' });
+  };
+  const mailer = new ResendTransactionalEmailer({
+    apiKey: 're_test_secret',
+    fromAddress: 'no-reply@example.com',
+    fetchImpl,
+  });
+
+  await mailer.send({
+    toUserId: 'user@example.com',
+    subject: 'Your sign-in link',
+    body: '<p><a href="https://example.com/login/?token=test">Sign in</a></p>',
+  });
+
+  assert.equal(seenUrl, 'https://api.resend.com/emails');
+  const headers = seenInit?.headers as Record<string, string>;
+  assert.equal(headers.Authorization, 'Bearer re_test_secret');
+  assert.equal(headers['Content-Type'], 'application/json');
+  const payload = JSON.parse(String(seenInit?.body));
+  assert.deepEqual(payload, {
+    from: 'no-reply@example.com',
+    to: ['user@example.com'],
+    subject: 'Your sign-in link',
+    html: '<p><a href="https://example.com/login/?token=test">Sign in</a></p>',
+  });
+  assert.doesNotMatch(String(seenInit?.body), /re_test_secret/);
+  assert.doesNotMatch(seenUrl, /re_test_secret/);
+});
+
+test('Resend：userId 非邮箱时拒绝，且不向上游发请求', async () => {
+  let called = false;
+  const mailer = new ResendTransactionalEmailer({
+    apiKey: 're_test',
+    fromAddress: 'no-reply@example.com',
+    fetchImpl: async () => {
+      called = true;
+      return jsonResponse({ id: 'should_not_send' });
+    },
+  });
+
+  await assert.rejects(
+    () => mailer.send({ toUserId: 'u123', subject: 's', body: 'b' }),
+    /有效收件邮箱/,
+  );
+  assert.equal(called, false);
+});
+
+test('Resend：上游失败仅保留 HTTP 状态，不记录响应正文或敏感链接', async () => {
+  const mailer = new ResendTransactionalEmailer({
+    apiKey: 're_test_secret',
+    fromAddress: 'no-reply@example.com',
+    fetchImpl: async () => jsonResponse({
+      message: 'rejected user@example.com token=do-not-store re_test_secret',
+    }, 422),
+  });
+
+  await assert.rejects(
+    () => mailer.send({
+      toUserId: 'user@example.com',
+      subject: 's',
+      body: 'https://example.com/login/?token=do-not-store',
+    }),
+    (error: Error) => {
+      assert.equal(error.message, 'Resend 发送失败: HTTP 422');
+      assert.doesNotMatch(error.message, /user@example\.com|do-not-store|re_test_secret/);
+      return true;
+    },
+  );
 });
 
 test('SES：发信携带 SigV4 Authorization 且不泄露密钥', async () => {

@@ -1,7 +1,9 @@
 {
   // livebeyond-api：复用 backend/src 业务服务的 Hono + Cloudflare Workers 入口。
-  // 生产 secrets：
+  // 生产 secrets（仅列名称，真实值通过 wrangler secret put 交互写入）：
   //   INTERNAL_API_TOKEN、DATABASE_URL（Hyperdrive 不可用时回退）
+  //   RESEND_API_KEY、RESEND_FROM_ADDRESS（默认事务邮件供应商）
+  //   SES_* 仅用于未配置 Resend 的旧部署回退。
   "name": "livebeyond-api",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-29",

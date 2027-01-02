@@ -25,7 +25,12 @@ export interface AppConfig {
     leaseMs: number;
     backoffBaseMs: number;
   };
-  /** 事务邮件（SES）。 */
+  /** 事务邮件默认供应商：Resend；两项齐全时优先于旧 SES 配置。 */
+  resend?: {
+    apiKey: string;
+    fromAddress: string;
+  };
+  /** 旧部署的事务邮件回退供应商（SES）。 */
   ses?: {
     region: string;
     accessKeyId: string;
@@ -59,6 +64,14 @@ function num(env: NodeJS.ProcessEnv, key: string, fallback: number): number {
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const persistence: PersistenceProfile = env.PERSISTENCE === 'pg' ? 'pg' : 'memory';
 
+  const resend =
+    env.RESEND_API_KEY && env.RESEND_FROM_ADDRESS
+      ? {
+          apiKey: env.RESEND_API_KEY,
+          fromAddress: env.RESEND_FROM_ADDRESS,
+        }
+      : undefined;
+
   const ses =
     env.SES_REGION && env.SES_ACCESS_KEY_ID && env.SES_SECRET_ACCESS_KEY && env.SES_FROM_ADDRESS
       ? {
@@ -90,6 +103,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       leaseMs: num(env, 'WORKER_LEASE_MS', 5 * 60_000),
       backoffBaseMs: num(env, 'WORKER_BACKOFF_BASE_MS', 1000),
     },
+    resend,
     ses,
     cloudflareSigning,
     secrets: {
